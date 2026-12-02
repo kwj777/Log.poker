@@ -42,12 +42,13 @@ const twins = (): [string, string][] =>
     .map((half) => [half, half.replace(/\.(web|android|ios)\.(tsx?)$/, '.$2')]);
 
 describe('a module that ships twice', () => {
-  it('is these six, so a seventh arrives here rather than unnoticed', () => {
+  it('is these seven, so an eighth arrives here rather than unnoticed', () => {
     expect(twins().map(([half]) => half)).toEqual([
       'src/auth/tokenStore.web.ts',
       'src/data/repositoryFactory.web.ts',
       'src/features/export/saveCsv.web.ts',
       'src/features/import/pickCsvFile.web.ts',
+      'src/features/usage/usageStore.web.ts',
       'src/orientation.android.ts',
       'src/sync/cursorStore.web.ts',
     ]);

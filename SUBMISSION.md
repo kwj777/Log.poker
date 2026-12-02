@@ -491,12 +491,24 @@ Every answer below is what the code actually does. The reasoning is in
 - **User Content, Other User Content.** Purpose: App Functionality. The
   sessions, hands, mood entries and venues, synced only while signed in.
 
-**Data not collected:** everything else. No identifiers, no usage data, no
-diagnostics, no location, no contacts, no purchases recorded here.
+**Data collected, not linked to the user** (added 2026-12-02; file it with the
+first build that has usage counts):
+
+- **Usage Data, Product Interaction.** Purpose: Analytics. Not used for
+  tracking. Once a week, how many times and on how many days the app was
+  opened in the last seven days, which build, and a tenure band; plus
+  one-time "installed" and "usage stats off/on" notes. Sent to untilt.poker's
+  `/api/usage` with no identifier, no cookie and no token, kept only as sums
+  (`src/features/usage/counts.ts`). On by default, switch in Settings, "Usage
+  stats".
+
+**Data not collected:** everything else. No identifiers, no diagnostics, no
+location, no contacts, no purchases recorded here.
 
 **Tracking:** none. No ATT prompt is needed, and no tracking domains are used.
 `src/__tests__/release.test.ts` asserts no analytics or crash-reporting package
-is in `dependencies`, which is the thing that would make this answer false.
+is in `dependencies`, which is the thing that would make this answer false. The
+usage counts are our own code and our own server.
 
 **Third parties:** Netlify (hosting and the synced log) and Resend (the one
 sign-in mail). Both are processors. Neither receives anything for its own use.

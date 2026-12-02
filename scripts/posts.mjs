@@ -64,7 +64,7 @@ export const HANDOFFS = {
     name: 'Log',
     href: '/app/',
     what:
-      'Log is free, all of it, and works offline with no account. Nothing leaves your device unless you sign in to carry it to another one.',
+      'Log is free, all of it, and works offline with no account. Nothing you log leaves your device unless you sign in to carry it to another one.',
   },
   tiltproof: {
     verb: 'Learn',

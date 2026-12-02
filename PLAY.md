@@ -218,9 +218,13 @@ privacy policy, ads and app access answers have to be saved first.
   Account management.
 - **Other user-generated content**: collected, not shared, not processed
   ephemerally, optional. Purpose: App functionality. This is the synced log.
+- **App interactions** (App activity; added 2026-12-02 with the first build
+  that has usage counts): collected, not shared, not processed ephemerally,
+  optional (switch in Settings). Purpose: Analytics. The weekly usage count,
+  with no identifier.
 - Netlify and Resend are service providers, which the form does not count as
   sharing.
-- Not collected: location, identifiers, usage, diagnostics, financial info,
+- Not collected: location, identifiers, diagnostics, financial info,
   everything else. The log holds buy-ins and results, which the App Store
   answer files under user content rather than financial info; keep the two
   stores the same.

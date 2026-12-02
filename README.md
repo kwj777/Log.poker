@@ -1152,8 +1152,8 @@ One conformance suite, `src/data/__tests__/repositoryContract.ts`, runs against
 errors are asserted once, so a bug cannot reproduce on only one platform.
 
 ```
-Test Suites: 116 passed
-Tests:       2498 passed
+Test Suites: 117 passed
+Tests:       2505 passed
 
   dexieRepository       153   the IndexedDB path, against real IndexedDB
   sqlRepository         150   the SQLite path, against real SQLite
@@ -1190,7 +1190,7 @@ Tests:       2498 passed
   chip                   23   /chip resolves, offline, and never quotes a price
   compose                23   which repository a device gets, and the unsafe sweep
   glossary               22   the shorthand on screen still matches its explanation
-  privacy                21   the policy page, held to the code it describes
+  privacy                22   the policy page, held to the code it describes
   useLogStore            21   what a write reads back, and what it leaves alone
   clock                  20   a typed date, a typed length, and what neither will accept
   selectors              20   store reads and filters
@@ -1229,6 +1229,7 @@ Tests:       2498 passed
   carryOverOffer          8   the carry-over card, and what it gives way to
   lintReach               8   which files npm run lint actually looks at
   plan                    8   what an import will write, before it writes it
+  platformTwins           8   whether the files Metro swaps still export the same names
   postSessionReset        8   the offer after cash-out, and who it is talking to
   reviewFlagged           8   the review card on the dashboard, and the nights it stays off
   tapTargets              8   every short control against the 48pt floor
@@ -1238,7 +1239,6 @@ Tests:       2498 passed
   cursorStore             7   which cursors survive a launch, and what a lost one costs
   keyboardAvoidance       7   both halves of getting out of the keyboard's way
   mergeVenues             7   folding one room into another, and the order it does it in
-  platformTwins           7   whether the files Metro swaps still export the same names
   settingsBankroll        7   entering what you had behind you before the log started
   settingsHelp            7   the privacy link, the support address, the build
   venues                  7   which spellings of a room name are the same room
@@ -1254,6 +1254,7 @@ Tests:       2498 passed
   roiInterval             5   the ROI bootstrap runs once per result set, not per render
   stakesPicker            5   whether the blinds on screen are the blinds saved
   staleData               5   a read that failed after the app was already open
+  usage                   5   the weekly usage count, the install note and the off switch
   varianceCurrency        5   the variance page stops adding euros to dollars
   varianceHonesty         5   the two sentences on the Variance tab that could deny themselves
   handImportIntegration   4   hand histories into a running session, against real SQLite

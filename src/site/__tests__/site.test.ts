@@ -159,7 +159,7 @@ describe('the front door', () => {
     expect(existsSync(join(ROOT, 'netlify', 'functions', 'sync.mts'))).toBe(true);
     expect(home).not.toMatch(/no server to send anything to/i);
     expect(home).not.toMatch(/never leaves your device/i);
-    expect(home).toMatch(/[Nn]othing leaves your device unless you sign in/);
+    expect(home).toMatch(/[Nn]othing you log leaves your device unless you sign in/);
 
     // And does not say the feature that server is for is still coming. The
     // page carried "It is not built yet, and when it is, it arrives free" two

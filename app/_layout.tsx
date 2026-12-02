@@ -17,6 +17,7 @@ import { ErrorNote } from '../src/components/ErrorNote';
 import { ErrorScreen } from '../src/components/ErrorScreen';
 import { APP_DESCRIPTION, PageMeta } from '../src/components/PageMeta';
 import { syncOnResume } from '../src/data';
+import { useUsageOpens } from '../src/features/usage/useUsage';
 import { usePhonePortrait } from '../src/orientation';
 import { useLogStore } from '../src/store/useLogStore';
 import { colors, spacing } from '../src/theme';
@@ -90,6 +91,8 @@ export function StaleDataNote() {
 }
 
 export default function RootLayout() {
+  // Usage counts: opens per week, no identifier. See src/features/usage/usage.ts.
+  useUsageOpens();
   const status = useLogStore((state) => state.status);
   const error = useLogStore((state) => state.error);
   const hydrate = useLogStore((state) => state.hydrate);

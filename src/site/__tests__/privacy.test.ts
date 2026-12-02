@@ -93,7 +93,14 @@ describe('what the page promises about leaving the device', () => {
   });
 
   it('makes the one that is true, and ties it to signing in', () => {
-    expect(text).toMatch(/[Nn]othing leaves it unless you sign in/);
+    expect(text).toMatch(/[Nn]othing you log leaves it unless you sign in/);
+  });
+
+  it('describes the usage count and its off switch, which the app has', () => {
+    expect(text).toMatch(/Usage counts/);
+    expect(text).toMatch(/weekly count of how often it was opened/);
+    expect(read('src', 'features', 'usage', 'counts.ts')).toContain("USAGE_ENDPOINT = 'https://untilt.poker/api/usage'");
+    expect(read('app', '(tabs)', 'settings.tsx')).toContain('title="Usage stats"');
   });
 
   it('says signing in is optional, because it is', () => {

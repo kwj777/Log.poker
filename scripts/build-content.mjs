@@ -533,7 +533,7 @@ ${next({
   name: 'Log',
   href: '/app/',
   what:
-    'Log estimates both numbers from your own completed sessions, draws the band around your real curve, and answers the question at the top of this page in a sentence. A session takes under ten seconds to record. All of it is free, it works offline, and it needs no account: nothing leaves your device unless you sign in to carry it to another one.',
+    'Log estimates both numbers from your own completed sessions, draws the band around your real curve, and answers the question at the top of this page in a sentence. A session takes under ten seconds to record. All of it is free, it works offline, and it needs no account: nothing you log leaves your device unless you sign in to carry it to another one.',
 })}
 `,
 };
@@ -986,7 +986,7 @@ const privacy = {
         <p class="eyebrow">Legal</p>
         <h1>Privacy policy for Log</h1>
         <p class="lede">
-          Last updated 8 October 2026. Log is a session log for poker
+          Last updated 2 December 2026. Log is a session log for poker
           players. This page says what it stores, what leaves your device, and
           how to delete all of it.
         </p>
@@ -995,15 +995,17 @@ const privacy = {
       <section>
         <h2>The short version</h2>
         <p>
-          Your log lives on your device. Nothing leaves it unless you sign in,
-          and signing in is optional: every feature of Log works without an
-          account. If you do sign in, Log carries your own log to your own
-          other devices and sends nothing else.
+          Your log lives on your device. Nothing you log leaves it unless you
+          sign in, and signing in is optional: every feature of Log works
+          without an account. If you do sign in, Log carries your own log to
+          your own other devices. Apart from that, Log sends one thing: a weekly
+          count of how often it was opened, with nothing that says who you
+          are, which you can turn off in Settings.
         </p>
         <div class="note">
           <p>
-            There are no ads in Log, no analytics, no third party trackers and
-            no advertising identifiers. Nothing here is sold, rented or shared
+            There are no ads in Log, no analytics vendor, no third party
+            trackers and no advertising identifiers. Nothing here is sold, rented or shared
             with anybody for marketing, because there is no such arrangement to
             share it under.
           </p>
@@ -1059,6 +1061,43 @@ const privacy = {
           The sign-in token lasts thirty days and renews while you keep using
           the app. Signing out forgets the token on that device and leaves both
           copies where they are.
+        </p>
+      </section>
+
+      <section>
+        <h2>Usage counts</h2>
+        <p>
+          So we know how much Log actually gets used, the app counts how often
+          it is opened. A launch is an open, and so is coming back to it after
+          half an hour away. The times are kept on your device for a week. At
+          most once a week the app sends one short message to untilt.poker,
+          the server that keeps these numbers for all three of our apps.
+        </p>
+        <p>
+          The message says that this is Log, and whether it is the iPhone,
+          Android or web version. It says roughly how long you have had it:
+          under a week, a month, three months, or longer. And it says how many
+          times it was opened in the last seven days (up to 60), and on how
+          many of those days.
+        </p>
+        <p>
+          It also sends two one-line notes, each once: that the app was
+          installed, the first time you open it, and that usage stats were
+          turned off or back on. Those hold only which app and which version.
+        </p>
+        <p>
+          None of these messages holds a name, an email, an account, a device
+          id, a random id or a time of day. Nothing in them is about your
+          sessions, hands, results or moods. No cookie or sign-in token goes
+          with them. The server adds each one into a running total and keeps
+          no message. To stop anyone flooding it, the server keeps a
+          short-lived counter per network address, filed under a one-way keyed
+          hash.
+        </p>
+        <p>
+          <strong>It is on unless you turn it off</strong>, in Settings under
+          Usage stats. Turned off, the app sends the one note saying so,
+          forgets the open times it was keeping, and sends nothing else again.
         </p>
       </section>
 

@@ -58,6 +58,7 @@ import { RESET_CONFIRM, RESET_CONFIRM_SYNCING } from '../../src/features/account
 import { SignInCard } from '../../src/features/account/SignInCard';
 import { VenueRow } from '../../src/features/venues/VenueRow';
 import { FamilyCrossPromo } from '../../src/features/family/FamilyCrossPromo';
+import { useUsageSwitch } from '../../src/features/usage/useUsage';
 import { openLink } from '../../src/features/family/hooks';
 import { useLogStore } from '../../src/store/useLogStore';
 import { colors, spacing } from '../../src/theme';
@@ -112,6 +113,7 @@ export default function SettingsScreen() {
   const [busy, setBusy] = useState(false);
   const [report, setReport] = useState<Report | null>(null);
   const [confirmingReset, setConfirmingReset] = useState(false);
+  const usage = useUsageSwitch();
   /**
    * Whether this device syncs, which decides what a reset means.
    *
@@ -484,7 +486,7 @@ export default function SettingsScreen() {
         <Text color={colors.textSecondary} style={styles.body}>
           Log stores your sessions in {STORAGE_ENGINE} on this device, and that is
           the whole of it unless you sign in below. Signing in carries your own
-          log to your own other devices and sends nothing else, ever.
+          log to your own other devices and nothing else.
         </Text>
         <View style={styles.dataStats}>
           <Text variant="caption" color={colors.textTertiary}>
@@ -499,6 +501,21 @@ export default function SettingsScreen() {
             screen and it keeps working with no reception at all.
           </Text>
         ) : null}
+      </Card>
+
+      <SectionHeader title="Usage stats" />
+      <Card>
+        <Text color={colors.textSecondary} style={styles.body}>
+          {usage.on
+            ? 'Once a week Log sends a count of how many times, and on how many days, it was opened. Nothing in it says who you are or what you logged.'
+            : 'Usage stats are off. Log sends no usage counts from this device.'}
+        </Text>
+        <Button
+          label={usage.on ? 'Turn off usage stats' : 'Turn on usage stats'}
+          variant="secondary"
+          size="medium"
+          onPress={usage.toggle}
+        />
       </Card>
 
       {ALLOW_SIGN_IN ? (

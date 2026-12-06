@@ -30,19 +30,77 @@ export const TOP = [
 ];
 
 /**
- * The four guides.
+ * The guides.
  *
- * The order is the one the guides cross-link in, which is roughly the order
- * somebody meets the questions: whether the last month means anything, then
- * how much money it takes, then the arithmetic at the table, then what it
- * costs to lose your temper.
+ * The first four are the original guides, in the order somebody meets the
+ * questions: whether the last month means anything, then how much money it
+ * takes, then the arithmetic at the table, then what it costs to lose your
+ * temper. The six after them came with the SEO update of 2026-12-06: the
+ * numbers a player tracks, then the home game, then the record itself.
  */
 export const GUIDES = [
   ['/running-bad', 'Running bad or playing bad'],
   ['/bankroll', 'How big a bankroll'],
   ['/pot-odds', 'Pot odds and outs'],
   ['/tilt', 'Tilt'],
+  ['/win-rate', 'bb/100 and hourly rate'],
+  ['/buy-in', 'How much to buy in for'],
+  ['/chip-values', 'Poker chip values'],
+  ['/home-game', 'How to host a poker night'],
+  ['/spreadsheet', 'Free poker spreadsheet'],
+  ['/gambling-log', 'A gambling log for taxes'],
 ];
+
+/**
+ * Each guide's share card, drawn by `scripts/build-og.mjs` into
+ * `public/og/<slug>.png` in the style of the front door's.
+ *
+ * Until 2026-12-06 every guide shared the front door's card, so a link to the
+ * chip calculator unfurled as a picture about three apps. A card of its own
+ * says what the link is.
+ */
+export const GUIDE_CARDS = {
+  '/running-bad': {
+    title: 'Running bad, or playing bad?',
+    subtitle: 'How to read a poker downswing, with the arithmetic shown.',
+  },
+  '/bankroll': {
+    title: 'Poker bankroll management',
+    subtitle: 'How many buy-ins you need, and why it depends on your win rate.',
+  },
+  '/pot-odds': {
+    title: 'Pot odds, outs, and the rule of 4',
+    subtitle: 'The exact equities, and the condition almost nobody states.',
+  },
+  '/tilt': {
+    title: 'Tilt is a state before it is a decision',
+    subtitle: 'The hand costs one pot. The two hours after it cost more.',
+  },
+  '/win-rate': {
+    title: 'bb/100 and hourly rate, explained',
+    subtitle: 'A win rate calculator, and how many hours before the number means anything.',
+  },
+  '/buy-in': {
+    title: 'How much to buy in for',
+    subtitle: 'At 1/2, 1/3 and a home game, plus rebuys, top-ups and your bankroll.',
+  },
+  '/chip-values': {
+    title: 'Poker chip values for a home game',
+    subtitle: 'What each color is worth, and the stack every player starts with.',
+  },
+  '/home-game': {
+    title: 'How to host a poker night',
+    subtitle: 'Chips, buy-ins, a blind structure, house rules, and settling up.',
+  },
+  '/spreadsheet': {
+    title: 'A free poker results spreadsheet',
+    subtitle: 'Download it, track every session, and move into the app when you want to.',
+  },
+  '/gambling-log': {
+    title: 'A gambling log for taxes',
+    subtitle: 'What the IRS asks you to record for each session, and an easy way to keep it.',
+  },
+};
 
 /**
  * Log's App Store ID, the number every App Store address carries.
@@ -109,8 +167,8 @@ export const STORE_BADGES = `<p class="stores">
         </p>`;
 
 /**
- * The share card for the pages outside the blog: the front door, the four
- * guides and the privacy notice.
+ * The share card for the front door and the privacy notice. The guides have
+ * cards of their own, in `GUIDE_CARDS` above.
  *
  * The blog index and every post have a card of their own. These pages had
  * none, so a link to the front door or to a guide unfurled with no picture at

@@ -8,8 +8,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Running bad or playing bad? How to tell the difference</title>
-    <meta name="description" content="A winning poker player is behind after 100 hours about one time in six. Here is the arithmetic that says whether a losing stretch is ordinary, and what it takes to know your own numbers." />
+    <title>Poker Downswing: Running Bad or Playing Bad?</title>
+    <meta name="description" content="A winning poker player is behind after 100 hours about one time in six. The arithmetic that says whether a poker downswing is ordinary, and what it takes to know your own numbers." />
     <link rel="canonical" href="https://log.poker/running-bad" />
     <meta name="theme-color" content="#1c211f" />
     <meta name="color-scheme" content="dark" />
@@ -18,22 +18,22 @@
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Log" />
-    <meta property="og:title" content="Running bad or playing bad? How to tell the difference" />
-    <meta property="og:description" content="A winning poker player is behind after 100 hours about one time in six. Here is the arithmetic that says whether a losing stretch is ordinary, and what it takes to know your own numbers." />
+    <meta property="og:title" content="Poker Downswing: Running Bad or Playing Bad?" />
+    <meta property="og:description" content="A winning poker player is behind after 100 hours about one time in six. The arithmetic that says whether a poker downswing is ordinary, and what it takes to know your own numbers." />
     <meta property="og:url" content="https://log.poker/running-bad" />
-    <meta property="og:image" content="https://log.poker/og/home.png" />
+    <meta property="og:image" content="https://log.poker/og/running-bad.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Log: three poker apps for the part that is not the cards" />
+    <meta property="og:image:alt" content="Running bad, or playing bad?. How to read a poker downswing, with the arithmetic shown." />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": "Running bad or playing bad? How to tell the difference",
-        "description": "A winning poker player is behind after 100 hours about one time in six. Here is the arithmetic that says whether a losing stretch is ordinary, and what it takes to know your own numbers.",
+        "headline": "Poker Downswing: Running Bad or Playing Bad?",
+        "description": "A winning poker player is behind after 100 hours about one time in six. The arithmetic that says whether a poker downswing is ordinary, and what it takes to know your own numbers.",
         "url": "https://log.poker/running-bad",
-        "dateModified": "2026-09-03",
+        "dateModified": "2026-12-06",
         "inLanguage": "en",
         "isAccessibleForFree": true,
         "publisher": {
@@ -129,6 +129,51 @@
       }
       footer nav { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
       footer strong { color: var(--muted); }
+      td.text { text-align: left; white-space: normal; }
+      .aside {
+        border-left: 2px solid var(--gold); padding-left: 1.15rem;
+        color: var(--muted); font-size: .95rem;
+      }
+      /* The calculators. Inputs on the page's own ground, answers in gold. */
+      .calc {
+        border: 1px solid var(--rim); border-radius: 3px; background: var(--raised);
+        padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .95rem; margin: 0;
+      }
+      .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .8rem; }
+      .field { display: flex; flex-direction: column; gap: .3rem; font-size: .76rem; color: var(--muted); letter-spacing: .03em; }
+      .field[hidden] { display: none; }
+      input, select {
+        font: inherit; font-size: 1rem; color: var(--cream); background: var(--ground);
+        border: 1px solid var(--ring); border-radius: 2px; padding: .5rem .6rem; width: 100%; min-width: 0;
+      }
+      input:focus, select:focus { border-color: var(--gold); outline: none; }
+      .modes { border: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; }
+      .modes legend { padding: 0; margin-bottom: .4rem; font-size: .76rem; color: var(--muted); }
+      .modes label { display: flex; align-items: center; gap: .45rem; font-size: .95rem; }
+      .modes input { width: auto; accent-color: var(--gold); }
+      .hint { color: var(--dim); font-size: .82rem; }
+      .chips { display: flex; flex-direction: column; gap: .6rem; }
+      .chip-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: .8rem; }
+      .card { display: flex; flex-direction: column; gap: .8rem; }
+      .card-head { color: var(--muted); }
+      .warn { color: var(--gold); }
+      .out { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .9rem; }
+      .out div { display: flex; flex-direction: column; gap: .15rem; }
+      .out .k { font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); }
+      .out .v { font-family: var(--serif); font-size: 1.55rem; color: var(--gold); font-variant-numeric: tabular-nums; line-height: 1.2; }
+      .out .s { font-size: .78rem; color: var(--dim); }
+      .button {
+        font: inherit; font-size: .9rem; color: var(--ground); background: var(--gold);
+        border: none; border-radius: 2px; padding: .6rem 1rem; cursor: pointer;
+      }
+      /* The chip card prints on its own, dark ink on white paper. */
+      @media print {
+        body { background: #fff; color: #000; }
+        body * { visibility: hidden; }
+        #card, #card * { visibility: visible; color: #000; }
+        #card { position: absolute; left: 0; top: 0; width: 100%; }
+        th, td { border-color: #999; }
+      }
     </style>
   </head>
   <body>
@@ -149,7 +194,7 @@
         <p class="eyebrow">Observe</p>
         <h1>Running bad, or playing bad?</h1>
         <p class="lede">
-          It is the question every losing stretch provokes, and it has an
+          It is the question every poker downswing provokes, and it has an
           answer. Not a certain one, but a useful one: whether a stretch like
           this is ordinary for a player with your win rate and your swings.
           For most rough stretches, it is.
@@ -273,6 +318,11 @@
             the panic is what makes the leak.
           </p>
         </div>
+        <p class="aside">
+          <strong>Check your variance.</strong> Put in your own win rate and standard deviation and see the band for your own swings.
+          <a href="https://untilt.poker/variance-calculator/">The poker variance calculator</a>
+          on untilt.poker draws it for your own win rate and swings.
+        </p>
       </section>
 
       <section>
@@ -319,6 +369,12 @@
           <a href="/bankroll">How big a bankroll</a>
           <a href="/pot-odds">Pot odds and outs</a>
           <a href="/tilt">Tilt</a>
+          <a href="/win-rate">bb/100 and hourly rate</a>
+          <a href="/buy-in">How much to buy in for</a>
+          <a href="/chip-values">Poker chip values</a>
+          <a href="/home-game">How to host a poker night</a>
+          <a href="/spreadsheet">Free poker spreadsheet</a>
+          <a href="/gambling-log">A gambling log for taxes</a>
           <a href="/blog/">The Log Blog</a>
           <a href="/sitemap/">Sitemap</a>
           <a href="/privacy">Privacy</a>

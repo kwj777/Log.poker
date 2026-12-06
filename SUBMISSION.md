@@ -375,21 +375,24 @@ and both are editable later without a build.
 #### Keywords
 
 ```
-session,variance,winrate,downswing,tournament,hourly,journal,cash,game,live,stakes,casino,roi
+bankroll,variance,winrate,downswing,tournament,hourly,journal,cash,game,live,stakes,casino,roi,home
 ```
 
-93 of the 100 characters. Three rules are load bearing and easy to get wrong:
-the field is comma separated with **no space after the comma**, because a space
-costs a character; Apple indexes the name and the keyword field together, so
-repeating `poker`, `session`, `tracker` or `log` here would spend characters on
-words already covered; and singulars match plurals, so nothing on that list
-needs an `s`.
+99 of the 100 characters (Kevin, 2026-12-06, from US Google keyword data). Three
+rules are load bearing and easy to get wrong: the field is comma separated with
+**no space after the comma**, because a space costs a character; Apple indexes
+the name and the keyword field together, so repeating `poker`, `session`,
+`tracker` or `log` here would spend characters on words already covered; and
+singulars match plurals, so nothing on that list needs an `s`.
 
-The list above was written for a name that said bankroll rather than session,
-and Log tracks sessions rather than a bankroll (Kevin, 2026-10-08), so the name
-is the one in the table. That leaves `session` repeating it: its eight
-characters, comma included, can go to another word in a later metadata edit,
-which needs no build.
+`session` came off this list because the name already carries it, and its
+characters went to `bankroll` and `home`: "poker bankroll" and "home game" are
+both searched more than anything the old list held. A keyword change is a
+metadata edit that ships with the next version Kevin submits; it needs no
+build of its own.
+
+The list before 2026-12-06, for reference:
+`session,variance,winrate,downswing,tournament,hourly,journal,cash,game,live,stakes,casino,roi`.
 
 `downswing` is on it deliberately. It is what a player types into a search box
 on the night they most want this app, and no competitor's listing is written

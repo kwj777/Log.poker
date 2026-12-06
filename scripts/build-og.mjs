@@ -35,7 +35,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { CARD, PALETTE, SANS, SERIF, card, playedHand } from './draw-hand.mjs';
-import { HOME_CARD } from './pages.mjs';
+import { GUIDE_CARDS, HOME_CARD } from './pages.mjs';
 import { TAGLINE, TITLE, figureOf, longDate, readPosts, statOf } from './posts.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -230,6 +230,19 @@ write(HOME_CARD.name, shareCard({
   eyebrow: 'Log',
   where: 'log.poker',
 }));
+
+// Each guide, in the front door's style: the family mark, the page's own
+// words, and its address where the front door's says log.poker.
+for (const [slug, { title, subtitle }] of Object.entries(GUIDE_CARDS)) {
+  write(slug.slice(1), shareCard({
+    title,
+    subtitle,
+    footer: null,
+    cards: [],
+    eyebrow: 'Log',
+    where: `log.poker${slug}`,
+  }));
+}
 
 for (const post of posts) {
   write(post.slug, shareCard({

@@ -1,5 +1,5 @@
 /**
- * The content pages: four guides, written once and rendered here.
+ * The content pages: the guides, written once and rendered here.
  *
  *   node scripts/build-content.mjs           write public/<slug>.html
  *   node scripts/build-content.mjs --check   fail if any file is out of date
@@ -32,11 +32,19 @@
  * the end. A page that withholds the answer to make you install something is
  * the genre this is trying not to be in.
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { APP_STORE_BANNER, GUIDES, HOME_CARD } from './pages.mjs';
+import { buyIn } from './guides/buy-in.mjs';
+import { chipValues } from './guides/chip-values.mjs';
+import { gamblingLog } from './guides/gambling-log.mjs';
+import { homeGame } from './guides/home-game.mjs';
+import { BANKROLL_SCRIPT, bankrollCalculator } from './guides/bankroll-calc.mjs';
+import { next, varianceLink } from './guides/kit.mjs';
+import { SHEET_EXAMPLE, SHEET_FILES, SHEET_HEADERS, csv, spreadsheet } from './guides/spreadsheet.mjs';
+import { winRatePage } from './guides/win-rate.mjs';
+import { APP_STORE_BANNER, GUIDES, GUIDE_CARDS, HOME_CARD } from './pages.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = join(ROOT, 'public');
@@ -270,7 +278,52 @@ const STYLE = `      :root {
         display: flex; flex-direction: column; gap: .9rem;
       }
       footer nav { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
-      footer strong { color: var(--muted); }`;
+      footer strong { color: var(--muted); }
+      td.text { text-align: left; white-space: normal; }
+      .aside {
+        border-left: 2px solid var(--gold); padding-left: 1.15rem;
+        color: var(--muted); font-size: .95rem;
+      }
+      /* The calculators. Inputs on the page's own ground, answers in gold. */
+      .calc {
+        border: 1px solid var(--rim); border-radius: 3px; background: var(--raised);
+        padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .95rem; margin: 0;
+      }
+      .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .8rem; }
+      .field { display: flex; flex-direction: column; gap: .3rem; font-size: .76rem; color: var(--muted); letter-spacing: .03em; }
+      .field[hidden] { display: none; }
+      input, select {
+        font: inherit; font-size: 1rem; color: var(--cream); background: var(--ground);
+        border: 1px solid var(--ring); border-radius: 2px; padding: .5rem .6rem; width: 100%; min-width: 0;
+      }
+      input:focus, select:focus { border-color: var(--gold); outline: none; }
+      .modes { border: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; }
+      .modes legend { padding: 0; margin-bottom: .4rem; font-size: .76rem; color: var(--muted); }
+      .modes label { display: flex; align-items: center; gap: .45rem; font-size: .95rem; }
+      .modes input { width: auto; accent-color: var(--gold); }
+      .hint { color: var(--dim); font-size: .82rem; }
+      .chips { display: flex; flex-direction: column; gap: .6rem; }
+      .chip-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: .8rem; }
+      .card { display: flex; flex-direction: column; gap: .8rem; }
+      .card-head { color: var(--muted); }
+      .warn { color: var(--gold); }
+      .out { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .9rem; }
+      .out div { display: flex; flex-direction: column; gap: .15rem; }
+      .out .k { font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); }
+      .out .v { font-family: var(--serif); font-size: 1.55rem; color: var(--gold); font-variant-numeric: tabular-nums; line-height: 1.2; }
+      .out .s { font-size: .78rem; color: var(--dim); }
+      .button {
+        font: inherit; font-size: .9rem; color: var(--ground); background: var(--gold);
+        border: none; border-radius: 2px; padding: .6rem 1rem; cursor: pointer;
+      }
+      /* The chip card prints on its own, dark ink on white paper. */
+      @media print {
+        body { background: #fff; color: #000; }
+        body * { visibility: hidden; }
+        #card, #card * { visibility: visible; color: #000; }
+        #card { position: absolute; left: 0; top: 0; width: 100%; }
+        th, td { border-color: #999; }
+      }`;
 
 /** Every guide, in the order the footer lists them. */
 /** The guides cross-link each other; the list itself lives in `pages.mjs`. */
@@ -300,8 +353,12 @@ const CREDIT = `<p class="credit">Built by <a href="https://lunarwebstudio.com/"
  * page: no rating, no author invented for the byline, no date pretending the
  * page was revised when it was not.
  */
-const render = ({ slug, title, description, updated, body, type = 'Article' }) => {
+const render = ({ slug, title, description, updated, body, script = '', type = 'Article' }) => {
   const url = `${SITE}${slug}`;
+  // A guide's own card when it has one; the privacy notice keeps the front door's.
+  const card = GUIDE_CARDS[slug];
+  const image = card ? slug.slice(1) : HOME_CARD.name;
+  const alt = card ? `${card.title}. ${card.subtitle}` : HOME_CARD.alt;
   const others = NAV.filter(([href]) => href !== slug);
   return `<!doctype html>
 <!--
@@ -326,10 +383,10 @@ const render = ({ slug, title, description, updated, body, type = 'Article' }) =
     <meta property="og:title" content="${title}" />
     <meta property="og:description" content="${description}" />
     <meta property="og:url" content="${url}" />
-    <meta property="og:image" content="${SITE}/og/${HOME_CARD.name}.png" />
+    <meta property="og:image" content="${SITE}/og/${image}.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="${HOME_CARD.alt}" />
+    <meta property="og:image:alt" content="${alt}" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">
 ${JSON.stringify(
@@ -375,34 +432,24 @@ ${slug === '/privacy' ? '' : '          <a href="/privacy">Privacy</a>\n'}      
         ${CREDIT}
       </footer>
     </div>
-  </body>
+${script ? `${script}\n` : ''}  </body>
 </html>
 `;
 };
-
-/** The one call to action each page ends on, after it has answered the question. */
-const next = ({ verb, name, href, what }) => `      <section>
-        <div class="next">
-          <span class="verb">${verb}</span>
-          <span class="name">${name}</span>
-          <p>${what}</p>
-          <p><a href="${href}">${href.startsWith('/') ? `log.poker${href.replace(/\/$/, '')}` : href.replace('https://', '')}</a></p>
-        </div>
-      </section>`;
 
 /* ---------------------------------------------------------------- page 1 */
 
 const runningBad = {
   slug: '/running-bad',
-  title: 'Running bad or playing bad? How to tell the difference',
+  title: 'Poker Downswing: Running Bad or Playing Bad?',
   description:
-    'A winning poker player is behind after 100 hours about one time in six. Here is the arithmetic that says whether a losing stretch is ordinary, and what it takes to know your own numbers.',
-  updated: '2026-09-03',
+    'A winning poker player is behind after 100 hours about one time in six. The arithmetic that says whether a poker downswing is ordinary, and what it takes to know your own numbers.',
+  updated: '2026-12-06',
   body: `      <header>
         <p class="eyebrow">Observe</p>
         <h1>Running bad, or playing bad?</h1>
         <p class="lede">
-          It is the question every losing stretch provokes, and it has an
+          It is the question every poker downswing provokes, and it has an
           answer. Not a certain one, but a useful one: whether a stretch like
           this is ordinary for a player with your win rate and your swings.
           For most rough stretches, it is.
@@ -498,6 +545,7 @@ ${VARIANCE_ROWS.map(
             the panic is what makes the leak.
           </p>
         </div>
+${varianceLink('Put in your own win rate and standard deviation and see the band for your own swings.')}
       </section>
 
       <section>
@@ -542,15 +590,16 @@ ${next({
 
 const bankroll = {
   slug: '/bankroll',
-  title: 'How big a bankroll, and where 20 buy-ins comes from',
+  title: 'Poker Bankroll Management: How Many Buy-Ins You Need',
   description:
-    'Risk of ruin has a closed form: exp(-2wB/s squared). Run the numbers and the famous 20 buy-in rule turns out to depend far more on your win rate than on the 20.',
-  updated: '2026-09-03',
+    'Poker bankroll management by the numbers: risk of ruin has a closed form, the 20 buy-in rule depends more on your win rate than on the 20, and a calculator runs it for you.',
+  updated: '2026-12-06',
+  script: BANKROLL_SCRIPT,
   body: `      <header>
-        <p class="eyebrow">Observe</p>
+        <p class="eyebrow">Poker bankroll management</p>
         <h1>How big a bankroll?</h1>
         <p class="lede">
-          Everyone has heard 20 buy-ins, or 30, or 50. The number by itself is
+          Every rule of poker bankroll management says 20 buy-ins, or 30, or 50. The number by itself is
           useless, because the thing it protects against depends on two
           quantities nobody quotes alongside it. Here is the actual formula and
           what it says.
@@ -642,6 +691,8 @@ ${RUIN_BUY_INS.map((n) => {
         </p>
       </section>
 
+${bankrollCalculator()}
+
       <section>
         <h2>What the formula leaves out</h2>
         <ul>
@@ -673,6 +724,12 @@ ${RUIN_BUY_INS.map((n) => {
             wrong about it is survivable.
           </p>
         </div>
+${varianceLink('The same two numbers set how deep your downswings run.')}
+        <p>
+          A buy-in is the unit all of this is counted in:
+          <a href="/buy-in">how much to buy in for</a> has the common buy-ins
+          at 1/2, 1/3 and 2/5.
+        </p>
       </section>
 
 ${next({
@@ -792,6 +849,13 @@ ${OUTS_ROWS.map((row) => {
             quietly stand in for the other.
           </p>
         </div>
+        <p class="aside">
+          <strong>Practice it, or check a spot.</strong> TiltProof's
+          <a href="https://tiltproof.poker/drills/pot-odds">pot odds drill</a>
+          puts the price in front of you until the answer is automatic, and its
+          <a href="https://tiltproof.poker/odds-calculator">poker odds calculator</a>
+          gives the exact equity for any hand and board.
+        </p>
       </section>
 
       <section>
@@ -1231,19 +1295,49 @@ const privacy = {
 /* ------------------------------------------------------------------ main */
 
 /**
- * The four guides, then the legal page.
+ * The guides, then the legal page.
  *
  * `privacy` is last and is not in `NAV`, so it links out to the guides and
  * they link to it from the footer without it joining their cross-link ring.
  */
-const PAGES = [runningBad, bankroll, potOdds, tilt, privacy];
+const PAGES = [
+  runningBad,
+  bankroll,
+  potOdds,
+  tilt,
+  winRatePage,
+  buyIn,
+  chipValues,
+  homeGame,
+  spreadsheet,
+  gamblingLog,
+  privacy,
+];
+
+/** Every guide in `GUIDES` is a page here, and nothing else is. */
+const missing = NAV.filter(([href]) => !PAGES.some((page) => page.slug === href));
+if (missing.length > 0) throw new Error(`no page for ${missing.map(([href]) => href).join(', ')}`);
+
+/**
+ * Files that are not pages: the spreadsheet's two downloads. Written and
+ * checked like the pages, so the file a reader downloads is the one the
+ * generator describes.
+ */
+const FILES = [
+  [SHEET_FILES.template, csv([SHEET_HEADERS])],
+  [SHEET_FILES.example, csv([SHEET_HEADERS, ...SHEET_EXAMPLE])],
+];
+
+const OUTPUTS = [
+  ...PAGES.map((page) => [`${page.slug}.html`, render(page), page.title]),
+  ...FILES.map(([path, text]) => [path, text, 'download']),
+];
 
 const check = process.argv.includes('--check');
 let stale = 0;
 
-for (const page of PAGES) {
-  const target = join(PUBLIC, `${page.slug.slice(1)}.html`);
-  const html = render(page);
+for (const [path, text, label] of OUTPUTS) {
+  const target = join(PUBLIC, path.replace(/^\//, ''));
   let current = null;
   try {
     current = readFileSync(target, 'utf8');
@@ -1252,18 +1346,19 @@ for (const page of PAGES) {
   }
 
   if (check) {
-    if (current !== html) {
+    if (current !== text) {
       stale += 1;
-      console.error(`${page.slug} is out of date. Run: npm run build:content`);
+      console.error(`${path} is out of date. Run: npm run build:content`);
     }
     continue;
   }
 
-  writeFileSync(target, html);
-  console.log(`public${page.slug}.html  ${Math.round(html.length / 102.4) / 10}KB  ${page.title}`);
+  mkdirSync(dirname(target), { recursive: true });
+  writeFileSync(target, text);
+  console.log(`public/${path.replace(/^\//, '')}  ${Math.round(text.length / 102.4) / 10}KB  ${label}`);
 }
 
 if (check) {
   if (stale > 0) process.exit(1);
-  console.log(`${PAGES.length} content pages are up to date.`);
+  console.log(`${PAGES.length} content pages and ${FILES.length} downloads are up to date.`);
 }

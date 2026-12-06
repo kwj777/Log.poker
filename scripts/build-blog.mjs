@@ -678,7 +678,7 @@ ${posts.map((post) => `    <item>
  * One sitemap, at the address robots.txt already names.
  *
  * `public/sitemap.xml` stays the hand-written truth for the front door, the app
- * and the four guides, and the posts are appended to a copy of it here, so that
+ * and the guides, and the posts are appended to a copy of it here, so that
  * publishing never means remembering to edit a second file.
  */
 const sitemap = (posts) => {
@@ -754,7 +754,7 @@ ${rows.join('\n')}
 <html lang="en">
 ${head({
   title: 'Everything on log.poker',
-  description: 'Every page on log.poker: the app, the four guides, and every post.',
+  description: 'Every page on log.poker: the app, the guides and calculators, and every post.',
   canonical: `${SITE}/sitemap/`,
   ogType: 'website',
   share: shareCard('blog'),

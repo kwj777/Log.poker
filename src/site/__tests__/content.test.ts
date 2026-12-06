@@ -1,11 +1,11 @@
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { Z_SCORES, normalCdf } from '../../domain/variance';
 
 /**
- * The four guides, checked as published.
+ * The guides, checked as published.
  *
  * A poker page that gets its own arithmetic wrong is worse than no page, and
  * a number typed from memory is how that happens. So every figure in every
@@ -28,7 +28,18 @@ import { Z_SCORES, normalCdf } from '../../domain/variance';
 const ROOT = join(__dirname, '..', '..', '..');
 const read = (...parts: string[]): string => readFileSync(join(ROOT, ...parts), 'utf8');
 
-const SLUGS = ['/running-bad', '/bankroll', '/pot-odds', '/tilt'] as const;
+const SLUGS = [
+  '/running-bad',
+  '/bankroll',
+  '/pot-odds',
+  '/tilt',
+  '/win-rate',
+  '/buy-in',
+  '/chip-values',
+  '/home-game',
+  '/spreadsheet',
+  '/gambling-log',
+] as const;
 type Slug = (typeof SLUGS)[number];
 
 const pages = Object.fromEntries(
@@ -231,9 +242,12 @@ describe('every guide is a page this site can serve', () => {
     expect(netlify).toContain(`to = "${slug}.html"`);
   });
 
-  it.each(SLUGS)('%s has a share card, the front door\'s, at its real size', (slug) => {
-    // A link to a guide used to unfurl with no picture at all.
-    expect(pages[slug]).toContain('<meta property="og:image" content="https://log.poker/og/home.png" />');
+  it.each(SLUGS)('%s has a share card of its own, at its real size', (slug) => {
+    // A link to a guide used to unfurl with no picture at all, and then with
+    // the front door's. Each now has its own, committed beside the others.
+    const name = slug.slice(1);
+    expect(pages[slug]).toContain(`<meta property="og:image" content="https://log.poker/og/${name}.png" />`);
+    expect(existsSync(join(ROOT, 'public', 'og', `${name}.png`))).toBe(true);
     expect(pages[slug]).toContain('<meta property="og:image:width" content="1200" />');
     expect(pages[slug]).toContain('<meta name="twitter:card" content="summary_large_image" />');
   });
@@ -268,13 +282,13 @@ describe('every guide is a page this site can serve', () => {
     expect(pages[slug]).toContain('href="/"');
   });
 
-  it.each(SLUGS)('%s links to the other three', (slug) => {
+  it.each(SLUGS)('%s links to every other guide', (slug) => {
     for (const other of SLUGS.filter((candidate) => candidate !== slug)) {
       expect(pages[slug]).toContain(`href="${other}"`);
     }
   });
 
-  it('all four are in the sitemap, and nothing else was added with them', () => {
+  it('all of them are in the sitemap, and nothing else was added with them', () => {
     const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
     expect(locs).toEqual([
       'https://log.poker/',
@@ -289,6 +303,12 @@ describe('every guide is a page this site can serve', () => {
       '/bankroll': '/app/',
       '/pot-odds': 'https://tiltproof.poker',
       '/tilt': 'https://untilt.poker',
+      '/win-rate': '/app/',
+      '/buy-in': '/app/',
+      '/chip-values': '/app/',
+      '/home-game': '/app/',
+      '/spreadsheet': '/app/',
+      '/gambling-log': '/app/',
     };
     for (const slug of SLUGS) {
       const closing = pages[slug].slice(pages[slug].indexOf('<div class="next">'));

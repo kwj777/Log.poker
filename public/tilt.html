@@ -21,10 +21,10 @@
     <meta property="og:title" content="Tilt is a state before it is a decision" />
     <meta property="og:description" content="The hand that set you off costs one pot. The two hours after it cost more, and they are the only part of a downswing you actually control. What tilt does, and what works at the table." />
     <meta property="og:url" content="https://log.poker/tilt" />
-    <meta property="og:image" content="https://log.poker/og/home.png" />
+    <meta property="og:image" content="https://log.poker/og/tilt.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Log: three poker apps for the part that is not the cards" />
+    <meta property="og:image:alt" content="Tilt is a state before it is a decision. The hand costs one pot. The two hours after it cost more." />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">
       {
@@ -129,6 +129,51 @@
       }
       footer nav { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
       footer strong { color: var(--muted); }
+      td.text { text-align: left; white-space: normal; }
+      .aside {
+        border-left: 2px solid var(--gold); padding-left: 1.15rem;
+        color: var(--muted); font-size: .95rem;
+      }
+      /* The calculators. Inputs on the page's own ground, answers in gold. */
+      .calc {
+        border: 1px solid var(--rim); border-radius: 3px; background: var(--raised);
+        padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .95rem; margin: 0;
+      }
+      .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .8rem; }
+      .field { display: flex; flex-direction: column; gap: .3rem; font-size: .76rem; color: var(--muted); letter-spacing: .03em; }
+      .field[hidden] { display: none; }
+      input, select {
+        font: inherit; font-size: 1rem; color: var(--cream); background: var(--ground);
+        border: 1px solid var(--ring); border-radius: 2px; padding: .5rem .6rem; width: 100%; min-width: 0;
+      }
+      input:focus, select:focus { border-color: var(--gold); outline: none; }
+      .modes { border: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; }
+      .modes legend { padding: 0; margin-bottom: .4rem; font-size: .76rem; color: var(--muted); }
+      .modes label { display: flex; align-items: center; gap: .45rem; font-size: .95rem; }
+      .modes input { width: auto; accent-color: var(--gold); }
+      .hint { color: var(--dim); font-size: .82rem; }
+      .chips { display: flex; flex-direction: column; gap: .6rem; }
+      .chip-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: .8rem; }
+      .card { display: flex; flex-direction: column; gap: .8rem; }
+      .card-head { color: var(--muted); }
+      .warn { color: var(--gold); }
+      .out { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .9rem; }
+      .out div { display: flex; flex-direction: column; gap: .15rem; }
+      .out .k { font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); }
+      .out .v { font-family: var(--serif); font-size: 1.55rem; color: var(--gold); font-variant-numeric: tabular-nums; line-height: 1.2; }
+      .out .s { font-size: .78rem; color: var(--dim); }
+      .button {
+        font: inherit; font-size: .9rem; color: var(--ground); background: var(--gold);
+        border: none; border-radius: 2px; padding: .6rem 1rem; cursor: pointer;
+      }
+      /* The chip card prints on its own, dark ink on white paper. */
+      @media print {
+        body { background: #fff; color: #000; }
+        body * { visibility: hidden; }
+        #card, #card * { visibility: visible; color: #000; }
+        #card { position: absolute; left: 0; top: 0; width: 100%; }
+        th, td { border-color: #999; }
+      }
     </style>
   </head>
   <body>
@@ -266,6 +311,12 @@
           <a href="/running-bad">Running bad or playing bad</a>
           <a href="/bankroll">How big a bankroll</a>
           <a href="/pot-odds">Pot odds and outs</a>
+          <a href="/win-rate">bb/100 and hourly rate</a>
+          <a href="/buy-in">How much to buy in for</a>
+          <a href="/chip-values">Poker chip values</a>
+          <a href="/home-game">How to host a poker night</a>
+          <a href="/spreadsheet">Free poker spreadsheet</a>
+          <a href="/gambling-log">A gambling log for taxes</a>
           <a href="/blog/">The Log Blog</a>
           <a href="/sitemap/">Sitemap</a>
           <a href="/privacy">Privacy</a>

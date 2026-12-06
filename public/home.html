@@ -31,10 +31,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Log: poker apps for the part that is not the cards</title>
+    <title>Log: Free Poker Session Tracker and Bankroll Log</title>
     <meta
       name="description"
-      content="Three poker apps. TiltProof drills the odds, Log tracks your sessions and answers whether you are running bad or playing bad, and Untilt is the mental game. All of Log is free, offline, no account."
+      content="Log a live or home-game session in 10 seconds. Bankroll, hourly rate, variance and a hand journal, offline with no account."
     />
     <link rel="canonical" href="https://log.poker/" />
     <meta name="theme-color" content="#1c211f" />
@@ -112,6 +112,10 @@
         font-size: clamp(2.2rem, 11vw, 3.2rem); line-height: 1.04; text-wrap: balance;
       }
       h1 .caps { color: var(--gold); letter-spacing: .02em; }
+      .plain {
+        margin: 0; font-family: var(--serif); color: var(--cream);
+        font-size: clamp(1.05rem, 4vw, 1.2rem); line-height: 1.4;
+      }
       .verbs {
         margin: 0; font-size: clamp(.76rem, 3.4vw, .88rem);
         letter-spacing: .28em; text-transform: uppercase; color: var(--muted);
@@ -182,6 +186,7 @@
           </g>
         </svg>
         <h1>Be the <span class="caps">LOG</span>.</h1>
+        <p class="plain">A free poker session tracker and bankroll log.</p>
         <p class="verbs">Learn &middot; Observe &middot; Ground</p>
         <p class="lede">
           Three poker apps for the part of the game that is not the cards. The
@@ -245,7 +250,7 @@
           <h2>The questions, answered here</h2>
         </div>
         <p>
-          Four guides with the arithmetic shown. Each one answers its question
+          Guides and calculators with the arithmetic shown. Each one answers its question
           in full on the page, because a page that withholds the answer to make
           you install something is not worth writing. One-off hands and the
           numbers behind them go on <a href="/blog/">the blog</a> instead.
@@ -284,6 +289,63 @@
             <span class="what">
               The hand costs one pot. The two hours after it cost more, and
               they are the only part of a downswing you control.
+            </span>
+          </a>
+          <a class="app o" href="/win-rate">
+            <span class="verb">Observe</span>
+            <span class="name">bb/100 and hourly rate</span>
+            <span class="what">
+              A win rate calculator, and how many hours it takes before the
+              number tells you anything.
+            </span>
+          </a>
+          <a class="app o" href="/buy-in">
+            <span class="verb">Observe</span>
+            <span class="name">How much to buy in for</span>
+            <span class="what">
+              At 1/2, 1/3 and a home game, with rebuys, top-ups and what a
+              buy-in means for your bankroll.
+            </span>
+          </a>
+          <a class="app o" href="/spreadsheet">
+            <span class="verb">Observe</span>
+            <span class="name">A free poker spreadsheet</span>
+            <span class="what">
+              One row a session, the formulas for a running bankroll, and the
+              same columns Log imports.
+            </span>
+          </a>
+          <a class="app o" href="/gambling-log">
+            <span class="verb">Observe</span>
+            <span class="name">A gambling log for taxes</span>
+            <span class="what">
+              What the IRS asks you to record for each session, and an easy
+              way to keep it.
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <section id="home-games">
+        <div>
+          <p class="eyebrow">Home games</p>
+          <h2>Running the game yourself</h2>
+        </div>
+        <div class="apps">
+          <a class="app o" href="/chip-values">
+            <span class="verb">Calculate</span>
+            <span class="name">Poker chip values</span>
+            <span class="what">
+              What each color is worth and the stack every player starts with,
+              for a cash game or a tournament, with a card to print.
+            </span>
+          </a>
+          <a class="app o" href="/home-game">
+            <span class="verb">Host</span>
+            <span class="name">How to host a poker night</span>
+            <span class="what">
+              Buy-ins, a blind structure, house rules to agree first, and how
+              to settle up at the end.
             </span>
           </a>
         </div>
@@ -349,6 +411,15 @@
         <p>
           <a href="/blog/">The Log Blog</a> &middot; hands, numbers, and the
           part of the game that is not the cards.
+        </p>
+        <p>
+          Home games: <a href="/chip-values">chip values</a> &middot;
+          <a href="/home-game">hosting a poker night</a> &middot;
+          <a href="/buy-in">buy-ins</a>. Your numbers:
+          <a href="/win-rate">win rate</a> &middot;
+          <a href="/bankroll">bankroll</a> &middot;
+          <a href="/spreadsheet">spreadsheet</a> &middot;
+          <a href="/gambling-log">gambling log</a>.
         </p>
         <p>
           <a href="/sitemap/">Everything on this site</a>, on one page.

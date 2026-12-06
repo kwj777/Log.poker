@@ -34,8 +34,19 @@ const manifest = JSON.parse(read('public', 'manifest.webmanifest'));
  */
 const DASHES = new RegExp(`[${String.fromCharCode(0x2013, 0x2014)}]`);
 const buildScript = read('scripts', 'build-web.mjs');
-/** The four guides, as the files build-content.mjs writes into public/. */
-const GUIDES_ON_DISK = ['running-bad', 'bankroll', 'pot-odds', 'tilt'];
+/** The guides, as the files build-content.mjs writes into public/. */
+const GUIDES_ON_DISK = [
+  'running-bad',
+  'bankroll',
+  'pot-odds',
+  'tilt',
+  'win-rate',
+  'buy-in',
+  'chip-values',
+  'home-game',
+  'spreadsheet',
+  'gambling-log',
+];
 
 /**
  * Ways of promising that nothing is sent anywhere, which sync made false.
@@ -504,7 +515,7 @@ describe('the site is findable', () => {
   });
 
   it('lists the front door, the app and the guides, and nothing else', () => {
-    // The guides earn their place by answering four different questions;
+    // The guides earn their place by answering different questions;
     // src/site/__tests__/content.test.ts is where that is held to. What this
     // one guards is the boundary: no near-duplicate slipping in beside them,
     // and no /chip, /apps or per-route /app page.
@@ -515,6 +526,12 @@ describe('the site is findable', () => {
       'https://log.poker/bankroll',
       'https://log.poker/pot-odds',
       'https://log.poker/tilt',
+      'https://log.poker/win-rate',
+      'https://log.poker/buy-in',
+      'https://log.poker/chip-values',
+      'https://log.poker/home-game',
+      'https://log.poker/spreadsheet',
+      'https://log.poker/gambling-log',
     ]);
   });
 

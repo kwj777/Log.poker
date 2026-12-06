@@ -257,7 +257,7 @@ Two pages, both under Grow users, Store presence, and both need saving.
 | Field | Value |
 | --- | --- |
 | App name | `Log: Poker Session Tracker` |
-| Short description | 80 characters, with no price words. Play's guidance keeps "free", "best", "#1" and the like out of this field, so the App Store's promotional text cannot be trimmed into it. |
+| Short description | `Poker session tracker and bankroll log for live and home games. Works offline.` (78 of 80; Kevin, 2026-12-06). No price words: Play's guidance keeps "free", "best", "#1" and the like out of this field, so the App Store's promotional text cannot be trimmed into it. |
 | Full description | The App Store description, with each paragraph joined onto one line, because Play keeps the line breaks. Leave out the sentences about price: Play shows Free on the listing itself, and its guidance keeps price wording out of the listing text. |
 | App icon | `design/play-icon-512.png`. Google's spec says 32-bit PNG and this one is 24-bit; if the upload is refused, it needs an alpha channel added, fully opaque. |
 | Feature graphic | `design/play-feature-graphic.png` |

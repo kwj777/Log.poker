@@ -117,10 +117,10 @@ a price is three chances for two of them to go stale.
 ### The copy rule, and its second half
 
 **No price appears anywhere on log.poker.** Not on the front door, not on the
-four guides, not on `/chip`. Somebody who has used none of the three has no way
+guides, not on `/chip`. Somebody who has used none of the three has no way
 to value one, and a number in front of them prices the family before it has
 earned anything; the pass is sold inside each app at the moment of need instead.
-`src/site/__tests__` and `src/campaign/__tests__` enforce that on all six pages.
+`src/site/__tests__` and `src/campaign/__tests__` enforce that on every page.
 
 Carrying no number is not the same as saying nothing about money, though, and
 that is the half that is easy to lose: **every page says how much of each app is
@@ -209,7 +209,8 @@ the build.
 |---|---|
 | `/` | `public/home.html`, renamed to `index.html` at build time. Static, no bundle, no external request of any kind. |
 | `/app` | Log. The whole Expo export, moved wholesale into `dist/app`. |
-| `/running-bad`, `/bankroll`, `/pot-odds`, `/tilt` | The guides. See [The guides](#the-guides). |
+| `/running-bad`, `/bankroll`, `/pot-odds`, `/tilt`, `/win-rate`, `/buy-in`, `/chip-values`, `/home-game`, `/spreadsheet`, `/gambling-log` | The guides. See [The guides](#the-guides). |
+| `/files/*.csv` | The spreadsheet page's two downloads, written by `build-content.mjs`. |
 | `/blog` | The Log Blog, generated from `content/blog`. See [The blog](#the-blog). |
 | `/chip` | The card protector landing. See [The chip campaign](#the-chip-campaign). |
 | `/apps` | 301 to `/`, which now lists the family. |
@@ -340,7 +341,7 @@ Three things are worth knowing before changing any of it:
 ### Where a post sends you next
 
 Each post ends on **one** call to action, chosen to match what the post is
-actually about. That is the shape the four guides settled on first, and the
+actually about. That is the shape the guides settled on first, and the
 blog follows it rather than carrying a row of three apps on every page.
 
 | | |
@@ -389,10 +390,10 @@ code as the diagram in the post, with the post's first `::: stat` in gold
 beside it. A post with no figure opens on that stat alone, under the title, and
 a post with neither gets its title alone.
 
-`og/home.png` is the card for every page outside the blog: the front door,
-the four guides and the privacy notice. Its words are `HOME_CARD` in
-`scripts/pages.mjs`, which `build-content.mjs` also reads for the guides'
-`og:image`.
+`og/home.png` is the card for the front door and the privacy notice. Its words
+are `HOME_CARD` in `scripts/pages.mjs`. Each guide has a card of its own,
+`og/<slug>.png`, drawn from `GUIDE_CARDS` in the same file, which
+`build-content.mjs` also reads for each guide's `og:image`.
 
 Run it after adding a post and commit the PNG. It needs `@resvg/resvg-js`,
 which is a dev dependency and deliberately nothing the deploy touches.
@@ -494,15 +495,30 @@ resolves deep links, and reads and writes sessions, rebuys and hands.
 
 ## The guides
 
-Four pages that answer a question somebody actually types into a search engine,
-each one linked from the front door and from the other three:
+Pages that answer a question somebody actually types into a search engine,
+each one linked from the front door and, through the footer, from all the
+others:
 
 | | |
 |---|---|
-| `/running-bad` | What an ordinary downswing looks like, and the chance a winning player is behind after a given number of hours. |
-| `/bankroll` | Risk of ruin, and what the 20 buy-in rule is really a claim about. |
-| `/pot-odds` | Outs, exact equities, and the two ways the rule of 2 and 4 misleads. |
+| `/running-bad` | What an ordinary poker downswing looks like, and the chance a winning player is behind after a given number of hours. |
+| `/bankroll` | Risk of ruin, what the 20 buy-in rule is really a claim about, and a bankroll calculator. |
+| `/pot-odds` | Outs, exact equities, and the two ways the rule of 2 and 4 misleads. Links to TiltProof's pot odds drill and odds calculator rather than competing with them. |
 | `/tilt` | What tilt costs, what it is, and what works at the table. |
+| `/win-rate` | bb/100 and hourly rate, a win rate calculator, and how many hours it takes before a win rate means anything. |
+| `/buy-in` | Buy-ins at 1/2, 1/3, 2/5 and home games, rebuys and top-ups. |
+| `/chip-values` | A chip value and distribution calculator for a home cash game or tournament, with a printable card. |
+| `/home-game` | Hosting a poker night: chips, a blind structure, house rules, settling up. |
+| `/spreadsheet` | A downloadable results spreadsheet whose headings are Log's own import headings. |
+| `/gambling-log` | The record the IRS describes in Publication 529, and how Log's export covers it. Record keeping, not tax advice. |
+
+The new six (2026-12-06) live one per file in `scripts/guides/`, and
+`build-content.mjs` renders them with the first four. Running bad, bankroll and
+win rate link to the variance calculator on untilt.poker instead of building a
+second one. The calculators prerender a worked answer at build time and then
+run in the browser, and the browser gets the very functions the build ran
+(`source()` in `scripts/guides/kit.mjs`), so the two cannot disagree.
+`src/site/__tests__/guides.test.ts` checks them.
 
 They are generated rather than hand-written:
 
@@ -512,10 +528,10 @@ npm run build:content -- --check # fail if any committed page is out of date
 ```
 
 `scripts/build-content.mjs` holds the copy, and the reason it exists is the
-same reason the icon script does. The four pages share a head, a mark, a nav,
+same reason the icon script does. The pages share a head, a mark, a nav,
 a footer and about a hundred lines of CSS, and every page here paints with no
 external request of any kind, not even a font, so that CSS has to be inline on
-each of them. Four copies of it is four chances to change three.
+each of them. Ten copies of it is ten chances to change nine.
 
 **Every number in every table is computed, never typed.** A poker page that
 gets its own arithmetic wrong is worse than no page.
@@ -1152,20 +1168,21 @@ One conformance suite, `src/data/__tests__/repositoryContract.ts`, runs against
 errors are asserted once, so a bug cannot reproduce on only one platform.
 
 ```
-Test Suites: 117 passed
-Tests:       2505 passed
+Test Suites: 118 passed
+Tests:       2615 passed
 
   dexieRepository       153   the IndexedDB path, against real IndexedDB
   sqlRepository         150   the SQLite path, against real SQLite
+  content               117   every figure in the guides, re-derived and read back
   site                   81   the marketing/app split, the PWA, the sitemap
   bundle                 72   the server-side merge: two devices and one bundle
   handOffs               67   where a hand-off goes, and what the four offer cards say
   sessionImport          67   reading a session-summary export
   tournaments            67   ROI, its interval, cash rate, dry runs, finishes
-  content                63   every figure in the guides, re-derived and read back
   signinEndpoint         61   the free door, and every bound on it
   stats                  60   P/L, rebuys, duration, win rate, groupings
   syncingRepository      59   two devices and one server, no fakes in between
+  guides                 56   the calculators, the spreadsheet import, the SEO links
   copy                   54   what the sign-in and the sync are allowed to say
   verify                 54   checking a token, and every way past it that must not work
   endpoint               49   the sync endpoint, end to end

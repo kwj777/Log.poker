@@ -1,7 +1,8 @@
+import { usePathname } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 
-import { AWAY_MS, setUsageOn, usageIsOn, usageOpened } from './usage';
+import { AWAY_MS, featureOfPath, setUsageOn, usageFeature, usageIsOn, usageOpened } from './usage';
 
 /** How long after launch before anything is sent: never in the way of the first screen. */
 const DELAY_MS = 5000;
@@ -31,6 +32,19 @@ export function useUsageOpens(): void {
       sub.remove();
     };
   }, []);
+}
+
+/**
+ * Notes which screen is showing, for the weekly row's `features`: the screen
+ * by its route, never a session, a hand or anything on it. Mounted once, in
+ * the root layout.
+ */
+export function useUsageScreens(): void {
+  const pathname = usePathname();
+  useEffect(() => {
+    const name = featureOfPath(pathname);
+    if (name) void usageFeature(name);
+  }, [pathname]);
 }
 
 /** The menu's switch: whether usage stats are on, and a way to flip it. */

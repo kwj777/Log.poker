@@ -499,8 +499,10 @@ first build that has usage counts):
 
 - **Usage Data, Product Interaction.** Purpose: Analytics. Not used for
   tracking. Once a week, how many times and on how many days the app was
-  opened in the last seven days, which build, and a tenure band; plus
-  one-time "installed" and "usage stats off/on" notes. Sent to untilt.poker's
+  opened in the last seven days, which build, and a tenure band, and (from
+  the first build after 2026-12-09) which screens were used that week, only
+  whether each was used, never which session or hand. The answer stays the
+  same category. Plus one-time "installed" and "usage stats off/on" notes. Sent to untilt.poker's
   `/api/usage` with no identifier, no cookie and no token, kept only as sums
   (`src/features/usage/counts.ts`). On by default, switch in Settings, "Usage
   stats".

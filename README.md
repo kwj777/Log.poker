@@ -1168,8 +1168,8 @@ One conformance suite, `src/data/__tests__/repositoryContract.ts`, runs against
 errors are asserted once, so a bug cannot reproduce on only one platform.
 
 ```
-Test Suites: 118 passed
-Tests:       2615 passed
+Test Suites: 120 passed
+Tests:       2630 passed
 
   dexieRepository       153   the IndexedDB path, against real IndexedDB
   sqlRepository         150   the SQLite path, against real SQLite
@@ -1231,6 +1231,7 @@ Tests:       2615 passed
   importIntegration      13   parse → store → read back, against real SQLite
   logHand                13   logging a hand, the optional board, and the reset after a bad one
   rateLimit              13   how often one person may ask, and what a refusal costs
+  usageScreens           13   which screens the weekly usage row names, and never which session
   columns                12   header matching
   carryOver              11   how often the night before is worth mentioning, in both directions
   csvWriter              11   writing CSV, and reading back exactly what was written
@@ -1289,6 +1290,7 @@ Tests:       2615 passed
   leaveLiveSession        2   leaving a running session without ending it
   newSessionDefaults      2   where the pre-filled session says its numbers came from
   safeArea                2   the top inset, on a phone with a notch and without
+  usageWrites             2   an open and a screen noted in the same moment both kept
 ```
 
 `npm run check:prose` is the house-style pass (American spellings, no en or em

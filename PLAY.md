@@ -221,7 +221,8 @@ privacy policy, ads and app access answers have to be saved first.
 - **App interactions** (App activity; added 2026-12-02 with the first build
   that has usage counts): collected, not shared, not processed ephemerally,
   optional (switch in Settings). Purpose: Analytics. The weekly usage count,
-  with no identifier.
+  and (added 2026-12-09) which screens were used that week, with no
+  identifier.
 - Netlify and Resend are service providers, which the form does not count as
   sharing.
 - Not collected: location, identifiers, diagnostics, financial info,

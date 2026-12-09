@@ -13,12 +13,14 @@ describe('usage counts', () => {
     expect(again.row).toBeNull();
   });
 
-  it('reports a day after install, then weekly, with only the five fields', () => {
+  // Six fields since 2026-12-09: `features`, the screens used that week,
+  // joined the five (see usageScreens.test.ts). It is [] when none were.
+  it('reports a day after install, then weekly, with only the six fields', () => {
     let rec = freshRecord(NOW - 3 * DAY);
     rec = { ...rec, installed: true, opens: [NOW - 2 * DAY, NOW - 2 * DAY + 1000, NOW - DAY] };
     const out = onOpen(rec, NOW, 'android');
-    expect(out.row).toEqual({ app: 'log', shell: 'android', tenure: 'week', opens: 4, days: 3 });
-    expect(Object.keys(out.row ?? {}).sort()).toEqual(['app', 'days', 'opens', 'shell', 'tenure']);
+    expect(out.row).toEqual({ app: 'log', shell: 'android', tenure: 'week', opens: 4, days: 3, features: [] });
+    expect(Object.keys(out.row ?? {}).sort()).toEqual(['app', 'days', 'features', 'opens', 'shell', 'tenure']);
     expect(out.record.reportedAt).toBe(NOW);
     expect(onOpen(out.record, NOW + 6 * DAY, 'android').row).toBeNull();
     expect(onOpen(out.record, NOW + 7 * DAY, 'android').row).not.toBeNull();

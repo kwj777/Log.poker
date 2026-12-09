@@ -1044,13 +1044,13 @@ const privacy = {
   title: 'Privacy policy for Log',
   description:
     'What Log stores, where it stores it, what leaves your device and when, who else can see it, and how to delete all of it. The short version is that almost nothing leaves.',
-  updated: '2026-10-08',
+  updated: '2026-12-09',
   type: 'WebPage',
   body: `      <header>
         <p class="eyebrow">Legal</p>
         <h1>Privacy policy for Log</h1>
         <p class="lede">
-          Last updated 2 December 2026. Log is a session log for poker
+          Last updated 9 December 2026. Log is a session log for poker
           players. This page says what it stores, what leaves your device, and
           how to delete all of it.
         </p>
@@ -1063,8 +1063,9 @@ const privacy = {
           sign in, and signing in is optional: every feature of Log works
           without an account. If you do sign in, Log carries your own log to
           your own other devices. Apart from that, Log sends one thing: a weekly
-          count of how often it was opened, with nothing that says who you
-          are, which you can turn off in Settings.
+          count of how often it was opened and which of its screens were used,
+          with nothing that says who you are, which you can turn off in
+          Settings.
         </p>
         <div class="note">
           <p>
@@ -1145,14 +1146,22 @@ const privacy = {
           many of those days.
         </p>
         <p>
+          It also says which screens you used in those seven days: New
+          session, Live session, logging or editing a hand, Add a past
+          session, a saved session, Edit session, Sessions, Variance, Hands,
+          Import and Settings. Only whether each was used, never how often,
+          and never which session or hand. The app keeps the last time each
+          screen was used, on your device, for a week.
+        </p>
+        <p>
           It also sends two one-line notes, each once: that the app was
           installed, the first time you open it, and that usage stats were
           turned off or back on. Those hold only which app and which version.
         </p>
         <p>
           None of these messages holds a name, an email, an account, a device
-          id, a random id or a time of day. Nothing in them is about your
-          sessions, hands, results or moods. No cookie or sign-in token goes
+          id, a random id or a time of day. Nothing in them is about what is
+          in your log: no session, hand, result or mood. No cookie or sign-in token goes
           with them. The server adds each one into a running total and keeps
           no message. To stop anyone flooding it, the server keeps a
           short-lived counter per network address, filed under a one-way keyed
@@ -1161,7 +1170,8 @@ const privacy = {
         <p>
           <strong>It is on unless you turn it off</strong>, in Settings under
           Usage stats. Turned off, the app sends the one note saying so,
-          forgets the open times it was keeping, and sends nothing else again.
+          forgets the open times and the screens it was keeping, and sends
+          nothing else again.
         </p>
       </section>
 

@@ -28,7 +28,12 @@ export const gamblingLog = {
   title: 'Gambling Log for Taxes: What to Record for Each Poker Session',
   description:
     'What the IRS asks gamblers to record for each session, from Publication 529, and a free gambling log that keeps it as you play. Record keeping, not tax advice.',
-  updated: '2026-12-06',
+  updated: '2026-12-21',
+  answer: `IRS Publication 529 says to keep an accurate diary of gambling winnings
+          and losses: the date and type of each session, where you played, who
+          was with you, and what you won or lost, backed by documents such as
+          Forms W-2G. Write each session down the day you play it. This is
+          record keeping, not tax advice.`,
   body: `      <header>
         <p class="eyebrow">Observe</p>
         <h1>A gambling log for taxes</h1>
@@ -53,7 +58,7 @@ export const gamblingLog = {
       </section>
 
       <section>
-        <h2>What the IRS asks you to record</h2>
+        <h2>What does the IRS ask you to record?</h2>
         <p>
           <a href="${IRS.pub529}">IRS Publication 529</a>, in its section on
           gambling losses, says to keep an accurate diary or similar record of
@@ -85,7 +90,7 @@ ${DIARY.map(
       </section>
 
       <section>
-        <h2>Gambling winnings and losses, in brief</h2>
+        <h2>How are gambling winnings and losses treated?</h2>
         <p>
           <a href="${IRS.topic419}">IRS Topic 419, Gambling income and losses</a>,
           is the short version. Gambling winnings are taxable income, whether
@@ -105,7 +110,7 @@ ${DIARY.map(
       </section>
 
       <section>
-        <h2>Keeping it without effort</h2>
+        <h2>How do you keep a gambling log without effort?</h2>
         <ul>
           <li>
             <strong>Write each session down the day you play it.</strong> A
@@ -134,7 +139,7 @@ ${DIARY.map(
       </section>
 
       <section>
-        <h2>How Log's export covers it</h2>
+        <h2>How does Log's export cover it?</h2>
         <p>
           Log records each session with its date and times, the game and
           stakes, the venue, every rebuy, and the cash-out, with notes for

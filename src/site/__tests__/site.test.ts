@@ -514,7 +514,7 @@ describe('the site is findable', () => {
     expect(robots).toContain('Allow: /');
   });
 
-  it('lists the front door, the app and the guides, and nothing else', () => {
+  it('lists the front door, the app, the guides and the about page, and nothing else', () => {
     // The guides earn their place by answering different questions;
     // src/site/__tests__/content.test.ts is where that is held to. What this
     // one guards is the boundary: no near-duplicate slipping in beside them,
@@ -532,6 +532,8 @@ describe('the site is findable', () => {
       'https://log.poker/home-game',
       'https://log.poker/spreadsheet',
       'https://log.poker/gambling-log',
+      'https://log.poker/poker-tracker-vs-spreadsheet',
+      'https://log.poker/about',
     ]);
   });
 

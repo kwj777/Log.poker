@@ -33,9 +33,19 @@
         "headline": "Tilt is a state before it is a decision",
         "description": "The hand that set you off costs one pot. The two hours after it cost more, and they are the only part of a downswing you actually control. What tilt does, and what works at the table.",
         "url": "https://log.poker/tilt",
-        "dateModified": "2026-09-03",
+        "dateModified": "2026-12-21",
         "inLanguage": "en",
         "isAccessibleForFree": true,
+        "author": {
+          "@type": "Person",
+          "name": "Kevin",
+          "url": "https://log.poker/about",
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Lunar Web Studio",
+            "url": "https://lunarwebstudio.com/"
+          }
+        },
         "publisher": {
           "@type": "Organization",
           "name": "Log",
@@ -130,6 +140,17 @@
       footer nav { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
       footer strong { color: var(--muted); }
       td.text { text-align: left; white-space: normal; }
+      /* A table of sentences fits a phone instead of scrolling: the comparison. */
+      table.fit { min-width: 0; }
+      table.fit td:first-child { white-space: normal; }
+      .byline { margin: .9rem 0 0; color: var(--dim); font-size: .8rem; }
+      .byline a { color: var(--muted); }
+      .answer {
+        border-left: 2px solid var(--gold); padding-left: 1.15rem;
+        font-family: var(--serif); font-size: 1.06rem; line-height: 1.55;
+      }
+      .faq { display: flex; flex-direction: column; gap: .45rem; }
+      .faq h3 { margin-top: .6rem; }
       .aside {
         border-left: 2px solid var(--gold); padding-left: 1.15rem;
         color: var(--muted); font-size: .95rem;
@@ -197,10 +218,17 @@
           Everything on the other pages here is arithmetic about things you do
           not control. This is the one page about the part you do.
         </p>
+        <p class="byline">By <a href="/about">Kevin</a>, who builds Log &middot; Last updated <time datetime="2026-12-21">21 December 2026</time></p>
       </header>
 
+      <p class="answer">Tilt is a stress response that arrives before you have an opinion about
+          it, and it costs more than the hand that set it off. You cannot argue
+          your way out of it, so change the state instead: sit out an orbit,
+          breathe out longer than you breathe in, and set your stop-loss before
+          you play.</p>
+
       <section>
-        <h2>The arithmetic of it</h2>
+        <h2>What does tilt cost?</h2>
         <p>
           A bad beat costs you the pot, and the pot is the small number. Say it
           takes two hours to come back to yourself, and over those two hours
@@ -224,7 +252,7 @@
       </section>
 
       <section>
-        <h2>What is actually happening</h2>
+        <h2>What is tilt, really?</h2>
         <p>
           Tilt gets discussed as a character failing, which is both unkind and
           useless. What it is closer to is a physiological state: a stress
@@ -241,7 +269,7 @@
       </section>
 
       <section>
-        <h2>What works at the table</h2>
+        <h2>How do you stop tilting at the table?</h2>
         <ul>
           <li>
             <strong>Sit out one orbit.</strong> Not as punishment. The single
@@ -275,7 +303,7 @@
       </section>
 
       <section>
-        <h2>What does not work</h2>
+        <h2>What does not work?</h2>
         <ul>
           <li>
             <strong>Playing through it to prove a point.</strong> The point gets
@@ -317,8 +345,10 @@
           <a href="/home-game">How to host a poker night</a>
           <a href="/spreadsheet">Free poker spreadsheet</a>
           <a href="/gambling-log">A gambling log for taxes</a>
+          <a href="/poker-tracker-vs-spreadsheet">Tracker app or spreadsheet</a>
           <a href="/blog/">The Log Blog</a>
           <a href="/sitemap/">Sitemap</a>
+          <a href="/about">About</a>
           <a href="/privacy">Privacy</a>
         </nav>
         <p>

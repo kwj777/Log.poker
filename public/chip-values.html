@@ -33,9 +33,19 @@
         "headline": "Poker Chip Values and Distribution Calculator for Home Games",
         "description": "What each poker chip color is worth and how many of each to give every player, for a home cash game or a tournament. Free calculator with a card to print.",
         "url": "https://log.poker/chip-values",
-        "dateModified": "2026-12-06",
+        "dateModified": "2026-12-21",
         "inLanguage": "en",
         "isAccessibleForFree": true,
+        "author": {
+          "@type": "Person",
+          "name": "Kevin",
+          "url": "https://log.poker/about",
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Lunar Web Studio",
+            "url": "https://lunarwebstudio.com/"
+          }
+        },
         "publisher": {
           "@type": "Organization",
           "name": "Log",
@@ -130,6 +140,17 @@
       footer nav { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
       footer strong { color: var(--muted); }
       td.text { text-align: left; white-space: normal; }
+      /* A table of sentences fits a phone instead of scrolling: the comparison. */
+      table.fit { min-width: 0; }
+      table.fit td:first-child { white-space: normal; }
+      .byline { margin: .9rem 0 0; color: var(--dim); font-size: .8rem; }
+      .byline a { color: var(--muted); }
+      .answer {
+        border-left: 2px solid var(--gold); padding-left: 1.15rem;
+        font-family: var(--serif); font-size: 1.06rem; line-height: 1.55;
+      }
+      .faq { display: flex; flex-direction: column; gap: .45rem; }
+      .faq h3 { margin-top: .6rem; }
       .aside {
         border-left: 2px solid var(--gold); padding-left: 1.15rem;
         color: var(--muted); font-size: .95rem;
@@ -199,10 +220,16 @@
           and prints a card for the table. Nothing to sign up for, and it runs
           on this page.
         </p>
+        <p class="byline">By <a href="/about">Kevin</a>, who builds Log &middot; Last updated <time datetime="2026-12-21">21 December 2026</time></p>
       </header>
 
+      <p class="answer">In an American casino set, white is $1, red $5, green $25 and black
+          $100. A home game rarely plays for those values, so make the smallest
+          chip the small blind, give each player eight to twelve of them, and
+          aim for about a hundred big blinds a stack.</p>
+
       <section>
-        <h2>The calculator</h2>
+        <h2>Poker chip value calculator</h2>
         <form class="calc" id="chips" novalidate>
           <fieldset class="modes">
             <legend>Game</legend>
@@ -265,7 +292,7 @@
       </section>
 
       <section>
-        <h2>Standard poker chip colors</h2>
+        <h2>What are the standard poker chip colors worth?</h2>
         <p>
           There is no law of chip colors, but American casinos have settled on
           a common set and most home sets copy it. If your players have been
@@ -299,7 +326,7 @@
       </section>
 
       <section>
-        <h2>How to split the chips</h2>
+        <h2>How do you split the chips?</h2>
         <ul>
           <li>
             <strong>Small chips post the blinds.</strong> Make the smallest
@@ -333,7 +360,7 @@
       </section>
 
       <section>
-        <h2>How many chips you need</h2>
+        <h2>How many poker chips do you need?</h2>
         <p>
           Roughly twenty to thirty chips a player, plus a third again for
           rebuys. A 300 chip set covers six to eight players comfortably and
@@ -365,8 +392,10 @@
           <a href="/home-game">How to host a poker night</a>
           <a href="/spreadsheet">Free poker spreadsheet</a>
           <a href="/gambling-log">A gambling log for taxes</a>
+          <a href="/poker-tracker-vs-spreadsheet">Tracker app or spreadsheet</a>
           <a href="/blog/">The Log Blog</a>
           <a href="/sitemap/">Sitemap</a>
+          <a href="/about">About</a>
           <a href="/privacy">Privacy</a>
         </nav>
         <p>

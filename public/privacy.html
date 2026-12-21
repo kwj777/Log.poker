@@ -130,6 +130,17 @@
       footer nav { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
       footer strong { color: var(--muted); }
       td.text { text-align: left; white-space: normal; }
+      /* A table of sentences fits a phone instead of scrolling: the comparison. */
+      table.fit { min-width: 0; }
+      table.fit td:first-child { white-space: normal; }
+      .byline { margin: .9rem 0 0; color: var(--dim); font-size: .8rem; }
+      .byline a { color: var(--muted); }
+      .answer {
+        border-left: 2px solid var(--gold); padding-left: 1.15rem;
+        font-family: var(--serif); font-size: 1.06rem; line-height: 1.55;
+      }
+      .faq { display: flex; flex-direction: column; gap: .45rem; }
+      .faq h3 { margin-top: .6rem; }
       .aside {
         border-left: 2px solid var(--gold); padding-left: 1.15rem;
         color: var(--muted); font-size: .95rem;
@@ -458,8 +469,10 @@
           <a href="/home-game">How to host a poker night</a>
           <a href="/spreadsheet">Free poker spreadsheet</a>
           <a href="/gambling-log">A gambling log for taxes</a>
+          <a href="/poker-tracker-vs-spreadsheet">Tracker app or spreadsheet</a>
           <a href="/blog/">The Log Blog</a>
           <a href="/sitemap/">Sitemap</a>
+          <a href="/about">About</a>
         </nav>
         <p>
           These are record keeping and practice tools, not gambling advice. If

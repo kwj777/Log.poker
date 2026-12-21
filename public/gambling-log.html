@@ -33,9 +33,19 @@
         "headline": "Gambling Log for Taxes: What to Record for Each Poker Session",
         "description": "What the IRS asks gamblers to record for each session, from Publication 529, and a free gambling log that keeps it as you play. Record keeping, not tax advice.",
         "url": "https://log.poker/gambling-log",
-        "dateModified": "2026-12-06",
+        "dateModified": "2026-12-21",
         "inLanguage": "en",
         "isAccessibleForFree": true,
+        "author": {
+          "@type": "Person",
+          "name": "Kevin",
+          "url": "https://log.poker/about",
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Lunar Web Studio",
+            "url": "https://lunarwebstudio.com/"
+          }
+        },
         "publisher": {
           "@type": "Organization",
           "name": "Log",
@@ -130,6 +140,17 @@
       footer nav { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
       footer strong { color: var(--muted); }
       td.text { text-align: left; white-space: normal; }
+      /* A table of sentences fits a phone instead of scrolling: the comparison. */
+      table.fit { min-width: 0; }
+      table.fit td:first-child { white-space: normal; }
+      .byline { margin: .9rem 0 0; color: var(--dim); font-size: .8rem; }
+      .byline a { color: var(--muted); }
+      .answer {
+        border-left: 2px solid var(--gold); padding-left: 1.15rem;
+        font-family: var(--serif); font-size: 1.06rem; line-height: 1.55;
+      }
+      .faq { display: flex; flex-direction: column; gap: .45rem; }
+      .faq h3 { margin-top: .6rem; }
       .aside {
         border-left: 2px solid var(--gold); padding-left: 1.15rem;
         color: var(--muted); font-size: .95rem;
@@ -200,7 +221,14 @@
           is about that record, what goes in it and how to keep it without
           effort.
         </p>
+        <p class="byline">By <a href="/about">Kevin</a>, who builds Log &middot; Last updated <time datetime="2026-12-21">21 December 2026</time></p>
       </header>
+
+      <p class="answer">IRS Publication 529 says to keep an accurate diary of gambling winnings
+          and losses: the date and type of each session, where you played, who
+          was with you, and what you won or lost, backed by documents such as
+          Forms W-2G. Write each session down the day you play it. This is
+          record keeping, not tax advice.</p>
 
       <section>
         <div class="note">
@@ -214,7 +242,7 @@
       </section>
 
       <section>
-        <h2>What the IRS asks you to record</h2>
+        <h2>What does the IRS ask you to record?</h2>
         <p>
           <a href="https://www.irs.gov/publications/p529">IRS Publication 529</a>, in its section on
           gambling losses, says to keep an accurate diary or similar record of
@@ -256,7 +284,7 @@
       </section>
 
       <section>
-        <h2>Gambling winnings and losses, in brief</h2>
+        <h2>How are gambling winnings and losses treated?</h2>
         <p>
           <a href="https://www.irs.gov/taxtopics/tc419">IRS Topic 419, Gambling income and losses</a>,
           is the short version. Gambling winnings are taxable income, whether
@@ -276,7 +304,7 @@
       </section>
 
       <section>
-        <h2>Keeping it without effort</h2>
+        <h2>How do you keep a gambling log without effort?</h2>
         <ul>
           <li>
             <strong>Write each session down the day you play it.</strong> A
@@ -305,7 +333,7 @@
       </section>
 
       <section>
-        <h2>How Log's export covers it</h2>
+        <h2>How does Log's export cover it?</h2>
         <p>
           Log records each session with its date and times, the game and
           stakes, the venue, every rebuy, and the cash-out, with notes for
@@ -338,8 +366,10 @@
           <a href="/chip-values">Poker chip values</a>
           <a href="/home-game">How to host a poker night</a>
           <a href="/spreadsheet">Free poker spreadsheet</a>
+          <a href="/poker-tracker-vs-spreadsheet">Tracker app or spreadsheet</a>
           <a href="/blog/">The Log Blog</a>
           <a href="/sitemap/">Sitemap</a>
+          <a href="/about">About</a>
           <a href="/privacy">Privacy</a>
         </nav>
         <p>

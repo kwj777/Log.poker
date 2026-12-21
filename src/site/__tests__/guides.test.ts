@@ -80,7 +80,7 @@ describe('the front door', () => {
 describe('every page says something different in search results', () => {
   const all = [
     read('public', 'home.html'),
-    ...['running-bad', 'bankroll', 'pot-odds', 'tilt', 'privacy', ...NEW.map((s) => s.slice(1))].map((name) =>
+    ...['running-bad', 'bankroll', 'pot-odds', 'tilt', 'privacy', 'about', 'poker-tracker-vs-spreadsheet', ...NEW.map((s) => s.slice(1))].map((name) =>
       read('public', `${name}.html`),
     ),
   ];

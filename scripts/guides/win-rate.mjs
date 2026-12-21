@@ -87,8 +87,35 @@ export const winRatePage = {
   title: 'Poker Win Rate: bb/100 and Hourly Rate, Explained',
   description:
     'How to calculate bb/100 and your hourly rate, a free poker win rate calculator, honest ranges for live players, and how many hours it takes before the number means anything.',
-  updated: '2026-12-06',
+  updated: '2026-12-21',
   script: SCRIPT,
+  answer: `Your win rate is profit divided by how much you played, in big blinds
+          so stakes compare. bb/100 is profit &divide; big blind &divide; hands
+          &times; 100; hourly rate is profit &divide; big blind &divide; hours. A
+          live table deals about thirty hands an hour, so 10 bb/100 is roughly 3
+          bb an hour.`,
+  faq: [
+    {
+      q: 'How do I calculate my hourly rate in live poker?',
+      a: `Add up your profit across your sessions, rebuys included, and divide
+          it by the hours you played. Divide by the big blind as well to get big
+          blinds an hour, which lets sessions at different stakes pool into one
+          number.`,
+    },
+    {
+      q: 'What is a good win rate for live poker?',
+      a: `Players commonly quote 2 to 5 big blinds an hour for a real winner and
+          5 to 10 for a strong winner in a good game. Nobody publishes measured
+          live win rates, so those are reported ranges, and most players lose
+          after the rake.`,
+    },
+    {
+      q: 'How do I convert bb/100 to big blinds an hour?',
+      a: `Multiply bb/100 by the hands dealt in an hour and divide by 100. A live
+          table deals about thirty hands an hour, so 10 bb/100 is roughly 3 big
+          blinds an hour.`,
+    },
+  ],
   body: `      <header>
         <p class="eyebrow">Observe</p>
         <h1>bb/100 and hourly rate, explained</h1>
@@ -101,7 +128,7 @@ export const winRatePage = {
       </header>
 
       <section>
-        <h2>The two formulas</h2>
+        <h2>How do you calculate bb/100 and hourly rate?</h2>
         <p>
           <code>bb/100 = profit &divide; big blind &divide; hands &times; 100</code>
         </p>
@@ -177,7 +204,7 @@ ${STAKE_BB.map(([, bb]) => `                <td class="num">${dollars(rate * bb)
       </section>
 
       <section>
-        <h2>How many hours before it means anything</h2>
+        <h2>How many hours before a win rate means anything?</h2>
         <p>
           A win rate is a measurement, and it comes with an error bar. With a
           standard deviation of ${EXAMPLE_SD} big blinds an hour, ordinary for
@@ -215,7 +242,7 @@ ${varianceLink('A win rate and a standard deviation together say how wide your s
       </section>
 
       <section>
-        <h2>Win rate and bankroll</h2>
+        <h2>How does win rate change your bankroll?</h2>
         <p>
           Your win rate is the number the bankroll formula leans on hardest:
           doubling it does what doubling your bankroll does. The

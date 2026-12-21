@@ -209,7 +209,8 @@ the build.
 |---|---|
 | `/` | `public/home.html`, renamed to `index.html` at build time. Static, no bundle, no external request of any kind. |
 | `/app` | Log. The whole Expo export, moved wholesale into `dist/app`. |
-| `/running-bad`, `/bankroll`, `/pot-odds`, `/tilt`, `/win-rate`, `/buy-in`, `/chip-values`, `/home-game`, `/spreadsheet`, `/gambling-log` | The guides. See [The guides](#the-guides). |
+| `/running-bad`, `/bankroll`, `/pot-odds`, `/tilt`, `/win-rate`, `/buy-in`, `/chip-values`, `/home-game`, `/spreadsheet`, `/gambling-log`, `/poker-tracker-vs-spreadsheet` | The guides. See [The guides](#the-guides). |
+| `/about` | Who builds Log and how it is paid for; every byline links here. Generated with the guides. |
 | `/files/*.csv` | The spreadsheet page's two downloads, written by `build-content.mjs`. |
 | `/blog` | The Log Blog, generated from `content/blog`. See [The blog](#the-blog). |
 | `/chip` | The card protector landing. See [The chip campaign](#the-chip-campaign). |
@@ -520,6 +521,7 @@ others:
 | `/home-game` | Hosting a poker night: chips, a blind structure, house rules, settling up. |
 | `/spreadsheet` | A downloadable results spreadsheet whose headings are Log's own import headings. |
 | `/gambling-log` | The record the IRS describes in Publication 529, and how Log's export covers it. Record keeping, not tax advice. |
+| `/poker-tracker-vs-spreadsheet` | A tracker app or a spreadsheet, side by side, and what to look for in a tracker. Compares Log only with the spreadsheet on `/spreadsheet`, never with another app, so every row is something this repository can check. |
 
 The new six (2026-12-06) live one per file in `scripts/guides/`, and
 `build-content.mjs` renders them with the first four. Running bad, bankroll and
@@ -554,6 +556,25 @@ wrong once from rounding alone.
 Each page answers its question in full before it mentions an app. A page that
 withholds the answer to make you install something is the genre this is trying
 not to be in.
+
+### Answer-ready (2026-12-21)
+
+The same idea, written for the assistants that now read these pages before
+people do. Each guide's object in the generator carries an `answer` (forty to
+sixty words, rendered straight after the header, before any working), and
+`render` adds a byline under the lede: **By Kevin, who builds Log**, linked to
+`/about`, with a "Last updated" date that is the page's `updated` field, the
+JSON-LD `dateModified` and the sitemap `<lastmod>`, all one value. Section
+headings are asked as the questions they answer. A page can also carry `faq`,
+which renders a questions section before the closing card and FAQPage data
+built from the same strings. The front door does the same by hand: an answer
+under the hero, a questions section, and WebPage, SoftwareApplication and
+FAQPage nodes in its one `@graph`.
+
+`src/site/__tests__/answers.test.ts` reads all of it back: the word count, the
+byline, that the three dates agree, and that each FAQPage says exactly what its
+section says. **When a page changes, move its `updated` and its `<lastmod>`
+together**; the test fails if they disagree.
 
 ## The chip
 
@@ -1177,12 +1198,12 @@ One conformance suite, `src/data/__tests__/repositoryContract.ts`, runs against
 errors are asserted once, so a bug cannot reproduce on only one platform.
 
 ```
-Test Suites: 120 passed
-Tests:       2633 passed
+Test Suites: 121 passed
+Tests:       2699 passed
 
   dexieRepository       153   the IndexedDB path, against real IndexedDB
   sqlRepository         150   the SQLite path, against real SQLite
-  content               117   every figure in the guides, re-derived and read back
+  content               126   every figure in the guides, re-derived and read back
   site                   81   the marketing/app split, the PWA, the sitemap
   bundle                 72   the server-side merge: two devices and one bundle
   handOffs               67   where a hand-off goes, and what the four offer cards say
@@ -1191,6 +1212,7 @@ Tests:       2633 passed
   signinEndpoint         61   the free door, and every bound on it
   stats                  60   P/L, rebuys, duration, win rate, groupings
   syncingRepository      59   two devices and one server, no fakes in between
+  answers                57   each page opens on a short answer, dates and bylines agree, FAQ data is its section
   guides                 56   the calculators, the spreadsheet import, the SEO links
   copy                   54   what the sign-in and the sync are allowed to say
   verify                 54   checking a token, and every way past it that must not work

@@ -33,9 +33,19 @@
         "headline": "Poker Downswing: Running Bad or Playing Bad?",
         "description": "A winning poker player is behind after 100 hours about one time in six. The arithmetic that says whether a poker downswing is ordinary, and what it takes to know your own numbers.",
         "url": "https://log.poker/running-bad",
-        "dateModified": "2026-12-06",
+        "dateModified": "2026-12-21",
         "inLanguage": "en",
         "isAccessibleForFree": true,
+        "author": {
+          "@type": "Person",
+          "name": "Kevin",
+          "url": "https://log.poker/about",
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Lunar Web Studio",
+            "url": "https://lunarwebstudio.com/"
+          }
+        },
         "publisher": {
           "@type": "Organization",
           "name": "Log",
@@ -130,6 +140,17 @@
       footer nav { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
       footer strong { color: var(--muted); }
       td.text { text-align: left; white-space: normal; }
+      /* A table of sentences fits a phone instead of scrolling: the comparison. */
+      table.fit { min-width: 0; }
+      table.fit td:first-child { white-space: normal; }
+      .byline { margin: .9rem 0 0; color: var(--dim); font-size: .8rem; }
+      .byline a { color: var(--muted); }
+      .answer {
+        border-left: 2px solid var(--gold); padding-left: 1.15rem;
+        font-family: var(--serif); font-size: 1.06rem; line-height: 1.55;
+      }
+      .faq { display: flex; flex-direction: column; gap: .45rem; }
+      .faq h3 { margin-top: .6rem; }
       .aside {
         border-left: 2px solid var(--gold); padding-left: 1.15rem;
         color: var(--muted); font-size: .95rem;
@@ -199,10 +220,17 @@
           this is ordinary for a player with your win rate and your swings.
           For most rough stretches, it is.
         </p>
+        <p class="byline">By <a href="/about">Kevin</a>, who builds Log &middot; Last updated <time datetime="2026-12-21">21 December 2026</time></p>
       </header>
 
+      <p class="answer">Most of the time, running bad. A live winner at 5 big blinds an hour
+          with a standard deviation of 50 is still behind after a hundred hours
+          one time in six, from variance alone. Whether
+          your own stretch is ordinary depends on your own win rate and swings,
+          and no amount of arithmetic can prove you are playing well.</p>
+
       <section>
-        <h2>The short version</h2>
+        <h2>Why do poker downswings happen?</h2>
         <p>
           Poker results are a random walk with a small drift. Over a stretch of
           <code>h</code> hours, a player who wins <code>w</code> big blinds an
@@ -218,7 +246,7 @@
       </section>
 
       <section>
-        <h2>What ordinary looks like</h2>
+        <h2>How often is a winning player behind?</h2>
         <p>
           Take a live winner at 5 big blinds an hour with a standard deviation
           of 50. Those two numbers are an example and nothing more, but the
@@ -295,7 +323,7 @@
       </section>
 
       <section>
-        <h2>Why the answer has to use your numbers</h2>
+        <h2>Why does the answer depend on your own numbers?</h2>
         <p>
           The table above is somebody else's. Two players at the same stake can
           have standard deviations 40% apart, and the band scales directly with
@@ -326,7 +354,7 @@
       </section>
 
       <section>
-        <h2>What to do with a stretch that is outside the band</h2>
+        <h2>What if a downswing is outside the band?</h2>
         <p>
           One stretch in forty finishes below a 95% band, so seeing one is not
           evidence of much. Two things are worth doing anyway, and neither is
@@ -375,8 +403,10 @@
           <a href="/home-game">How to host a poker night</a>
           <a href="/spreadsheet">Free poker spreadsheet</a>
           <a href="/gambling-log">A gambling log for taxes</a>
+          <a href="/poker-tracker-vs-spreadsheet">Tracker app or spreadsheet</a>
           <a href="/blog/">The Log Blog</a>
           <a href="/sitemap/">Sitemap</a>
+          <a href="/about">About</a>
           <a href="/privacy">Privacy</a>
         </nav>
         <p>

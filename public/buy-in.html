@@ -33,9 +33,19 @@
         "headline": "Poker Buy-In: How Much to Buy In for at 1/2, 1/3 and Home Games",
         "description": "Minimum and maximum buy-ins at 1/2, 1/3 and 2/5, how rebuys and top-ups work, and what one buy-in means for your bankroll. In big blinds, with the arithmetic shown.",
         "url": "https://log.poker/buy-in",
-        "dateModified": "2026-12-06",
+        "dateModified": "2026-12-21",
         "inLanguage": "en",
         "isAccessibleForFree": true,
+        "author": {
+          "@type": "Person",
+          "name": "Kevin",
+          "url": "https://log.poker/about",
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Lunar Web Studio",
+            "url": "https://lunarwebstudio.com/"
+          }
+        },
         "publisher": {
           "@type": "Organization",
           "name": "Log",
@@ -130,6 +140,17 @@
       footer nav { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
       footer strong { color: var(--muted); }
       td.text { text-align: left; white-space: normal; }
+      /* A table of sentences fits a phone instead of scrolling: the comparison. */
+      table.fit { min-width: 0; }
+      table.fit td:first-child { white-space: normal; }
+      .byline { margin: .9rem 0 0; color: var(--dim); font-size: .8rem; }
+      .byline a { color: var(--muted); }
+      .answer {
+        border-left: 2px solid var(--gold); padding-left: 1.15rem;
+        font-family: var(--serif); font-size: 1.06rem; line-height: 1.55;
+      }
+      .faq { display: flex; flex-direction: column; gap: .45rem; }
+      .faq h3 { margin-top: .6rem; }
       .aside {
         border-left: 2px solid var(--gold); padding-left: 1.15rem;
         color: var(--muted); font-size: .95rem;
@@ -199,10 +220,16 @@
           the table has, what you can afford to lose twenty times, and the
           difference between a rebuy and a top-up.
         </p>
+        <p class="byline">By <a href="/about">Kevin</a>, who builds Log &middot; Last updated <time datetime="2026-12-21">21 December 2026</time></p>
       </header>
 
+      <p class="answer">In a no limit cash game, buy in for a hundred big blinds, or the table
+          maximum if that is less: $200 at 1/2, $300 at 1/3 and $500 at 2/5. Do
+          it only if that is no more than one twentieth of your bankroll. A short
+          stack is a different game, not a safer one.</p>
+
       <section>
-        <h2>Buy-ins in big blinds</h2>
+        <h2>How much is a buy-in in big blinds?</h2>
         <p>
           A stake is named by its blinds, so 1/3 means a $1 small blind and a
           $3 big blind. Counting a buy-in in big blinds is what makes stakes
@@ -259,7 +286,7 @@
       </section>
 
       <section>
-        <h2>Minimum and maximum buy-ins</h2>
+        <h2>What are the minimum and maximum buy-ins?</h2>
         <p>
           Every card room sets its own, and they are posted at the podium or on
           the room's own page. As a pattern, many 1/2 no limit games run from
@@ -283,7 +310,7 @@
       </section>
 
       <section>
-        <h2>Rebuys, add-ons and top-ups</h2>
+        <h2>How do rebuys, add-ons and top-ups work?</h2>
         <ul>
           <li>
             <strong>A rebuy</strong> is buying in again after you lose your
@@ -314,7 +341,7 @@
       </section>
 
       <section>
-        <h2>Home game buy-ins</h2>
+        <h2>What about a home game buy-in?</h2>
         <p>
           A home game has no podium, so agree three things before the first
           hand: the buy-in, whether there is a maximum, and the last time
@@ -328,7 +355,7 @@
       </section>
 
       <section>
-        <h2>What a buy-in means for your bankroll</h2>
+        <h2>What does a buy-in mean for your bankroll?</h2>
         <p>
           A buy-in is the unit a bankroll is counted in. The common rule is
           twenty to thirty buy-ins for the stake you play, which is where the
@@ -365,8 +392,10 @@
           <a href="/home-game">How to host a poker night</a>
           <a href="/spreadsheet">Free poker spreadsheet</a>
           <a href="/gambling-log">A gambling log for taxes</a>
+          <a href="/poker-tracker-vs-spreadsheet">Tracker app or spreadsheet</a>
           <a href="/blog/">The Log Blog</a>
           <a href="/sitemap/">Sitemap</a>
+          <a href="/about">About</a>
           <a href="/privacy">Privacy</a>
         </nav>
         <p>

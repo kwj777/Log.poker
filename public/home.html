@@ -59,7 +59,9 @@
       Who publishes the site and what it is called, for search engines. The
       name is the one og:site_name already gives; "log.poker" is offered as the
       alternate so a result can show either. Nothing here that the page does
-      not say itself.
+      not say itself: the WebPage's dateModified and author are the "Last
+      updated" line in the footer, and the FAQPage is the questions section,
+      word for word (src/site/__tests__/answers.test.ts holds both).
     -->
     <script type="application/ld+json">
       {
@@ -79,7 +81,111 @@
             "alternateName": "log.poker",
             "url": "https://log.poker/",
             "inLanguage": "en",
-            "publisher": { "@id": "https://log.poker/#organization" }
+            "publisher": {
+              "@id": "https://log.poker/#organization"
+            }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://log.poker/#webpage",
+            "url": "https://log.poker/",
+            "name": "Log: Free Poker Session Tracker and Bankroll Log",
+            "isPartOf": {
+              "@id": "https://log.poker/#website"
+            },
+            "about": {
+              "@id": "https://log.poker/#app"
+            },
+            "dateModified": "2026-12-21",
+            "inLanguage": "en",
+            "author": {
+              "@type": "Person",
+              "name": "Kevin",
+              "url": "https://log.poker/about",
+              "worksFor": {
+                "@type": "Organization",
+                "name": "Lunar Web Studio",
+                "url": "https://lunarwebstudio.com/"
+              }
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://log.poker/#app",
+            "name": "Log",
+            "description": "A free poker session tracker and bankroll log for live cash game and home game players.",
+            "url": "https://log.poker/app/",
+            "operatingSystem": "Web, iOS, Android",
+            "isAccessibleForFree": true,
+            "publisher": {
+              "@id": "https://log.poker/#organization"
+            },
+            "sameAs": [
+              "https://apps.apple.com/app/id6814843842",
+              "https://play.google.com/store/apps/details?id=poker.log.app"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://log.poker/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is log.poker?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "log.poker is the home of Log, a free poker session tracker and bankroll log for live cash game and home game players, and of its two companion apps: TiltProof for odds drills and Untilt for tilt resets. It also has free guides and calculators for bankroll, win rate, pot odds and home games."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is Log free?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, all of it, and none of it needs an account, including carrying your log to your other devices if you sign in. In TiltProof and Untilt, the tools you reach for at the table are free and the longer material is sold with one payment."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Log work offline without an account?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Everything you enter is stored on your device, on the web, iPhone and Android, and every feature works with no account and no signal. Nothing you log leaves your device unless you sign in to carry it to another one."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I track my live poker winnings with Log?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Start a session with the stakes, game, venue and buy-in, add rebuys as they happen, and enter your cash-out when you stand up. Log works out the duration, profit and hourly rate, draws your bankroll curve, and breaks your profit down by stakes, venue or game type."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I keep a poker hand journal?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "In Log a hand takes about fifteen seconds: pick the cards with two taps each, add your position and a line of note, and tag it bad beat, misplayed?, cooler or bluff. Everything is optional, so the hand saves as soon as anything at all is entered."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I track home game results?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Log a home game like any other session, with the home game as its own venue, and filter your history by venue to see it on its own. For running the night itself, there is a chip value calculator and a guide to hosting a poker night."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I bring in a poker spreadsheet?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Log imports sessions from a CSV with the same headings as its own export, which the free poker spreadsheet already uses, and exports the same file back out, so your record is never locked in. A tracker app or a spreadsheet? compares the two."
+                }
+              }
+            ]
           }
         ]
       }
@@ -171,6 +277,9 @@
         display: flex; flex-direction: column; gap: .8rem;
       }
       footer strong { color: var(--muted); }
+      .answer { border-left: 2px solid var(--gold); padding-left: 1.15rem; }
+      .answer p { font-family: var(--serif); font-size: 1.06rem; line-height: 1.55; }
+      .faq h3 { font-family: var(--sans); font-weight: 600; margin: .5rem 0 0; font-size: 1rem; }
     </style>
   </head>
   <body>
@@ -193,6 +302,16 @@
           math props it, the ground holds it, and the river goes past.
         </p>
       </header>
+
+      <div class="answer">
+        <p>
+          Log is a free poker session tracker and bankroll log for live cash
+          game and home game players. Record a session in under ten seconds and
+          a hand in fifteen, then see your bankroll, your hourly rate and
+          whether a downswing is ordinary variance. It runs on the web, iPhone
+          and Android, offline, with no account.
+        </p>
+      </div>
 
       <section id="apps">
         <div>
@@ -323,6 +442,14 @@
               way to keep it.
             </span>
           </a>
+          <a class="app o" href="/poker-tracker-vs-spreadsheet">
+            <span class="verb">Observe</span>
+            <span class="name">A tracker app or a spreadsheet?</span>
+            <span class="what">
+              What each one does, side by side, what to look for in a poker
+              session tracker, and when a spreadsheet is enough.
+            </span>
+          </a>
         </div>
       </section>
 
@@ -407,6 +534,27 @@
         </div>
       </section>
 
+      <section class="faq" id="faq">
+        <div>
+          <p class="eyebrow">Asked often</p>
+          <h2>Questions about Log</h2>
+        </div>
+        <h3>What is log.poker?</h3>
+        <p>log.poker is the home of Log, a free poker session tracker and bankroll log for live cash game and home game players, and of its two companion apps: TiltProof for odds drills and Untilt for tilt resets. It also has free guides and calculators for bankroll, win rate, pot odds and home games.</p>
+        <h3>Is Log free?</h3>
+        <p>Yes, all of it, and none of it needs an account, including carrying your log to your other devices if you sign in. In TiltProof and Untilt, the tools you reach for at the table are free and the longer material is sold with one payment.</p>
+        <h3>Does Log work offline without an account?</h3>
+        <p>Yes. Everything you enter is stored on your device, on the web, iPhone and Android, and every feature works with no account and no signal. Nothing you log leaves your device unless you sign in to carry it to another one.</p>
+        <h3>How do I track my live poker winnings with Log?</h3>
+        <p>Start a session with the stakes, game, venue and buy-in, add rebuys as they happen, and enter your cash-out when you stand up. Log works out the duration, profit and hourly rate, draws your bankroll curve, and breaks your profit down by stakes, venue or game type.</p>
+        <h3>How do I keep a poker hand journal?</h3>
+        <p>In Log a hand takes about fifteen seconds: pick the cards with two taps each, add your position and a line of note, and tag it bad beat, misplayed?, cooler or bluff. Everything is optional, so the hand saves as soon as anything at all is entered.</p>
+        <h3>Can I track home game results?</h3>
+        <p>Yes. Log a home game like any other session, with the home game as its own venue, and filter your history by venue to see it on its own. For running the night itself, there is a <a href="/chip-values">chip value calculator</a> and a guide to <a href="/home-game">hosting a poker night</a>.</p>
+        <h3>Can I bring in a poker spreadsheet?</h3>
+        <p>Yes. Log imports sessions from a CSV with the same headings as its own export, which <a href="/spreadsheet">the free poker spreadsheet</a> already uses, and exports the same file back out, so your record is never locked in. <a href="/poker-tracker-vs-spreadsheet">A tracker app or a spreadsheet?</a> compares the two.</p>
+      </section>
+
       <footer>
         <p>
           <a href="/blog/">The Log Blog</a> &middot; hands, numbers, and the
@@ -433,6 +581,11 @@
           confidential. Anywhere else,
           <a href="https://gamblingtherapy.org">Gambling Therapy</a> is free,
           answers in any language, and is not a phone call.
+        </p>
+        <p>
+          By <a href="/about">Kevin</a>, who builds Log.
+          <a href="/about">About Log</a>: who makes it and how it is paid for.
+          Last updated <time datetime="2026-12-21">21 December 2026</time>.
         </p>
         <p class="credit">Built by <a href="https://lunarwebstudio.com/">Lunar Web Studio</a></p>
       </footer>

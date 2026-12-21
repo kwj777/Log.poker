@@ -31,7 +31,11 @@ export const buyIn = {
   title: 'Poker Buy-In: How Much to Buy In for at 1/2, 1/3 and Home Games',
   description:
     'Minimum and maximum buy-ins at 1/2, 1/3 and 2/5, how rebuys and top-ups work, and what one buy-in means for your bankroll. In big blinds, with the arithmetic shown.',
-  updated: '2026-12-06',
+  updated: '2026-12-21',
+  answer: `In a no limit cash game, buy in for a hundred big blinds, or the table
+          maximum if that is less: $200 at 1/2, $300 at 1/3 and $500 at 2/5. Do
+          it only if that is no more than one twentieth of your bankroll. A short
+          stack is a different game, not a safer one.`,
   body: `      <header>
         <p class="eyebrow">Observe</p>
         <h1>How much to buy in for</h1>
@@ -44,7 +48,7 @@ export const buyIn = {
       </header>
 
       <section>
-        <h2>Buy-ins in big blinds</h2>
+        <h2>How much is a buy-in in big blinds?</h2>
         <p>
           A stake is named by its blinds, so 1/3 means a $1 small blind and a
           $3 big blind. Counting a buy-in in big blinds is what makes stakes
@@ -82,7 +86,7 @@ ${BUY_IN_ROWS.map(
       </section>
 
       <section>
-        <h2>Minimum and maximum buy-ins</h2>
+        <h2>What are the minimum and maximum buy-ins?</h2>
         <p>
           Every card room sets its own, and they are posted at the podium or on
           the room's own page. As a pattern, many 1/2 no limit games run from
@@ -106,7 +110,7 @@ ${BUY_IN_ROWS.map(
       </section>
 
       <section>
-        <h2>Rebuys, add-ons and top-ups</h2>
+        <h2>How do rebuys, add-ons and top-ups work?</h2>
         <ul>
           <li>
             <strong>A rebuy</strong> is buying in again after you lose your
@@ -137,7 +141,7 @@ ${BUY_IN_ROWS.map(
       </section>
 
       <section>
-        <h2>Home game buy-ins</h2>
+        <h2>What about a home game buy-in?</h2>
         <p>
           A home game has no podium, so agree three things before the first
           hand: the buy-in, whether there is a maximum, and the last time
@@ -151,7 +155,7 @@ ${BUY_IN_ROWS.map(
       </section>
 
       <section>
-        <h2>What a buy-in means for your bankroll</h2>
+        <h2>What does a buy-in mean for your bankroll?</h2>
         <p>
           A buy-in is the unit a bankroll is counted in. The common rule is
           twenty to thirty buy-ins for the stake you play, which is where the

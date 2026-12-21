@@ -30,8 +30,14 @@ export const TITLE = 'The Log Blog';
 export const TAGLINE =
   'Notes from the three apps: what the numbers can tell you, what they cannot, and the part of the game that is not the cards.';
 
-/** `<YYYY-MM-DD>-<slug>.md`. The date orders the directory; the rest is the URL. */
-const FILENAME = /^(\d{4}-\d{2}-\d{2})-([a-z0-9]+(?:-[a-z0-9]+)*)\.md$/;
+/**
+ * `<YYYY-MM-DD>-<slug>.md`, or `<slug>.md` with a `date:` line in the front
+ * matter. The first is how posts here were written by hand; the second is how
+ * GoSocially commits the weekly posts it drafts and Kevin approves, the same
+ * shape it writes to every other product blog. Either way the slug is the URL.
+ */
+const FILENAME = /^(?:(\d{4}-\d{2}-\d{2})-)?([a-z0-9]+(?:-[a-z0-9]+)*)\.md$/;
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
 /**
  * Every front matter key a post may set. An unknown one is a typo, and throws.
@@ -42,7 +48,7 @@ const FILENAME = /^(\d{4}-\d{2}-\d{2})-([a-z0-9]+(?:-[a-z0-9]+)*)\.md$/;
  * anybody types, so a post can name the question the hand answers for search
  * and keep the story on the page. Both fall back to title and description.
  */
-const FIELDS = new Set(['title', 'description', 'searchTitle', 'searchDescription', 'updated', 'draft', 'next']);
+const FIELDS = new Set(['title', 'description', 'date', 'searchTitle', 'searchDescription', 'updated', 'draft', 'next']);
 
 /**
  * The one app each post hands off to, after it has finished its argument.
@@ -110,9 +116,8 @@ export const feedDate = (date) => {
  */
 export const parsePost = (filename, source, render) => {
   const named = FILENAME.exec(filename);
-  if (!named) throw new Error(`${filename}: name a post <YYYY-MM-DD>-<slug>.md, lowercase`);
-  const [, date, slug] = named;
-  if (at(date).toISOString().slice(0, 10) !== date) throw new Error(`${filename}: ${date} is not a real date`);
+  if (!named) throw new Error(`${filename}: name a post <YYYY-MM-DD>-<slug>.md or <slug>.md, lowercase`);
+  const [, dateInName, slug] = named;
 
   const split = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(source);
   if (!split) throw new Error(`${filename}: needs a --- front matter block, then the post`);
@@ -125,6 +130,12 @@ export const parsePost = (filename, source, render) => {
     if (!FIELDS.has(field[1])) throw new Error(`${filename}: unknown front matter "${field[1]}"`);
     fields[field[1]] = field[2].trim().replace(/^(['"])([\s\S]*)\1$/, '$2');
   }
+  if (dateInName && fields.date && fields.date !== dateInName) {
+    throw new Error(`${filename}: the name says ${dateInName} and the front matter says ${fields.date}`);
+  }
+  const date = dateInName ?? fields.date;
+  if (!date) throw new Error(`${filename}: needs a date, in the name or as date: YYYY-MM-DD`);
+  if (!DAY.test(date) || at(date).toISOString().slice(0, 10) !== date) throw new Error(`${filename}: ${date} is not a real date`);
   for (const required of ['title', 'description']) {
     if (!fields[required]) throw new Error(`${filename}: needs a ${required}`);
   }
@@ -136,6 +147,7 @@ export const parsePost = (filename, source, render) => {
   }
 
   return {
+    file: filename,
     slug,
     date,
     updated: fields.updated ?? null,
@@ -152,13 +164,29 @@ export const parsePost = (filename, source, render) => {
   };
 };
 
+/**
+ * Today in US Central, which is the day a post dated today goes live.
+ *
+ * GoSocially commits a month of posts at once, each dated for its Tuesday, so
+ * a post with a later date is in the repository before it is on the site. The
+ * build leaves it out until its day, and the daily publish-blog workflow
+ * redeploys on that morning so it appears. BLOG_TODAY pins the day, for the
+ * tests and for reading next week's post before it ships:
+ *
+ *     BLOG_TODAY=2027-01-05 npm run build:blog -- .preview
+ */
+export const today = () =>
+  process.env.BLOG_TODAY ||
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+
 /** Newest first, which is the order the index and the feed both want. */
 export const readPosts = (dir, render) => {
   if (!existsSync(dir)) return [];
+  const due = today();
   const posts = readdirSync(dir)
     .filter((name) => name.endsWith('.md'))
     .map((name) => parsePost(name, readFileSync(join(dir, name), 'utf8'), render))
-    .filter((post) => !post.draft)
+    .filter((post) => !post.draft && post.date <= due)
     .sort((a, b) => (a.date === b.date ? (a.slug < b.slug ? 1 : -1) : a.date < b.date ? 1 : -1));
 
   const slugs = new Set();

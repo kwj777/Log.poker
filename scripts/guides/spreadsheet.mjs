@@ -69,7 +69,35 @@ export const spreadsheet = {
   title: 'Free Poker Spreadsheet: Track Your Results and Bankroll',
   description:
     'A free poker results spreadsheet to download, with the columns a session log needs and the formulas for profit, hourly rate and a running bankroll. Opens in Excel or Google Sheets.',
-  updated: '2026-12-06',
+  updated: '2026-12-21',
+  answer: `Keep one row a session: when you started and stopped, the game, the
+          stakes, the venue, everything you bought in for including rebuys, and
+          what you cashed out. The result is the cash-out minus the buy-in and
+          any fee, and a running total of results is your bankroll. The free
+          download below uses the same headings Log imports and exports.`,
+  faq: [
+    {
+      q: 'How do I track my live poker winnings?',
+      a: `Write down every session the day you play it: when you started and
+          stopped, the game and stakes, the venue, everything you bought in for
+          including rebuys, and what you cashed out. Keep the losing nights too.
+          A spreadsheet with the columns above does it, and so does Log, in under
+          ten seconds a session.`,
+    },
+    {
+      q: 'Can I move my poker spreadsheet into Log?',
+      a: `Yes. Save it as a CSV with the headings above, open Log's Settings,
+          choose Import sessions or hands, and pick the file. Extra columns such
+          as Result and Hours are fine, and Log's export writes the same file
+          back out.`,
+    },
+    {
+      q: 'Does it work in Google Sheets?',
+      a: `Yes. The download is a CSV, which opens in Excel, Numbers and Google
+          Sheets. In Google Sheets, choose File, then Import, then Upload, and
+          save it as a sheet so the formulas are kept.`,
+    },
+  ],
   body: `      <header>
         <p class="eyebrow">Observe</p>
         <h1>A free poker results spreadsheet</h1>
@@ -82,7 +110,7 @@ export const spreadsheet = {
       </header>
 
       <section>
-        <h2>Download it</h2>
+        <h2>Where do you get the spreadsheet?</h2>
         <ul>
           <li>
             <a href="${SHEET_FILES.template}" download>The empty spreadsheet</a>
@@ -103,7 +131,7 @@ export const spreadsheet = {
       </section>
 
       <section>
-        <h2>The columns</h2>
+        <h2>What columns should a poker spreadsheet have?</h2>
         <div class="scroll">
           <table>
             <thead>
@@ -126,7 +154,7 @@ ${SHEET_HEADERS.map(
       </section>
 
       <section>
-        <h2>The formulas</h2>
+        <h2>Which formulas work out profit, hours and bankroll?</h2>
         <p>
           Add three columns to the right of Notes and fill these down from row
           2. They work the same in Excel and Google Sheets.
@@ -144,7 +172,7 @@ ${SHEET_HEADERS.map(
       </section>
 
       <section>
-        <h2>What a spreadsheet will not tell you</h2>
+        <h2>What will a spreadsheet not tell you?</h2>
         <p>
           A total and an hourly rate are the easy part. The harder question is
           whether the number is real: how wide your swings are, whether a bad
@@ -157,7 +185,7 @@ ${SHEET_HEADERS.map(
       </section>
 
       <section>
-        <h2>Moving into the app later</h2>
+        <h2>Can you move into an app later?</h2>
         <p>
           Because the headings match, the file imports into Log as it is, with
           nothing to map: open Log's Settings, choose Import sessions or hands,

@@ -43,8 +43,9 @@ import { homeGame } from './guides/home-game.mjs';
 import { BANKROLL_SCRIPT, bankrollCalculator } from './guides/bankroll-calc.mjs';
 import { next, varianceLink } from './guides/kit.mjs';
 import { SHEET_EXAMPLE, SHEET_FILES, SHEET_HEADERS, csv, spreadsheet } from './guides/spreadsheet.mjs';
+import { trackerVsSpreadsheet } from './guides/tracker-vs-spreadsheet.mjs';
 import { winRatePage } from './guides/win-rate.mjs';
-import { APP_STORE_BANNER, GUIDES, GUIDE_CARDS, HOME_CARD } from './pages.mjs';
+import { APP_STORE_BANNER, APP_STORE_URL, GUIDES, GUIDE_CARDS, HOME_CARD, PLAY_URL } from './pages.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = join(ROOT, 'public');
@@ -280,6 +281,17 @@ const STYLE = `      :root {
       footer nav { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
       footer strong { color: var(--muted); }
       td.text { text-align: left; white-space: normal; }
+      /* A table of sentences fits a phone instead of scrolling: the comparison. */
+      table.fit { min-width: 0; }
+      table.fit td:first-child { white-space: normal; }
+      .byline { margin: .9rem 0 0; color: var(--dim); font-size: .8rem; }
+      .byline a { color: var(--muted); }
+      .answer {
+        border-left: 2px solid var(--gold); padding-left: 1.15rem;
+        font-family: var(--serif); font-size: 1.06rem; line-height: 1.55;
+      }
+      .faq { display: flex; flex-direction: column; gap: .45rem; }
+      .faq h3 { margin-top: .6rem; }
       .aside {
         border-left: 2px solid var(--gold); padding-left: 1.15rem;
         color: var(--muted); font-size: .95rem;
@@ -346,15 +358,126 @@ const HELPLINE = `<p>
 const CREDIT = `<p class="credit">Built by <a href="https://lunarwebstudio.com/">Lunar Web Studio</a></p>`;
 
 /**
+ * Who writes these pages, named the way Lunar Web Studio's own about page
+ * names him: Kevin, who builds the studio's apps. `/about` says the rest.
+ *
+ * A byline is a claim like any other on these pages, so it names a real person
+ * and links to a page that says who he is, rather than a pen name or "the Log
+ * team", which is one person.
+ */
+const AUTHOR = {
+  '@type': 'Person',
+  name: 'Kevin',
+  url: `${SITE}/about`,
+  worksFor: { '@type': 'Organization', name: 'Lunar Web Studio', url: 'https://lunarwebstudio.com/' },
+};
+
+const MONTHS = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+];
+
+/** `2026-12-21` as `21 December 2026`, the way the privacy notice dates itself. */
+const longDate = (iso) => {
+  const [year, month, day] = iso.split('-').map(Number);
+  return `${day} ${MONTHS[month - 1]} ${year}`;
+};
+
+/**
+ * The byline and the short answer, which every page opens on.
+ *
+ * The byline goes inside the page's header, under the lede, and carries the
+ * same date as `dateModified`, so the date a reader sees and the date a crawler
+ * reads are one value. The short answer goes straight after the header: forty
+ * to sixty words that answer the question the page is named for before any of
+ * the working, which is what an assistant quotes and what a reader in a hurry
+ * wanted. `src/site/__tests__/answers.test.ts` holds both to that.
+ */
+const withAnswer = (body, { updated, answer, byline }) => {
+  const close = '      </header>\n';
+  const at = body.indexOf(close);
+  if (at === -1) return body;
+  const line = byline
+    ? `        <p class="byline">By <a href="/about">Kevin</a>, who builds Log &middot; Last updated <time datetime="${updated}">${longDate(updated)}</time></p>\n`
+    : '';
+  const lead = answer === null ? '' : `\n      <p class="answer">${answer}</p>\n`;
+  return `${body.slice(0, at)}${line}${close}${lead}${body.slice(at + close.length)}`;
+};
+
+/** Plain text of a fragment, for structured data that has to say what the page says. */
+const plain = (html) =>
+  html
+    .replace(/<[^>]+>/g, '')
+    .replace(/&middot;/g, '\u00b7')
+    .replace(/&divide;/g, '\u00f7')
+    .replace(/&times;/g, '\u00d7')
+    .replace(/&sup2;/g, '\u00b2')
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+/**
+ * The questions a page answers in so many words, as a visible block before its
+ * closing card and as FAQPage data built from the same strings, so the two
+ * cannot disagree.
+ */
+const withFaq = (body, faq) => {
+  if (faq.length === 0) return body;
+  const block = `      <section class="faq" id="faq">
+        <h2>Frequently asked questions</h2>
+${faq.map(({ q, a }) => `        <h3>${q}</h3>\n        <p>${a}</p>`).join('\n')}
+      </section>
+
+`;
+  const at = body.indexOf('      <section>\n        <div class="next">');
+  return at === -1 ? `${body}\n${block}` : `${body.slice(0, at)}${block}${body.slice(at)}`;
+};
+
+const faqData = (faq) => {
+  if (faq.length === 0) return '';
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map(({ q, a }) => ({
+      '@type': 'Question',
+      name: plain(q),
+      acceptedAnswer: { '@type': 'Answer', text: plain(a) },
+    })),
+  };
+  return `
+    <script type="application/ld+json">
+${JSON.stringify(data, null, 2)
+  .split('\n')
+  .map((line) => `      ${line}`)
+  .join('\n')}
+    </script>`;
+};
+
+/**
  * One page.
  *
  * The JSON-LD is generated from the same title, description and slug as the
  * meta tags, so the two cannot disagree. It claims nothing that is not on the
- * page: no rating, no author invented for the byline, no date pretending the
- * page was revised when it was not.
+ * page: no rating, an author who is the one named in the visible byline, and
+ * a dateModified that is the date the byline shows, moved only when the page
+ * really was revised.
  */
-const render = ({ slug, title, description, updated, body, script = '', type = 'Article' }) => {
+const render = ({
+  slug,
+  title,
+  description,
+  updated,
+  body,
+  script = '',
+  type = 'Article',
+  answer = null,
+  faq = [],
+  byline = true,
+  data = {},
+}) => {
   const url = `${SITE}${slug}`;
+  body = withAnswer(body, { updated, answer, byline });
+  body = withFaq(body, faq);
   // A guide's own card when it has one; the privacy notice keeps the front door's.
   const card = GUIDE_CARDS[slug];
   const image = card ? slug.slice(1) : HOME_CARD.name;
@@ -399,7 +522,9 @@ ${JSON.stringify(
     dateModified: updated,
     inLanguage: 'en',
     isAccessibleForFree: true,
+    ...(byline ? { author: AUTHOR } : {}),
     publisher: { '@type': 'Organization', name: 'Log', url: SITE },
+    ...data,
   },
   null,
   2,
@@ -407,7 +532,7 @@ ${JSON.stringify(
   .split('\n')
   .map((line) => `      ${line}`)
   .join('\n')}
-    </script>
+    </script>${faqData(faq)}
     <style>
 ${STYLE}
     </style>
@@ -427,7 +552,7 @@ ${body}
 ${others.map(([href, label]) => `          <a href="${href}">${label}</a>`).join('\n')}
           <a href="/blog/">The Log Blog</a>
           <a href="/sitemap/">Sitemap</a>
-${slug === '/privacy' ? '' : '          <a href="/privacy">Privacy</a>\n'}        </nav>
+${slug === '/about' ? '' : '          <a href="/about">About</a>\n'}${slug === '/privacy' ? '' : '          <a href="/privacy">Privacy</a>\n'}        </nav>
         ${HELPLINE}
         ${CREDIT}
       </footer>
@@ -444,7 +569,12 @@ const runningBad = {
   title: 'Poker Downswing: Running Bad or Playing Bad?',
   description:
     'A winning poker player is behind after 100 hours about one time in six. The arithmetic that says whether a poker downswing is ordinary, and what it takes to know your own numbers.',
-  updated: '2026-12-06',
+  updated: '2026-12-21',
+  answer: `Most of the time, running bad. A live winner at 5 big blinds an hour
+          with a standard deviation of 50 is still behind after a hundred hours
+          ${oneInWords(VARIANCE_ROWS[2].behind)}, from variance alone. Whether
+          your own stretch is ordinary depends on your own win rate and swings,
+          and no amount of arithmetic can prove you are playing well.`,
   body: `      <header>
         <p class="eyebrow">Observe</p>
         <h1>Running bad, or playing bad?</h1>
@@ -457,7 +587,7 @@ const runningBad = {
       </header>
 
       <section>
-        <h2>The short version</h2>
+        <h2>Why do poker downswings happen?</h2>
         <p>
           Poker results are a random walk with a small drift. Over a stretch of
           <code>h</code> hours, a player who wins <code>w</code> big blinds an
@@ -473,7 +603,7 @@ const runningBad = {
       </section>
 
       <section>
-        <h2>What ordinary looks like</h2>
+        <h2>How often is a winning player behind?</h2>
         <p>
           Take a live winner at 5 big blinds an hour with a standard deviation
           of 50. Those two numbers are an example and nothing more, but the
@@ -522,7 +652,7 @@ ${VARIANCE_ROWS.map(
       </section>
 
       <section>
-        <h2>Why the answer has to use your numbers</h2>
+        <h2>Why does the answer depend on your own numbers?</h2>
         <p>
           The table above is somebody else's. Two players at the same stake can
           have standard deviations 40% apart, and the band scales directly with
@@ -549,7 +679,7 @@ ${varianceLink('Put in your own win rate and standard deviation and see the band
       </section>
 
       <section>
-        <h2>What to do with a stretch that is outside the band</h2>
+        <h2>What if a downswing is outside the band?</h2>
         <p>
           One stretch in forty finishes below a 95% band, so seeing one is not
           evidence of much. Two things are worth doing anyway, and neither is
@@ -593,8 +723,36 @@ const bankroll = {
   title: 'Poker Bankroll Management: How Many Buy-Ins You Need',
   description:
     'Poker bankroll management by the numbers: risk of ruin has a closed form, the 20 buy-in rule depends more on your win rate than on the 20, and a calculator runs it for you.',
-  updated: '2026-12-06',
+  updated: '2026-12-21',
   script: BANKROLL_SCRIPT,
+  answer: `Twenty to thirty buy-ins is the common rule, but how safe it is depends
+          on your win rate. At a standard deviation of 50 big blinds an hour, 20
+          buy-ins gives a solid winner at 5 bb an hour a ${pctSignificant(ruin(20, 5))}
+          risk of ruin, and a small winner at 2.5 bb an hour
+          ${pctSignificant(ruin(20, 2.5))}, at the same stake.`,
+  faq: [
+    {
+      q: 'How big should my poker bankroll be for live cash games?',
+      a: `The common rule is twenty to thirty buy-ins for the stake you play,
+          which at 1/3 with $300 buy-ins is $6,000 to $9,000. How safe that is
+          depends far more on your win rate and your swings than on the number,
+          so run your own figures through the calculator above.`,
+    },
+    {
+      q: 'What is risk of ruin in poker?',
+      a: `The chance that your bankroll ever falls to zero, given your win rate,
+          your standard deviation and the bankroll you start with. Treating
+          results as a random walk with upward drift, it is
+          e<sup>-2wB/s&sup2;</sup>, with w and s in big blinds an hour and B the
+          bankroll in big blinds.`,
+    },
+    {
+      q: 'Is doubling my win rate worth as much as doubling my bankroll?',
+      a: `Yes. Win rate and bankroll multiply each other in the risk of ruin
+          formula, so doubling either one has exactly the same effect on your
+          chance of going broke.`,
+    },
+  ],
   body: `      <header>
         <p class="eyebrow">Poker bankroll management</p>
         <h1>How big a bankroll?</h1>
@@ -607,7 +765,7 @@ const bankroll = {
       </header>
 
       <section>
-        <h2>Risk of ruin, exactly</h2>
+        <h2>What is risk of ruin?</h2>
         <p>
           Treat results as the same random walk as before: drift <code>w</code>
           big blinds an hour, standard deviation <code>s</code> big blinds an
@@ -636,7 +794,7 @@ const bankroll = {
       </section>
 
       <section>
-        <h2>The numbers</h2>
+        <h2>How many buy-ins do you need?</h2>
         <p>
           At a standard deviation of 50 big blinds an hour, with buy-ins of 100
           big blinds:
@@ -694,7 +852,7 @@ ${RUIN_BUY_INS.map((n) => {
 ${bankrollCalculator()}
 
       <section>
-        <h2>What the formula leaves out</h2>
+        <h2>What does the formula leave out?</h2>
         <ul>
           <li>
             <strong>Moving down.</strong> Nobody actually plays their last buy-in
@@ -749,7 +907,12 @@ const potOdds = {
   title: 'Pot odds, outs, and where the rule of 4 goes wrong',
   description:
     'The rule of 2 and 4 is close enough with eight outs and badly wrong with fifteen. The exact numbers, why the rule drifts, and the condition almost nobody states out loud.',
-  updated: '2026-09-03',
+  updated: '2026-12-21',
+  answer: `Pot odds are the share of the final pot your call pays for. Calling
+          <code>c</code> into a pot of <code>p</code> breaks even at
+          <code>c / (p + 2c)</code>, so a $20 call into $60 needs 20% equity. The
+          rule of 4 overstates your equity past nine outs, and only holds when
+          nobody can bet again before the river.`,
   body: `      <header>
         <p class="eyebrow">Learn</p>
         <h1>Pot odds, outs, and the rule that is nearly right</h1>
@@ -761,7 +924,7 @@ const potOdds = {
       </header>
 
       <section>
-        <h2>Pot odds in one line</h2>
+        <h2>How do you calculate pot odds?</h2>
         <p>
           You are being asked to call <code>c</code> into a pot that already
           holds <code>p</code>. Calling wins <code>p + c</code> when it is good
@@ -776,7 +939,7 @@ const potOdds = {
       </section>
 
       <section>
-        <h2>The exact equities</h2>
+        <h2>What are the exact odds of hitting your outs?</h2>
         <p>
           After the flop you have seen five cards, so 47 are unseen. Two of them
           are coming. The chance that none of your <code>k</code> outs
@@ -825,7 +988,7 @@ ${OUTS_ROWS.map((row) => {
       </section>
 
       <section>
-        <h2>The condition nobody states</h2>
+        <h2>When does the rule of 4 not apply?</h2>
         <p>
           The rule of 4 answers "how often do I get there by the river". You
           only get to use that answer if <strong>no further bet stands between
@@ -859,7 +1022,7 @@ ${OUTS_ROWS.map((row) => {
       </section>
 
       <section>
-        <h2>Counting the outs themselves</h2>
+        <h2>How do you count outs correctly?</h2>
         <p>
           The arithmetic above is exact, and the input to it usually is not.
           Two ways the count goes wrong more often than the multiplication does:
@@ -895,7 +1058,12 @@ const tilt = {
   title: 'Tilt is a state before it is a decision',
   description:
     'The hand that set you off costs one pot. The two hours after it cost more, and they are the only part of a downswing you actually control. What tilt does, and what works at the table.',
-  updated: '2026-09-03',
+  updated: '2026-12-21',
+  answer: `Tilt is a stress response that arrives before you have an opinion about
+          it, and it costs more than the hand that set it off. You cannot argue
+          your way out of it, so change the state instead: sit out an orbit,
+          breathe out longer than you breathe in, and set your stop-loss before
+          you play.`,
   body: `      <header>
         <p class="eyebrow">Ground</p>
         <h1>Tilt is a state before it is a decision</h1>
@@ -906,7 +1074,7 @@ const tilt = {
       </header>
 
       <section>
-        <h2>The arithmetic of it</h2>
+        <h2>What does tilt cost?</h2>
         <p>
           A bad beat costs you the pot, and the pot is the small number. Say it
           takes two hours to come back to yourself, and over those two hours
@@ -930,7 +1098,7 @@ const tilt = {
       </section>
 
       <section>
-        <h2>What is actually happening</h2>
+        <h2>What is tilt, really?</h2>
         <p>
           Tilt gets discussed as a character failing, which is both unkind and
           useless. What it is closer to is a physiological state: a stress
@@ -947,7 +1115,7 @@ const tilt = {
       </section>
 
       <section>
-        <h2>What works at the table</h2>
+        <h2>How do you stop tilting at the table?</h2>
         <ul>
           <li>
             <strong>Sit out one orbit.</strong> Not as punishment. The single
@@ -981,7 +1149,7 @@ const tilt = {
       </section>
 
       <section>
-        <h2>What does not work</h2>
+        <h2>What does not work?</h2>
         <ul>
           <li>
             <strong>Playing through it to prove a point.</strong> The point gets
@@ -1046,6 +1214,7 @@ const privacy = {
     'What Log stores, where it stores it, what leaves your device and when, who else can see it, and how to delete all of it. The short version is that almost nothing leaves.',
   updated: '2026-12-09',
   type: 'WebPage',
+  byline: false,
   body: `      <header>
         <p class="eyebrow">Legal</p>
         <h1>Privacy policy for Log</h1>
@@ -1302,12 +1471,151 @@ const privacy = {
 `,
 };
 
+/* ---------------------------------------------------------- the about page */
+
+/**
+ * Who makes Log, and how it is paid for.
+ *
+ * The byline on every page links here, so this is where "Kevin" has to turn
+ * into somebody: the same person, described the same way, as Lunar Web
+ * Studio's own about page. Every other line is something the rest of this
+ * repository already says and tests (the creed on the front door, the dates in
+ * `scripts/pages.mjs`, the checking described in the README), restated rather
+ * than added to.
+ */
+const about = {
+  slug: '/about',
+  title: 'About Log: Who Builds log.poker and How It Is Paid For',
+  description:
+    'Log is a free poker session tracker built by Kevin at Lunar Web Studio. Who makes it and its two companion apps, how the guides are checked, how it is paid for, and how to reach us.',
+  updated: '2026-12-21',
+  type: 'AboutPage',
+  answer: `Log is a free poker session tracker and hand journal for live cash
+          game and home game players, built by Kevin, who runs Lunar Web Studio,
+          a one-person studio in Austin, Texas. It runs on the web, iPhone and
+          Android, works offline with no account, and carries no ads, no
+          trackers and no poker room sponsorship.`,
+  data: {
+    mainEntity: {
+      '@type': 'Organization',
+      name: 'Log',
+      url: `${SITE}/`,
+      logo: `${SITE}/icons/icon-512.png`,
+      email: 'support@log.poker',
+      founder: AUTHOR,
+      sameAs: [APP_STORE_URL, PLAY_URL],
+    },
+  },
+  body: `      <header>
+        <p class="eyebrow">About</p>
+        <h1>About Log</h1>
+        <p class="lede">
+          Log is a poker session tracker, and log.poker is where it and its two
+          companion apps live. This page says who makes them, how the guides
+          are checked, and how any of it is paid for.
+        </p>
+      </header>
+
+      <section>
+        <h2>Who builds Log?</h2>
+        <p>
+          Kevin designs, builds and runs Log himself, along with its two
+          companions, TiltProof and Untilt. He does it at
+          <a href="https://lunarwebstudio.com/">Lunar Web Studio</a>, a
+          one-person studio in Austin, Texas that builds websites and apps for
+          the web, iPhone and Android. There is no larger team behind the
+          name: the person behind these pages is the person who answers
+          the support address.
+        </p>
+      </section>
+
+      <section>
+        <h2>What are the three apps?</h2>
+        <ul>
+          <li>
+            <strong>TiltProof</strong>, at
+            <a href="https://tiltproof.poker">tiltproof.poker</a>, is for
+            learning: outs, pot odds and equity, every answer marked against a
+            real hand evaluator. The early levels and the whole glossary are free.
+          </li>
+          <li>
+            <strong>Log</strong>, <a href="/app/">here</a>, is for observing:
+            sessions, hands, your bankroll, your hourly rate and whether a
+            downswing is ordinary. All of it is free.
+          </li>
+          <li>
+            <strong>Untilt</strong>, at
+            <a href="https://untilt.poker">untilt.poker</a>, is for grounding:
+            short guided sessions written for poker players. The at-the-table
+            resets are free forever.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Where can you get Log?</h2>
+        <p>
+          In any browser at <a href="/app/">log.poker/app</a>, in the
+          <a href="${APP_STORE_URL}">App Store</a> since 29 September 2026, and
+          on <a href="${PLAY_URL}">Google Play</a> since 24 October 2026. It
+          works offline with no account. Nothing you log leaves your device
+          unless you sign in to carry it to another one.
+        </p>
+      </section>
+
+      <section>
+        <h2>How are the guides checked?</h2>
+        <p>
+          Every number in every table on the guides is computed from the same
+          formulas the app uses, never typed. The test suite then reads each
+          published page back and checks its figures against the app's own
+          code and against plain combinatorics, so a table is verified as
+          published rather than as intended. Each guide answers its question in
+          full before it mentions an app.
+        </p>
+        <p>
+          The guide to <a href="/gambling-log">a gambling log for taxes</a> is
+          about record keeping and quotes the IRS pages it relies on. None of
+          this site is tax, legal or gambling advice.
+        </p>
+      </section>
+
+      <section>
+        <h2>How is it paid for?</h2>
+        <p>
+          Not by you playing more. There is no rake, no affiliate deal and no
+          poker room sponsorship, and there are no ads. Log is free in its
+          entirety. TiltProof and Untilt keep their at-the-table tools free and
+          sell their longer material with one payment rather than a
+          subscription.
+        </p>
+      </section>
+
+      <section>
+        <h2>How do you reach us?</h2>
+        <p>
+          Write to <a href="mailto:support@log.poker">support@log.poker</a>.
+          What Log stores and what leaves your device is in the
+          <a href="/privacy">privacy policy</a>.
+        </p>
+      </section>
+
+${next({
+  verb: 'Observe',
+  name: 'Log',
+  href: '/app/',
+  what:
+    'A session in under ten seconds and a hand in fifteen, then an honest answer to the question every downswing provokes: are you running bad, or playing bad? Free, offline and with no account.',
+})}
+`,
+};
+
 /* ------------------------------------------------------------------ main */
 
 /**
- * The guides, then the legal page.
+ * The guides, then the about page and the legal page.
  *
- * `privacy` is last and is not in `NAV`, so it links out to the guides and
+ * `about` and `privacy` are last and are not in `NAV`, so it links out to the guides and
  * they link to it from the footer without it joining their cross-link ring.
  */
 const PAGES = [
@@ -1321,6 +1629,8 @@ const PAGES = [
   homeGame,
   spreadsheet,
   gamblingLog,
+  trackerVsSpreadsheet,
+  about,
   privacy,
 ];
 

@@ -39,6 +39,7 @@ const SLUGS = [
   '/home-game',
   '/spreadsheet',
   '/gambling-log',
+  '/poker-tracker-vs-spreadsheet',
 ] as const;
 type Slug = (typeof SLUGS)[number];
 
@@ -294,6 +295,7 @@ describe('every guide is a page this site can serve', () => {
       'https://log.poker/',
       'https://log.poker/app/',
       ...SLUGS.map((slug) => `https://log.poker${slug}`),
+      'https://log.poker/about',
     ]);
   });
 
@@ -309,6 +311,7 @@ describe('every guide is a page this site can serve', () => {
       '/home-game': '/app/',
       '/spreadsheet': '/app/',
       '/gambling-log': '/app/',
+      '/poker-tracker-vs-spreadsheet': '/app/',
     };
     for (const slug of SLUGS) {
       const closing = pages[slug].slice(pages[slug].indexOf('<div class="next">'));

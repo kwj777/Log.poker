@@ -33,9 +33,19 @@
         "headline": "Pot odds, outs, and where the rule of 4 goes wrong",
         "description": "The rule of 2 and 4 is close enough with eight outs and badly wrong with fifteen. The exact numbers, why the rule drifts, and the condition almost nobody states out loud.",
         "url": "https://log.poker/pot-odds",
-        "dateModified": "2026-09-03",
+        "dateModified": "2026-12-21",
         "inLanguage": "en",
         "isAccessibleForFree": true,
+        "author": {
+          "@type": "Person",
+          "name": "Kevin",
+          "url": "https://log.poker/about",
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Lunar Web Studio",
+            "url": "https://lunarwebstudio.com/"
+          }
+        },
         "publisher": {
           "@type": "Organization",
           "name": "Log",
@@ -130,6 +140,17 @@
       footer nav { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
       footer strong { color: var(--muted); }
       td.text { text-align: left; white-space: normal; }
+      /* A table of sentences fits a phone instead of scrolling: the comparison. */
+      table.fit { min-width: 0; }
+      table.fit td:first-child { white-space: normal; }
+      .byline { margin: .9rem 0 0; color: var(--dim); font-size: .8rem; }
+      .byline a { color: var(--muted); }
+      .answer {
+        border-left: 2px solid var(--gold); padding-left: 1.15rem;
+        font-family: var(--serif); font-size: 1.06rem; line-height: 1.55;
+      }
+      .faq { display: flex; flex-direction: column; gap: .45rem; }
+      .faq h3 { margin-top: .6rem; }
       .aside {
         border-left: 2px solid var(--gold); padding-left: 1.15rem;
         color: var(--muted); font-size: .95rem;
@@ -198,10 +219,17 @@
           It is the best shortcut in poker and it has two failure modes, one of
           which costs money every session.
         </p>
+        <p class="byline">By <a href="/about">Kevin</a>, who builds Log &middot; Last updated <time datetime="2026-12-21">21 December 2026</time></p>
       </header>
 
+      <p class="answer">Pot odds are the share of the final pot your call pays for. Calling
+          <code>c</code> into a pot of <code>p</code> breaks even at
+          <code>c / (p + 2c)</code>, so a $20 call into $60 needs 20% equity. The
+          rule of 4 overstates your equity past nine outs, and only holds when
+          nobody can bet again before the river.</p>
+
       <section>
-        <h2>Pot odds in one line</h2>
+        <h2>How do you calculate pot odds?</h2>
         <p>
           You are being asked to call <code>c</code> into a pot that already
           holds <code>p</code>. Calling wins <code>p + c</code> when it is good
@@ -216,7 +244,7 @@
       </section>
 
       <section>
-        <h2>The exact equities</h2>
+        <h2>What are the exact odds of hitting your outs?</h2>
         <p>
           After the flop you have seen five cards, so 47 are unseen. Two of them
           are coming. The chance that none of your <code>k</code> outs
@@ -310,7 +338,7 @@
       </section>
 
       <section>
-        <h2>The condition nobody states</h2>
+        <h2>When does the rule of 4 not apply?</h2>
         <p>
           The rule of 4 answers "how often do I get there by the river". You
           only get to use that answer if <strong>no further bet stands between
@@ -344,7 +372,7 @@
       </section>
 
       <section>
-        <h2>Counting the outs themselves</h2>
+        <h2>How do you count outs correctly?</h2>
         <p>
           The arithmetic above is exact, and the input to it usually is not.
           Two ways the count goes wrong more often than the multiplication does:
@@ -385,8 +413,10 @@
           <a href="/home-game">How to host a poker night</a>
           <a href="/spreadsheet">Free poker spreadsheet</a>
           <a href="/gambling-log">A gambling log for taxes</a>
+          <a href="/poker-tracker-vs-spreadsheet">Tracker app or spreadsheet</a>
           <a href="/blog/">The Log Blog</a>
           <a href="/sitemap/">Sitemap</a>
+          <a href="/about">About</a>
           <a href="/privacy">Privacy</a>
         </nav>
         <p>

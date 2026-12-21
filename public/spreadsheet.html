@@ -33,14 +33,56 @@
         "headline": "Free Poker Spreadsheet: Track Your Results and Bankroll",
         "description": "A free poker results spreadsheet to download, with the columns a session log needs and the formulas for profit, hourly rate and a running bankroll. Opens in Excel or Google Sheets.",
         "url": "https://log.poker/spreadsheet",
-        "dateModified": "2026-12-06",
+        "dateModified": "2026-12-21",
         "inLanguage": "en",
         "isAccessibleForFree": true,
+        "author": {
+          "@type": "Person",
+          "name": "Kevin",
+          "url": "https://log.poker/about",
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Lunar Web Studio",
+            "url": "https://lunarwebstudio.com/"
+          }
+        },
         "publisher": {
           "@type": "Organization",
           "name": "Log",
           "url": "https://log.poker"
         }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I track my live poker winnings?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Write down every session the day you play it: when you started and stopped, the game and stakes, the venue, everything you bought in for including rebuys, and what you cashed out. Keep the losing nights too. A spreadsheet with the columns above does it, and so does Log, in under ten seconds a session."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I move my poker spreadsheet into Log?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Save it as a CSV with the headings above, open Log's Settings, choose Import sessions or hands, and pick the file. Extra columns such as Result and Hours are fine, and Log's export writes the same file back out."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work in Google Sheets?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The download is a CSV, which opens in Excel, Numbers and Google Sheets. In Google Sheets, choose File, then Import, then Upload, and save it as a sheet so the formulas are kept."
+            }
+          }
+        ]
       }
     </script>
     <style>
@@ -130,6 +172,17 @@
       footer nav { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
       footer strong { color: var(--muted); }
       td.text { text-align: left; white-space: normal; }
+      /* A table of sentences fits a phone instead of scrolling: the comparison. */
+      table.fit { min-width: 0; }
+      table.fit td:first-child { white-space: normal; }
+      .byline { margin: .9rem 0 0; color: var(--dim); font-size: .8rem; }
+      .byline a { color: var(--muted); }
+      .answer {
+        border-left: 2px solid var(--gold); padding-left: 1.15rem;
+        font-family: var(--serif); font-size: 1.06rem; line-height: 1.55;
+      }
+      .faq { display: flex; flex-direction: column; gap: .45rem; }
+      .faq h3 { margin-top: .6rem; }
       .aside {
         border-left: 2px solid var(--gold); padding-left: 1.15rem;
         color: var(--muted); font-size: .95rem;
@@ -199,10 +252,17 @@
           is one to download, with the columns worth having and the formulas
           to put beside them.
         </p>
+        <p class="byline">By <a href="/about">Kevin</a>, who builds Log &middot; Last updated <time datetime="2026-12-21">21 December 2026</time></p>
       </header>
 
+      <p class="answer">Keep one row a session: when you started and stopped, the game, the
+          stakes, the venue, everything you bought in for including rebuys, and
+          what you cashed out. The result is the cash-out minus the buy-in and
+          any fee, and a running total of results is your bankroll. The free
+          download below uses the same headings Log imports and exports.</p>
+
       <section>
-        <h2>Download it</h2>
+        <h2>Where do you get the spreadsheet?</h2>
         <ul>
           <li>
             <a href="/files/log-poker-sessions-template.csv" download>The empty spreadsheet</a>
@@ -223,7 +283,7 @@
       </section>
 
       <section>
-        <h2>The columns</h2>
+        <h2>What columns should a poker spreadsheet have?</h2>
         <div class="scroll">
           <table>
             <thead>
@@ -304,7 +364,7 @@
       </section>
 
       <section>
-        <h2>The formulas</h2>
+        <h2>Which formulas work out profit, hours and bankroll?</h2>
         <p>
           Add three columns to the right of Notes and fill these down from row
           2. They work the same in Excel and Google Sheets.
@@ -322,7 +382,7 @@
       </section>
 
       <section>
-        <h2>What a spreadsheet will not tell you</h2>
+        <h2>What will a spreadsheet not tell you?</h2>
         <p>
           A total and an hourly rate are the easy part. The harder question is
           whether the number is real: how wide your swings are, whether a bad
@@ -335,7 +395,7 @@
       </section>
 
       <section>
-        <h2>Moving into the app later</h2>
+        <h2>Can you move into an app later?</h2>
         <p>
           Because the headings match, the file imports into Log as it is, with
           nothing to map: open Log's Settings, choose Import sessions or hands,
@@ -343,6 +403,25 @@
           works those out itself. Log's export writes the same file back out,
           so the spreadsheet stays yours whichever you use.
         </p>
+      </section>
+
+      <section class="faq" id="faq">
+        <h2>Frequently asked questions</h2>
+        <h3>How do I track my live poker winnings?</h3>
+        <p>Write down every session the day you play it: when you started and
+          stopped, the game and stakes, the venue, everything you bought in for
+          including rebuys, and what you cashed out. Keep the losing nights too.
+          A spreadsheet with the columns above does it, and so does Log, in under
+          ten seconds a session.</p>
+        <h3>Can I move my poker spreadsheet into Log?</h3>
+        <p>Yes. Save it as a CSV with the headings above, open Log's Settings,
+          choose Import sessions or hands, and pick the file. Extra columns such
+          as Result and Hours are fine, and Log's export writes the same file
+          back out.</p>
+        <h3>Does it work in Google Sheets?</h3>
+        <p>Yes. The download is a CSV, which opens in Excel, Numbers and Google
+          Sheets. In Google Sheets, choose File, then Import, then Upload, and
+          save it as a sheet so the formulas are kept.</p>
       </section>
 
       <section>
@@ -367,8 +446,10 @@
           <a href="/chip-values">Poker chip values</a>
           <a href="/home-game">How to host a poker night</a>
           <a href="/gambling-log">A gambling log for taxes</a>
+          <a href="/poker-tracker-vs-spreadsheet">Tracker app or spreadsheet</a>
           <a href="/blog/">The Log Blog</a>
           <a href="/sitemap/">Sitemap</a>
+          <a href="/about">About</a>
           <a href="/privacy">Privacy</a>
         </nav>
         <p>

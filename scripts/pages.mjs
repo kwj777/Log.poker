@@ -18,7 +18,8 @@
  */
 
 /**
- * The front door and the app, in the order somebody arriving wants them.
+ * The front door, the app and who makes them, in the order somebody arriving
+ * wants them.
  *
  * The app's address carries its trailing slash because the app is a directory:
  * Netlify answers `/app` with a 301 to `/app/` before netlify.toml is read, so
@@ -27,6 +28,7 @@
 export const TOP = [
   ['/', 'The three apps'],
   ['/app/', 'Log, the session log'],
+  ['/about', 'About Log'],
 ];
 
 /**
@@ -36,7 +38,9 @@ export const TOP = [
  * questions: whether the last month means anything, then how much money it
  * takes, then the arithmetic at the table, then what it costs to lose your
  * temper. The six after them came with the SEO update of 2026-12-06: the
- * numbers a player tracks, then the home game, then the record itself.
+ * numbers a player tracks, then the home game, then the record itself. The
+ * last, the comparison with a spreadsheet (2026-12-21), answers the question
+ * people ask an assistant before any of these: which tracker to use at all.
  */
 export const GUIDES = [
   ['/running-bad', 'Running bad or playing bad'],
@@ -49,6 +53,7 @@ export const GUIDES = [
   ['/home-game', 'How to host a poker night'],
   ['/spreadsheet', 'Free poker spreadsheet'],
   ['/gambling-log', 'A gambling log for taxes'],
+  ['/poker-tracker-vs-spreadsheet', 'Tracker app or spreadsheet'],
 ];
 
 /**
@@ -99,6 +104,10 @@ export const GUIDE_CARDS = {
   '/gambling-log': {
     title: 'A gambling log for taxes',
     subtitle: 'What the IRS asks you to record for each session, and an easy way to keep it.',
+  },
+  '/poker-tracker-vs-spreadsheet': {
+    title: 'A poker tracker app or a spreadsheet?',
+    subtitle: 'What each one does, side by side, and when a spreadsheet is enough.',
   },
 };
 

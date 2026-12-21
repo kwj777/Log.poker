@@ -28,7 +28,12 @@ export const homeGame = {
   title: 'How to Host a Poker Night: Home Game Rules, Chips and Blinds',
   description:
     'Everything a poker home game needs: chips and buy-ins, a home tournament blind structure, house rules to agree before the first hand, and how to settle up at the end.',
-  updated: '2026-12-06',
+  updated: '2026-12-21',
+  answer: `Settle the money before anyone sits down: the buy-in, any maximum and
+          the last rebuy. You need a table for six to ten, two decks, 300 to 500
+          chips, a dealer button and one banker who lists every buy-in. Agree
+          the house rules out loud before the first deal, then settle up from
+          the list.`,
   body: `      <header>
         <p class="eyebrow">Home games</p>
         <h1>How to host a poker night</h1>
@@ -41,7 +46,7 @@ export const homeGame = {
       </header>
 
       <section>
-        <h2>What you need</h2>
+        <h2>What do you need to host a poker night?</h2>
         <ul>
           <li><strong>A table and chairs</strong> for six to ten. A felt topper on a dining table is plenty.</li>
           <li><strong>Two decks of cards</strong> in different colors, so one is shuffled while the other is dealt.</li>
@@ -52,7 +57,7 @@ export const homeGame = {
       </section>
 
       <section>
-        <h2>Cash game or tournament</h2>
+        <h2>Cash game or tournament?</h2>
         <p>
           <strong>A cash game</strong> lets people arrive late, leave early and
           rebuy. Chips are money: a red chip is worth what you said it was all
@@ -111,7 +116,7 @@ ${HOME_LEVELS.map(
       </section>
 
       <section>
-        <h2>Paying the winners</h2>
+        <h2>How do you pay the winners?</h2>
         <p>
           One common split of the prize pool. Whatever you choose, announce it
           before the first hand.
@@ -134,7 +139,7 @@ ${[0, 1, 2, 3].map((place) => `                <td class="num">${split[place] ==
       </section>
 
       <section>
-        <h2>Home poker game rules to agree first</h2>
+        <h2>What home poker game rules should you agree first?</h2>
         <p>
           Most arguments at a home game are about a rule nobody stated. Say
           these out loud before the first deal:
@@ -152,7 +157,7 @@ ${[0, 1, 2, 3].map((place) => `                <td class="num">${split[place] ==
       </section>
 
       <section>
-        <h2>Settling up at the end</h2>
+        <h2>How do you settle up at the end?</h2>
         <ul>
           <li>
             <strong>Write down every buy-in as it happens.</strong> The banker

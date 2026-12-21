@@ -72,7 +72,11 @@ export const chipValues = {
   title: 'Poker Chip Values and Distribution Calculator for Home Games',
   description:
     'What each poker chip color is worth and how many of each to give every player, for a home cash game or a tournament. Free calculator with a card to print.',
-  updated: '2026-12-06',
+  updated: '2026-12-21',
+  answer: `In an American casino set, white is $1, red $5, green $25 and black
+          $100. A home game rarely plays for those values, so make the smallest
+          chip the small blind, give each player eight to twelve of them, and
+          aim for about a hundred big blinds a stack.`,
   script: SCRIPT,
   body: `      <header>
         <p class="eyebrow">Home games</p>
@@ -86,7 +90,7 @@ export const chipValues = {
       </header>
 
       <section>
-        <h2>The calculator</h2>
+        <h2>Poker chip value calculator</h2>
         <form class="calc" id="chips" novalidate>
           <fieldset class="modes">
             <legend>Game</legend>
@@ -126,7 +130,7 @@ ${planHtml(DEFAULT_PLAN, DEFAULT.players, 20)}
       </section>
 
       <section>
-        <h2>Standard poker chip colors</h2>
+        <h2>What are the standard poker chip colors worth?</h2>
         <p>
           There is no law of chip colors, but American casinos have settled on
           a common set and most home sets copy it. If your players have been
@@ -160,7 +164,7 @@ ${planHtml(DEFAULT_PLAN, DEFAULT.players, 20)}
       </section>
 
       <section>
-        <h2>How to split the chips</h2>
+        <h2>How do you split the chips?</h2>
         <ul>
           <li>
             <strong>Small chips post the blinds.</strong> Make the smallest
@@ -194,7 +198,7 @@ ${planHtml(DEFAULT_PLAN, DEFAULT.players, 20)}
       </section>
 
       <section>
-        <h2>How many chips you need</h2>
+        <h2>How many poker chips do you need?</h2>
         <p>
           Roughly twenty to thirty chips a player, plus a third again for
           rebuys. A 300 chip set covers six to eight players comfortably and

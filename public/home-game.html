@@ -33,9 +33,19 @@
         "headline": "How to Host a Poker Night: Home Game Rules, Chips and Blinds",
         "description": "Everything a poker home game needs: chips and buy-ins, a home tournament blind structure, house rules to agree before the first hand, and how to settle up at the end.",
         "url": "https://log.poker/home-game",
-        "dateModified": "2026-12-06",
+        "dateModified": "2026-12-21",
         "inLanguage": "en",
         "isAccessibleForFree": true,
+        "author": {
+          "@type": "Person",
+          "name": "Kevin",
+          "url": "https://log.poker/about",
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Lunar Web Studio",
+            "url": "https://lunarwebstudio.com/"
+          }
+        },
         "publisher": {
           "@type": "Organization",
           "name": "Log",
@@ -130,6 +140,17 @@
       footer nav { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
       footer strong { color: var(--muted); }
       td.text { text-align: left; white-space: normal; }
+      /* A table of sentences fits a phone instead of scrolling: the comparison. */
+      table.fit { min-width: 0; }
+      table.fit td:first-child { white-space: normal; }
+      .byline { margin: .9rem 0 0; color: var(--dim); font-size: .8rem; }
+      .byline a { color: var(--muted); }
+      .answer {
+        border-left: 2px solid var(--gold); padding-left: 1.15rem;
+        font-family: var(--serif); font-size: 1.06rem; line-height: 1.55;
+      }
+      .faq { display: flex; flex-direction: column; gap: .45rem; }
+      .faq h3 { margin-top: .6rem; }
       .aside {
         border-left: 2px solid var(--gold); padding-left: 1.15rem;
         color: var(--muted); font-size: .95rem;
@@ -199,10 +220,17 @@
           to, and who holds the money. Here is all of it, in the order you
           need it.
         </p>
+        <p class="byline">By <a href="/about">Kevin</a>, who builds Log &middot; Last updated <time datetime="2026-12-21">21 December 2026</time></p>
       </header>
 
+      <p class="answer">Settle the money before anyone sits down: the buy-in, any maximum and
+          the last rebuy. You need a table for six to ten, two decks, 300 to 500
+          chips, a dealer button and one banker who lists every buy-in. Agree
+          the house rules out loud before the first deal, then settle up from
+          the list.</p>
+
       <section>
-        <h2>What you need</h2>
+        <h2>What do you need to host a poker night?</h2>
         <ul>
           <li><strong>A table and chairs</strong> for six to ten. A felt topper on a dining table is plenty.</li>
           <li><strong>Two decks of cards</strong> in different colors, so one is shuffled while the other is dealt.</li>
@@ -213,7 +241,7 @@
       </section>
 
       <section>
-        <h2>Cash game or tournament</h2>
+        <h2>Cash game or tournament?</h2>
         <p>
           <strong>A cash game</strong> lets people arrive late, leave early and
           rebuy. Chips are money: a red chip is worth what you said it was all
@@ -336,7 +364,7 @@
       </section>
 
       <section>
-        <h2>Paying the winners</h2>
+        <h2>How do you pay the winners?</h2>
         <p>
           One common split of the prize pool. Whatever you choose, announce it
           before the first hand.
@@ -374,7 +402,7 @@
       </section>
 
       <section>
-        <h2>Home poker game rules to agree first</h2>
+        <h2>What home poker game rules should you agree first?</h2>
         <p>
           Most arguments at a home game are about a rule nobody stated. Say
           these out loud before the first deal:
@@ -392,7 +420,7 @@
       </section>
 
       <section>
-        <h2>Settling up at the end</h2>
+        <h2>How do you settle up at the end?</h2>
         <ul>
           <li>
             <strong>Write down every buy-in as it happens.</strong> The banker
@@ -437,8 +465,10 @@
           <a href="/chip-values">Poker chip values</a>
           <a href="/spreadsheet">Free poker spreadsheet</a>
           <a href="/gambling-log">A gambling log for taxes</a>
+          <a href="/poker-tracker-vs-spreadsheet">Tracker app or spreadsheet</a>
           <a href="/blog/">The Log Blog</a>
           <a href="/sitemap/">Sitemap</a>
+          <a href="/about">About</a>
           <a href="/privacy">Privacy</a>
         </nav>
         <p>

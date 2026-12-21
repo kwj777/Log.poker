@@ -473,8 +473,8 @@ describe('the grammar refuses what would break a live page', () => {
       .toMatch(/needs a description/);
   });
 
-  it('insists the file name carries the date and the URL', () => {
-    expect(refusal(fixture({ 'my-post.md': post('Body.') }))).toMatch(/name a post/);
+  it('insists the file name carries the URL, and the date is real', () => {
+    expect(refusal(fixture({ 'My Post.md': post('Body.') }))).toMatch(/name a post/);
     expect(refusal(fixture({ '2026-02-31-nope.md': post('Body.') }))).toMatch(/not a real date/);
   });
 
@@ -497,6 +497,39 @@ describe('the grammar refuses what would break a live page', () => {
     expect(readFileSync(join(out, 'blog', 'feed.xml'), 'utf8')).not.toContain('/blog/wip');
     expect(readFileSync(join(out, 'sitemap.xml'), 'utf8')).not.toContain('/blog/wip');
     expect(existsSync(join(out, 'blog', 'wip'))).toBe(false);
+  });
+
+  it('reads <slug>.md with a date line, the way GoSocially commits a post', () => {
+    const out = build(fixture({
+      '2026-01-02-older.md': post('Written by hand.'),
+      'chip-values-at-a-home-game.md': post('Approved in GoSocially.', 'date: 2026-01-06\n'),
+    }));
+    const page = readFileSync(join(out, 'blog', 'chip-values-at-a-home-game', 'index.html'), 'utf8');
+    expect(page).toContain('<time datetime="2026-01-06">');
+    expect(page).toContain('content/blog/chip-values-at-a-home-game.md');
+  });
+
+  it('refuses a post with no date, or two that disagree', () => {
+    expect(refusal(fixture({ 'undated.md': post('When?') }))).toMatch(/needs a date/);
+    expect(refusal(fixture({ '2026-01-02-both.md': post('Which?', 'date: 2026-01-03\n') })))
+      .toMatch(/the name says 2026-01-02/);
+  });
+
+  it('holds a post back until its day, US Central', () => {
+    const posts = fixture({
+      '2026-01-02-out.md': post('Already out.'),
+      'next-tuesday.md': post('Not yet.', 'date: 2026-01-06\n'),
+    });
+    const at = (day: string): string => {
+      const out = temporary();
+      execFileSync('node', [SCRIPT, out, posts], { encoding: 'utf8', env: { ...process.env, BLOG_TODAY: day } });
+      return out;
+    };
+    const before = at('2026-01-05');
+    expect(existsSync(join(before, 'blog', 'next-tuesday'))).toBe(false);
+    expect(readFileSync(join(before, 'blog', 'feed.xml'), 'utf8')).not.toContain('/blog/next-tuesday');
+    expect(readFileSync(join(before, 'sitemap.xml'), 'utf8')).not.toContain('/blog/next-tuesday');
+    expect(existsSync(join(at('2026-01-06'), 'blog', 'next-tuesday', 'index.html'))).toBe(true);
   });
 
   it('orders the index newest first', () => {

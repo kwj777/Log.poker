@@ -249,7 +249,15 @@ directory and generates the index, the post pages, an RSS feed and the sitemap
 entries, so nothing about a post is written down in two places.
 
 Name the file `<YYYY-MM-DD>-<slug>.md`: the date orders the directory and dates
-the post, and the rest of the name is the URL.
+the post, and the rest of the name is the URL. `<slug>.md` with a `date:` line
+in the front matter works too, and is how GoSocially commits the weekly posts
+it drafts and Kevin approves on its Blog page.
+
+**A post dated after today (US Central) is left out of the build** until its
+day, so a month of posts can be committed at once. The daily
+`.github/workflows/publish-blog.yml` refreshes `content/blog/published.txt` and
+commits it when a post has come due, which is what makes Netlify rebuild that
+morning. `BLOG_TODAY=YYYY-MM-DD` pins the day for a preview build.
 
 ```markdown
 ---
@@ -264,6 +272,7 @@ The body starts here. Headings start at `##`, because the title is the h1.
 |---|---|
 | `title` | Required. |
 | `description` | Required, and it is doing three jobs: the index line, the meta description, and the feed summary. |
+| `date` | `YYYY-MM-DD`, for a file named `<slug>.md`. A dated file name may leave it out; if both are there they must match. |
 | `updated` | Optional `YYYY-MM-DD`, for a post edited after it went out. |
 | `draft` | `draft: true` keeps it out of the index, the feed, the sitemap and the build entirely. |
 | `next` | Which app the post hands off to at the end: `log` (the default), `tiltproof` or `untilt`. |
@@ -1169,7 +1178,7 @@ errors are asserted once, so a bug cannot reproduce on only one platform.
 
 ```
 Test Suites: 120 passed
-Tests:       2630 passed
+Tests:       2633 passed
 
   dexieRepository       153   the IndexedDB path, against real IndexedDB
   sqlRepository         150   the SQLite path, against real SQLite
@@ -1185,9 +1194,9 @@ Tests:       2630 passed
   guides                 56   the calculators, the spreadsheet import, the SEO links
   copy                   54   what the sign-in and the sync are allowed to say
   verify                 54   checking a token, and every way past it that must not work
+  blog                   49   the post grammar, the share cards, and what it refuses
   endpoint               49   the sync endpoint, end to end
   values                 47   money, dates, durations, stakes, formats, counts
-  blog                   46   the post grammar, the share cards, and what it refuses
   variance               46   win rate, σ, confidence bands, verdicts
   migrations             41   a filled v2 database walked forward, both engines
   release                39   app.json, eas.json and the icon a store refuses over

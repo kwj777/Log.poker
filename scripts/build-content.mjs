@@ -7,8 +7,8 @@
  * ## Why a generator rather than four hand-written pages
  *
  * They share a head, a mark, a nav, a footer and about a hundred lines of CSS,
- * and log.poker paints with no external request of any kind, not even a font,
- * so that CSS has to be inline on every one of them. Four copies of it is four
+ * and log.poker paints before anything else has been fetched, so that CSS has
+ * to be inline on every one of them (`site-style.mjs` holds the shared part). Four copies of it is four
  * chances to change three. The same argument that put the icons in a script
  * puts these here, and `--check` is the test that the committed output is what
  * this file would produce.
@@ -46,6 +46,7 @@ import { SHEET_EXAMPLE, SHEET_FILES, SHEET_HEADERS, csv, spreadsheet } from './g
 import { trackerVsSpreadsheet } from './guides/tracker-vs-spreadsheet.mjs';
 import { winRatePage } from './guides/win-rate.mjs';
 import { APP_STORE_BANNER, APP_STORE_URL, GUIDES, GUIDE_CARDS, HOME_CARD, PLAY_URL } from './pages.mjs';
+import { BAR, FONT_LINKS, RIVER, SHARED, THEME, withShared } from './site-style.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = join(ROOT, 'public');
@@ -176,158 +177,94 @@ const oneInWords = (value) => {
 /* --------------------------------------------------------------- the shell */
 
 /**
- * The family mark, on the 200 grid it is drawn on everywhere else. Nothing is
- * lit: an app icon turns exactly one ring gold, and this is every app.
+ * What these pages need on top of the shared styles in `site-style.mjs`: the
+ * long-form typography the front page does not have, which is headings inside
+ * an article, tables that scroll on a phone, callouts and the calculators.
+ *
+ * The column is left aligned with the bar rather than centered, so the title
+ * can run wide, tables and calculators get the room they need, and the prose
+ * still stops at a length somebody can read.
  */
-const MARK = `<svg class="mark" viewBox="0 0 200 200" role="img" aria-label="Three nested triangles sharing a baseline">
-          <g fill="none" stroke-linejoin="round" stroke-linecap="round">
-            <path d="M100 125 L100 163" stroke="#c9a86a" stroke-width="8" />
-            <path d="M34 125 L166 125 L100 37 Z" stroke="#9aae80" stroke-width="6" />
-            <path d="M56 125 L100 66 L144 125" stroke="#75886a" stroke-width="6" />
-            <path d="M78 125 L100 96 L122 125" stroke="#55665e" stroke-width="6" />
-          </g>
-        </svg>`;
-
-/**
- * The site's tokens and type, copied from public/home.html rather than shared
- * through a stylesheet, because a stylesheet is a request and the rule here is
- * that a page paints with none. What is added below the shared part is the
- * long-form typography these pages need and the front page does not: headings
- * inside an article, tables that scroll on a phone, and a callout.
- */
-const STYLE = `      :root {
-        --ground: #1c211f; --raised: #232a27; --rim: #2e3a35; --ring: #333f39;
-        --gold: #c9a86a; --sage: #6b7a5e; --forest: #3d4a44;
-        --cream: #e8e4da; --muted: #b7c0ba; --dim: #828e89;
-        --serif: Georgia, "Times New Roman", "Nimbus Roman", serif;
-        --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-        color-scheme: dark;
-      }
-      * { box-sizing: border-box; }
-      html { -webkit-text-size-adjust: 100%; }
-      body {
-        margin: 0; background: var(--ground); color: var(--cream);
-        font-family: var(--sans); font-size: 16px; line-height: 1.62;
-        -webkit-font-smoothing: antialiased;
-      }
-      .wrap {
-        max-width: 40rem; margin: 0 auto;
-        padding: clamp(1.75rem, 6vw, 3rem) clamp(1.25rem, 6vw, 2rem) 3rem;
-        display: flex; flex-direction: column; gap: clamp(2rem, 6vw, 3rem);
-      }
-      .top { display: flex; align-items: center; gap: .7rem; }
-      .top .mark { width: 34px; height: auto; flex: none; }
-      .top a { color: var(--muted); text-decoration: none; font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; }
-      .top a:hover, .top a:focus-visible { color: var(--cream); }
-      h1 {
-        font-family: var(--serif); font-weight: normal; margin: 0;
-        font-size: clamp(1.9rem, 7.5vw, 2.6rem); line-height: 1.1; text-wrap: balance;
-      }
-      h2 {
-        font-family: var(--serif); font-weight: normal; margin: 0;
-        font-size: clamp(1.3rem, 4vw, 1.5rem); line-height: 1.25;
-      }
-      h3 { font-family: var(--sans); font-weight: 600; margin: 0; font-size: 1rem; letter-spacing: .01em; }
-      .eyebrow {
-        margin: 0 0 .4rem; font-size: .68rem; letter-spacing: .22em;
-        text-transform: uppercase; color: var(--dim);
-      }
-      .lede {
-        margin: .9rem 0 0; color: var(--muted); font-family: var(--serif);
-        font-size: clamp(1.04rem, 2.6vw, 1.18rem); line-height: 1.55;
-      }
-      section { display: flex; flex-direction: column; gap: 1.05rem; }
+const STYLE = `${SHARED}
+      main { padding: clamp(1.75rem, 4.5vw, 4rem) var(--side) clamp(3rem, 7vw, 5.5rem); }
+      .wrap { max-width: 77.5rem; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(2.5rem, 5vw, 4rem); }
+      .wrap > * { max-width: 44rem; width: 100%; }
+      .wrap > header { max-width: 60rem; }
+      .wrap > header > .lede, .wrap > header > .byline { max-width: 44rem; }
+      h1, h2 { font-family: var(--serif); font-weight: 600; margin: 0; text-wrap: balance; }
+      h1 { font-size: clamp(2.6rem, 6.6vw, 5.4rem); line-height: 1; letter-spacing: -.025em; }
+      h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.12; letter-spacing: -.01em; }
+      h3 { font-family: var(--sans); font-weight: 700; margin: 0; font-size: 1.12rem; }
+      .eyebrow { margin: 0 0 .7rem; font-weight: 600; color: var(--soft); }
+      .lede { margin: 1.4rem 0 0; font-size: clamp(1.15rem, 1.7vw, 1.3rem); line-height: 1.5; color: var(--soft); }
+      section { display: flex; flex-direction: column; gap: 1.1rem; }
       p { margin: 0; }
       ul { margin: 0; padding-left: 1.15rem; display: flex; flex-direction: column; gap: .5rem; }
-      li::marker { color: var(--forest); }
-      strong { color: var(--cream); font-weight: 600; }
-      em { color: var(--cream); font-style: italic; }
+      li::marker { color: var(--gold); }
+      strong { font-weight: 700; }
       code {
         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: .92em; color: var(--gold); background: var(--raised);
-        border: 1px solid var(--rim); border-radius: 2px; padding: .05em .35em;
+        font-size: .9em; background: var(--panel); border-radius: 3px; padding: .1em .35em;
       }
       .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-      table { border-collapse: collapse; width: 100%; min-width: 30rem; font-size: .88rem; }
+      table { border-collapse: collapse; width: 100%; min-width: 30rem; font-size: 1rem; }
       /* Below the scroller rather than inside it: a <caption> inherits the
          table's min-width, so on a phone the note explaining the table could
          only be read by swiping the table sideways. */
-      .caption { margin-top: .7rem; color: var(--dim); font-size: .78rem; line-height: 1.5; }
-      th, td { padding: .5rem .65rem; text-align: right; border-bottom: 1px solid var(--rim); }
-      th:first-child, td:first-child { text-align: left; white-space: nowrap; }
-      thead th { color: var(--dim); font-weight: 600; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
-      tbody tr:last-child td { border-bottom: none; }
-      td.num { font-variant-numeric: tabular-nums; }
-      td.lit { color: var(--gold); }
-      .note {
-        border-left: 2px solid var(--forest); padding-left: 1.15rem;
-        display: flex; flex-direction: column; gap: .7rem;
-      }
-      .note p { font-family: var(--serif); font-size: 1.02rem; color: var(--muted); line-height: 1.55; }
-      .next {
-        border: 1px solid var(--rim); border-radius: 3px; background: var(--raised);
-        padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .55rem;
-      }
-      .next .verb { font-size: .67rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
-      .next .name { font-family: var(--serif); font-size: 1.24rem; }
-      .next p { color: var(--muted); font-size: .93rem; }
-      a { color: var(--gold); text-underline-offset: 2px; }
-      :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-      footer {
-        border-top: 1px solid var(--rim); padding-top: 1.5rem;
-        color: var(--dim); font-size: .8rem; line-height: 1.55;
-        display: flex; flex-direction: column; gap: .9rem;
-      }
-      footer nav { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
-      footer strong { color: var(--muted); }
+      .caption { margin-top: .8rem; color: var(--quiet); font-size: .94rem; line-height: 1.5; }
+      th, td { padding: .65rem .75rem; text-align: right; border-bottom: 1px solid var(--rule); }
+      th:first-child, td:first-child { text-align: left; white-space: nowrap; padding-left: 0; }
+      thead th { color: var(--soft); font-weight: 600; font-size: .94rem; white-space: nowrap; border-bottom: 2px solid var(--ink); }
+      td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+      td.lit { font-weight: 700; background: var(--panel); }
+      .note, .aside { background: var(--panel); padding: 1.25rem 1.4rem; }
+      .note { display: flex; flex-direction: column; gap: .7rem; }
+      .next { background: var(--deep); color: #c9d0c8; padding: clamp(1.5rem, 3vw, 2.25rem); display: flex; flex-direction: column; gap: .6rem; }
+      .next .verb { font-weight: 600; }
+      .next .name { font: 600 clamp(1.6rem, 2.6vw, 2rem)/1.15 var(--serif); color: #f3f0e6; }
+      .next a { color: var(--lit); font-weight: 600; }
+      .next a:hover { color: #fff; }
+      .next strong { color: #f3f0e6; }
+      .next code { background: var(--soft); }
       td.text { text-align: left; white-space: normal; }
       /* A table of sentences fits a phone instead of scrolling: the comparison. */
       table.fit { min-width: 0; }
       table.fit td:first-child { white-space: normal; }
-      .byline { margin: .9rem 0 0; color: var(--dim); font-size: .8rem; }
-      .byline a { color: var(--muted); }
-      .answer {
-        border-left: 2px solid var(--gold); padding-left: 1.15rem;
-        font-family: var(--serif); font-size: 1.06rem; line-height: 1.55;
-      }
-      .faq { display: flex; flex-direction: column; gap: .45rem; }
-      .faq h3 { margin-top: .6rem; }
-      .aside {
-        border-left: 2px solid var(--gold); padding-left: 1.15rem;
-        color: var(--muted); font-size: .95rem;
-      }
-      /* The calculators. Inputs on the page's own ground, answers in gold. */
-      .calc {
-        border: 1px solid var(--rim); border-radius: 3px; background: var(--raised);
-        padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .95rem; margin: 0;
-      }
-      .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .8rem; }
-      .field { display: flex; flex-direction: column; gap: .3rem; font-size: .76rem; color: var(--muted); letter-spacing: .03em; }
+      table.fit th { text-align: left; }
+      @media (max-width: 30rem) { table { font-size: .94rem; } th, td { padding: .6rem .5rem; } }
+      .byline { margin: 1.1rem 0 0; color: var(--quiet); font-size: .94rem; }
+      .answer { border-top: 3px solid var(--ink); padding-top: 1.1rem; font: 600 clamp(1.3rem, 2vw, 1.6rem)/1.35 var(--serif); }
+      .faq { display: flex; flex-direction: column; gap: .5rem; }
+      .faq h3 { margin-top: .9rem; }
+      /* The calculators. Paper on the page's cream, answers in the display face. */
+      .calc { background: var(--paper); padding: clamp(1.2rem, 3vw, 2rem); display: flex; flex-direction: column; gap: 1.1rem; margin: 0; }
+      .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 1rem; }
+      .field { display: flex; flex-direction: column; justify-content: flex-end; gap: .35rem; font-size: .94rem; color: var(--soft); }
       .field[hidden] { display: none; }
       input, select {
-        font: inherit; font-size: 1rem; color: var(--cream); background: var(--ground);
-        border: 1px solid var(--ring); border-radius: 2px; padding: .5rem .6rem; width: 100%; min-width: 0;
+        font: inherit; font-size: 1.0625rem; color: var(--ink); background: #fff;
+        border: 1px solid #7d8279; border-radius: 4px; padding: .6rem .7rem; width: 100%; min-width: 0; min-height: 2.9rem;
       }
-      input:focus, select:focus { border-color: var(--gold); outline: none; }
-      .modes { border: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; }
-      .modes legend { padding: 0; margin-bottom: .4rem; font-size: .76rem; color: var(--muted); }
-      .modes label { display: flex; align-items: center; gap: .45rem; font-size: .95rem; }
-      .modes input { width: auto; accent-color: var(--gold); }
-      .hint { color: var(--dim); font-size: .82rem; }
+      .modes { border: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; }
+      .modes legend { padding: 0; margin-bottom: .4rem; font-size: .94rem; color: var(--soft); }
+      .modes label { display: flex; align-items: center; gap: .55rem; min-height: 2.75rem; }
+      .modes input { width: 1.2rem; height: 1.2rem; min-height: 0; accent-color: var(--soft); }
+      .hint { color: var(--quiet); font-size: .94rem; }
       .chips { display: flex; flex-direction: column; gap: .6rem; }
       .chip-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: .8rem; }
       .card { display: flex; flex-direction: column; gap: .8rem; }
-      .card-head { color: var(--muted); }
-      .warn { color: var(--gold); }
-      .out { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .9rem; }
-      .out div { display: flex; flex-direction: column; gap: .15rem; }
-      .out .k { font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); }
-      .out .v { font-family: var(--serif); font-size: 1.55rem; color: var(--gold); font-variant-numeric: tabular-nums; line-height: 1.2; }
-      .out .s { font-size: .78rem; color: var(--dim); }
+      .card-head { color: var(--soft); }
+      .warn { color: #8c2f24; font-weight: 600; }
+      .out { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 1.1rem; border-top: 3px solid var(--ink); padding-top: 1rem; }
+      .out div { display: flex; flex-direction: column; gap: .1rem; }
+      .out .k { font-size: .94rem; color: var(--soft); }
+      .out .v { font: 600 2.1rem/1.15 var(--serif); font-variant-numeric: tabular-nums; }
+      .out .s { font-size: .94rem; color: var(--quiet); }
       .button {
-        font: inherit; font-size: .9rem; color: var(--ground); background: var(--gold);
-        border: none; border-radius: 2px; padding: .6rem 1rem; cursor: pointer;
+        font: inherit; font-weight: 600; color: #f6f3ea; background: var(--ink);
+        border: none; border-radius: 4px; padding: .7rem 1.4rem; min-height: 2.9rem; cursor: pointer;
       }
+      .button:hover { background: var(--soft); }
       /* The chip card prints on its own, dark ink on white paper. */
       @media print {
         body { background: #fff; color: #000; }
@@ -496,8 +433,8 @@ const render = ({
     <title>${title}</title>
     <meta name="description" content="${description}" />
     <link rel="canonical" href="${url}" />
-    <meta name="theme-color" content="#1c211f" />
-    <meta name="color-scheme" content="dark" />
+    ${THEME}
+    ${FONT_LINKS}
     ${APP_STORE_BANNER}
     <link rel="icon" href="/icons/icon-192.png" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
@@ -538,16 +475,18 @@ ${STYLE}
     </style>
   </head>
   <body>
+    ${BAR}
+
+    <main>
     <div class="wrap">
-      <div class="top">
-        ${MARK}
-        <a href="/">Log &middot; Learn, Observe, Ground</a>
-      </div>
-
 ${body}
+    </div>
+    </main>
 
-      <footer>
-        <nav>
+    ${RIVER}
+    <footer class="foot">
+      <div class="in">
+        <nav aria-label="Footer">
           <a href="/">The three apps</a>
 ${others.map(([href, label]) => `          <a href="${href}">${label}</a>`).join('\n')}
           <a href="/blog/">The Log Blog</a>
@@ -555,8 +494,8 @@ ${others.map(([href, label]) => `          <a href="${href}">${label}</a>`).join
 ${slug === '/about' ? '' : '          <a href="/about">About</a>\n'}${slug === '/privacy' ? '' : '          <a href="/privacy">Privacy</a>\n'}        </nav>
         ${HELPLINE}
         ${CREDIT}
-      </footer>
-    </div>
+      </div>
+    </footer>
 ${script ? `${script}\n` : ''}  </body>
 </html>
 `;
@@ -625,7 +564,7 @@ ${VARIANCE_ROWS.map(
                 <td>${row.hours.toLocaleString('en-US')} hours</td>
                 <td class="num">${bb(row.expected)} bb</td>
                 <td class="num">${bb(row.lower)} to ${bb(row.upper)} bb</td>
-                <td class="num${row.hours <= 100 ? ' lit' : ''}">${pct(row.behind)} <span style="color:var(--dim)">(${oneIn(row.behind)})</span></td>
+                <td class="num${row.hours <= 100 ? ' lit' : ''}">${pct(row.behind)} <span style="color:var(--quiet)">(${oneIn(row.behind)})</span></td>
               </tr>`,
 ).join('\n')}
             </tbody>
@@ -1648,9 +1587,13 @@ const FILES = [
   [SHEET_FILES.example, csv([SHEET_HEADERS, ...SHEET_EXAMPLE])],
 ];
 
+/** Written by hand, except for the styles and the bar they share with these. */
+const HAND_WRITTEN = ['/home.html', '/404.html'];
+
 const OUTPUTS = [
   ...PAGES.map((page) => [`${page.slug}.html`, render(page), page.title]),
   ...FILES.map(([path, text]) => [path, text, 'download']),
+  ...HAND_WRITTEN.map((path) => [path, withShared(readFileSync(join(PUBLIC, path), 'utf8'), path), 'shared styles']),
 ];
 
 const check = process.argv.includes('--check');

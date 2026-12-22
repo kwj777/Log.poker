@@ -5,39 +5,119 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Not here</title>
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#1c211f" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#e8e4da" />
+    <meta name="color-scheme" content="light" />
     <link rel="icon" href="/icons/icon-192.png" />
     <style>
-      body {
-        margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
-        background: #1c211f; color: #e8e4da; text-align: center;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      /* shared: scripts/site-style.mjs writes this block */
+      @font-face {
+        font-family: "Log Display"; src: url("/fonts/log-display.woff2") format("woff2");
+        font-weight: 400 700; font-style: normal; font-display: swap;
       }
-      .box { padding: 2rem; display: flex; flex-direction: column; align-items: center; gap: 1.1rem; }
-      svg { width: 64px; height: auto; }
-      h1 { font-family: Georgia, "Times New Roman", serif; font-weight: normal; font-size: 1.6rem; margin: 0; }
-      p { margin: 0; color: #b7c0ba; max-width: 24rem; line-height: 1.6; }
-      a { color: #c9a86a; text-underline-offset: 2px; }
-      a:focus-visible { outline: 2px solid #c9a86a; outline-offset: 3px; }
+      @font-face {
+        font-family: "Hanken Grotesk"; src: url("/fonts/hanken-grotesk.woff2") format("woff2");
+        font-weight: 400 700; font-style: normal; font-display: swap;
+      }
+      :root {
+        --ground: #e8e4da; --panel: #d8d3c3; --paper: #fbfaf4; --rule: #b9b6a6;
+        --ink: #1c211f; --soft: #3d4a44; --quiet: #4a5650;
+        --link: #6e5019; --gold: #94702e; --lit: #d9bd84;
+        --deep: #2c3832; --moss: #5b6c52;
+        --serif: "Log Display", Georgia, "Times New Roman", "Nimbus Roman", serif;
+        --sans: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        --side: clamp(1.25rem, 5.5vw, 5rem);
+        color-scheme: light;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1rem; }
+      body {
+        margin: 0; background: var(--ground); color: var(--ink);
+        font-family: var(--sans); font-size: 1.0625rem; line-height: 1.58;
+        -webkit-font-smoothing: antialiased; overflow-wrap: break-word;
+      }
+      a { color: var(--link); text-underline-offset: 3px; }
+      a:hover { color: var(--ink); }
+      :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+      .in { max-width: 77.5rem; margin: 0 auto; }
+      .bar { padding: 1.2rem var(--side) .6rem; }
+      .bar .in { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1.9rem; }
+      .bar a { color: var(--ink); text-decoration: none; }
+      .bar a:hover { text-decoration: underline; }
+      .logo { display: flex; align-items: center; gap: .6rem; margin-right: auto; font: 600 1.75rem/1 var(--serif); }
+      .logo .mark { width: 42px; height: 40px; flex: none; }
+      .bar nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+      .bar nav a { padding: .7rem 0; font-weight: 500; }
+      .bar nav .get { font-weight: 700; }
+      .btn {
+        display: inline-flex; align-items: center; min-height: 3.25rem; padding: .4rem 1.75rem;
+        background: var(--ink); color: #f6f3ea; font-weight: 600; font-size: 1.125rem;
+        text-decoration: none; border-radius: 4px;
+      }
+      .btn:hover { background: var(--soft); color: #fff; }
+      .stores { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
+      .store { display: block; line-height: 0; }
+      .store img { display: block; width: auto; height: 48px; }
+      .river { display: block; width: 100%; height: clamp(5rem, 13vw, 11rem); margin-bottom: -1px; }
+      .foot {
+        background: var(--ink); color: #c9d0c8; font-size: .94rem;
+        padding: 3rem var(--side) 3.5rem;
+      }
+      .foot .in { display: flex; flex-direction: column; gap: 1.4rem; }
+      .foot a { color: inherit; }
+      .foot a:hover { color: #fff; }
+      .foot p { margin: 0; max-width: 72ch; }
+      .foot strong { color: #fff; white-space: nowrap; }
+      .foot nav { display: flex; flex-wrap: wrap; gap: .1rem 1.6rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--soft); }
+      .foot nav a { padding: .4rem 0; }
+      @media (max-width: 30rem) {
+        .bar nav { gap: 0 1.15rem; font-size: 1rem; }
+      }
+      /* end shared */
+      body { min-height: 100vh; display: flex; flex-direction: column; }
+      main { flex: 1; padding: clamp(2.5rem, 9vw, 8rem) var(--side); }
+      h1 { font: 600 clamp(2.8rem, 8.5vw, 7.5rem)/.95 var(--serif); letter-spacing: -.03em; margin: 0; max-width: 11ch; }
+      p { margin: 1.5rem 0 0; font-size: 1.25rem; max-width: 30rem; }
+      .river { height: 34vh; }
     </style>
   </head>
   <body>
-    <div class="box">
-      <svg viewBox="0 0 200 200" role="img" aria-label="Three nested triangles sharing a baseline">
-          <!-- The family mark: the canopy in one green ramp, nothing lit. An app icon lights exactly one ring gold; this is every app, so it lights none. See BRAND.md. -->
-          <g fill="none" stroke-linejoin="round" stroke-linecap="round">
-            <path d="M100 125 L100 163" stroke="#c9a86a" stroke-width="8" />
-            <path d="M34 125 L166 125 L100 37 Z" stroke="#9aae80" stroke-width="6" />
-            <path d="M56 125 L100 66 L144 125" stroke="#75886a" stroke-width="6" />
-            <path d="M78 125 L100 96 L122 125" stroke="#55665e" stroke-width="6" />
-          </g>
-        </svg>
-      <h1>Nothing at this address</h1>
-      <p>
-        The page you asked for is not here. <a href="/">The three apps</a> are,
-        and so is <a href="/app/">Log itself</a>.
-      </p>
+    <!-- bar: scripts/site-style.mjs writes this block -->
+    <div class="bar">
+      <div class="in">
+        <a class="logo" href="/">
+          <svg class="mark" viewBox="24 27 152 146" aria-hidden="true">
+            <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="8">
+              <path d="M100 125 L100 163" stroke="#94702e" />
+              <path d="M56 125 L100 66 L144 125" stroke="#94702e" />
+              <path d="M78 125 L100 96 L122 125" stroke="#7f8e76" />
+              <path d="M34 125 L166 125 L100 37 Z" stroke="#3d4a44" />
+            </g>
+          </svg>
+          Log
+        </a>
+        <nav aria-label="Main">
+          <a href="/#guides">Guides</a>
+          <a href="/#home-games">Home games</a>
+          <a href="/blog/">Blog</a>
+          <a class="get" href="/app/">Get the log</a>
+        </nav>
+      </div>
     </div>
+    <!-- end bar -->
+    <main>
+      <div class="in">
+        <h1>Nothing at this address</h1>
+        <p>
+          The page you asked for is not here. <a href="/">The three apps</a> are,
+          and so is <a href="/app/">Log itself</a>.
+        </p>
+      </div>
+    </main>
+    <svg class="river" viewBox="0 0 1440 440" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 322L60 278L120 257L180 240L240 225L300 211L360 198L420 186L480 174L540 162L600 151L660 141L720 130L780 120L840 110L900 100L960 91L1020 81L1080 72L1140 62L1200 53L1260 44L1320 35L1380 27L1440 18L1440 402L1380 403L1320 403L1260 404L1200 404L1140 404L1080 404L1020 404L960 404L900 404L840 403L780 403L720 402L660 401L600 399L540 398L480 396L420 393L360 390L300 386L240 382L180 376L120 368L60 357L0 322Z" fill="#3d4a44" />
+      <path d="M0 322L60 288L120 272L180 258L240 245L300 234L360 223L420 213L480 203L540 193L600 184L660 174L720 166L780 157L840 148L900 140L960 131L1020 123L1080 115L1140 107L1200 99L1260 91L1320 83L1380 76L1440 68L1440 352L1380 354L1320 355L1260 357L1200 358L1140 360L1080 361L1020 362L960 363L900 364L840 365L780 366L720 366L660 367L600 367L540 367L480 367L420 366L360 365L300 364L240 361L180 358L120 354L60 346L0 322Z" fill="#4a5a4b" />
+      <path d="M0 322L60 297L120 284L180 273L240 263L300 254L360 245L420 236L480 228L540 220L600 212L660 204L720 197L780 189L840 182L900 175L960 167L1020 160L1080 153L1140 146L1200 139L1260 132L1320 126L1380 119L1440 112L1440 308L1380 311L1320 313L1260 316L1200 318L1140 321L1080 323L1020 325L960 327L900 329L840 332L780 333L720 335L660 337L600 339L540 340L480 341L420 342L360 343L300 343L240 343L180 343L120 341L60 337L0 322Z" fill="#5b6c52" />
+      <path d="M0 322L60 307L120 299L180 291L240 283L300 276L360 270L420 263L480 256L540 250L600 244L660 237L720 231L780 225L840 219L900 213L960 207L1020 201L1080 196L1140 190L1200 184L1260 178L1320 172L1380 167L1440 161L1440 259L1380 263L1320 266L1260 270L1200 273L1140 277L1080 280L1020 284L960 287L900 291L840 294L780 297L720 301L660 304L600 307L540 310L480 313L420 316L360 319L300 321L240 323L180 325L120 327L60 327L0 322Z" fill="#677a5d" />
+    </svg>
   </body>
 </html>

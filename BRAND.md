@@ -99,9 +99,28 @@ there and disappears. It keeps its hue, and warm against cool is what carries a
 lit ring. On the green tile the ramp lightens to 7.95, 5.44 and 3.68 and the
 family gold holds at 4.99.
 
-**The tile is for icons only.** Every app's own screens, its splash and its
-empty states still stand on its dark ground, and the mark inside the app is
-drawn in the ground's colors.
+**Inside the apps the tile is for icons only.** Every app's own screens, its
+splash and its empty states still stand on its dark ground, and the mark inside
+the app is drawn in the ground's colors.
+
+### The websites stand on their tiles
+
+Decided by Kevin in December 2026. Until then the rule above covered the
+websites too, and three near-black columns with a serif heading had the same
+problem the icons had: nobody could tell which one they were on. So each
+website takes its own tile as its ground, and the mark on it is the icon's, in
+the icon's colors with the icon's ring lit.
+
+| Site | Ground | Display face | What the front door is built on |
+|---|---|---|---|
+| **tiltproof.poker** | Deep green | Besley | A hand to answer |
+| **log.poker** | Cream | Source Serif 4 | The variance range, drawn as the river |
+| **untilt.poker** | Near black | Newsreader, light | The mark as a mountain on a horizon that comes level |
+
+Hanken Grotesk is the text face on all three, which is what still reads as one
+family. Every font is served by the site that uses it, never by a third party.
+Here the values live in `scripts/site-style.mjs`. `/chip` keeps the dark ground,
+because it has to match the object in somebody's hand.
 
 ## The palette
 
@@ -119,7 +138,8 @@ drawn in the ground's colors.
 | Cream | `#e8e4da` | Body text |
 | Muted | `#b7c0ba` / `#828e89` | Secondary and tertiary text |
 
-Serif in the Georgia class for wordmarks and headers, a clean sans for UI.
+Serif in the Georgia class for wordmarks and headers, a clean sans for UI. That
+is the apps; the websites load the faces named above and fall back to these.
 
 The category is full of cluttered apps. Restraint is the differentiator, which
 means the gold is worth more the less of it there is.

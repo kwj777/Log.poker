@@ -7,10 +7,11 @@
  * owns (the index, the posts, the feed, the sitemap entries) is derived from
  * that directory rather than written down a second time somewhere else.
  *
- * The pages obey the same rule as `public/home.html`: **no bundle and no
- * external request of any kind, not even a font.** Whatever else the blog is,
- * it gets read on a phone in a card room on one bar of signal, so it paints
- * from a single document or it does not paint.
+ * The pages obey the same rule as `public/home.html`: **no bundle, no
+ * stylesheet, and nothing fetched from anybody else.** Whatever else the blog
+ * is, it gets read on a phone in a card room on one bar of signal, so it paints
+ * from a single document. The two typefaces in `site-style.mjs` come from this
+ * origin and swap in when they arrive; nothing waits for them.
  *
  * Run by `scripts/build-web.mjs` after the export has been moved under /app,
  * which is what keeps this output at the root. Also runnable alone, to read a
@@ -31,6 +32,7 @@ import { fileURLToPath } from 'node:url';
 
 import { BLOG, HANDOFFS, SITE, TAGLINE, TITLE, feedDate, longDate, readPosts } from './posts.mjs';
 import { APP_STORE_BANNER, GUIDES, STORE_BADGES, TOP } from './pages.mjs';
+import { BAR, FONT_LINKS, RIVER, SHARED, THEME } from './site-style.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = join(ROOT, 'public');
@@ -204,150 +206,70 @@ const renderMarkdown = (markdown, where) => {
 };
 
 /**
- * The family mark, the same one on the front door and the 404: the canopy in
- * one green ramp with nothing lit, because this is every app rather than one
- * of them. See BRAND.md.
+ * What the blog needs on top of the shared styles in `site-style.mjs`: the post
+ * list and the long-form type. Figures keep the dark ground they were drawn
+ * for, as a panel, because the SVGs are committed artwork with their own
+ * colors.
  */
-const MARK = `<svg class="mark" viewBox="0 0 200 200" role="img" aria-label="Three nested triangles sharing a baseline">
-          <g fill="none" stroke-linejoin="round" stroke-linecap="round">
-            <path d="M100 125 L100 163" stroke="#c9a86a" stroke-width="8" />
-            <path d="M34 125 L166 125 L100 37 Z" stroke="#9aae80" stroke-width="6" />
-            <path d="M56 125 L100 66 L144 125" stroke="#75886a" stroke-width="6" />
-            <path d="M78 125 L100 96 L122 125" stroke="#55665e" stroke-width="6" />
-          </g>
-        </svg>`;
-
-/** The front door's stylesheet, inlined, because a blog is not worth a request. */
-const STYLE = `      :root {
-        --ground: #1c211f; --raised: #232a27; --rim: #2e3a35; --ring: #333f39;
-        --gold: #c9a86a; --sage: #6b7a5e; --forest: #3d4a44;
-        --cream: #e8e4da; --muted: #b7c0ba; --dim: #828e89;
-        --serif: Georgia, "Times New Roman", "Nimbus Roman", serif;
-        --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-        color-scheme: dark;
+const STYLE = `${SHARED}
+      main { padding: clamp(1.75rem, 4.5vw, 4rem) var(--side) clamp(3rem, 7vw, 5.5rem); }
+      .wrap { max-width: 77.5rem; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(2.5rem, 5vw, 4rem); }
+      h1, h2 { font-family: var(--serif); font-weight: 600; text-wrap: balance; }
+      h1 { margin: 0; font-size: clamp(2.6rem, 6.6vw, 5.4rem); line-height: 1; letter-spacing: -.025em; max-width: 60rem; }
+      h2 { margin: 2.8rem 0 0; font-size: clamp(1.7rem, 3vw, 2.2rem); line-height: 1.14; letter-spacing: -.01em; }
+      .wrap > h2 { margin: 0 0 -1.5rem; }
+      h3 { font-weight: 700; margin: 2rem 0 0; font-size: 1.12rem; }
+      .lede { margin: 0; max-width: 44rem; color: var(--soft); font-size: clamp(1.15rem, 1.7vw, 1.3rem); line-height: 1.5; }
+      p { margin: 1.1rem 0 0; }
+      .masthead, article header { display: flex; flex-direction: column; gap: 1.2rem; }
+      time { color: var(--quiet); font-size: .94rem; }
+      .posts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr)); gap: 0 clamp(2rem, 5vw, 4.5rem); }
+      .posts a { display: flex; flex-direction: column; gap: .4rem; height: 100%; border-top: 1px solid var(--rule); padding: 1rem 0 1.4rem; text-decoration: none; color: inherit; }
+      .posts .name {
+        font: 600 clamp(1.4rem, 2vw, 1.75rem)/1.15 var(--serif); text-decoration: underline;
+        text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 5px;
       }
-      * { box-sizing: border-box; }
-      html { -webkit-text-size-adjust: 100%; }
-      body {
-        margin: 0; background: var(--ground); color: var(--cream);
-        font-family: var(--sans); font-size: 16px; line-height: 1.62;
-        -webkit-font-smoothing: antialiased;
-      }
-      .wrap {
-        max-width: 40rem; margin: 0 auto;
-        padding: clamp(1.75rem, 6vw, 3.25rem) clamp(1.25rem, 6vw, 2rem) 3rem;
-        display: flex; flex-direction: column; gap: clamp(2.25rem, 7vw, 3.25rem);
-      }
-      .top { display: flex; align-items: center; gap: .7rem; }
-      .top .mark { width: 30px; height: auto; flex: none; }
-      .top a {
-        color: var(--muted); text-decoration: none;
-        font-size: .72rem; letter-spacing: .2em; text-transform: uppercase;
-      }
-      .top a:hover, .top a:focus-visible { color: var(--gold); }
-      .masthead { display: flex; flex-direction: column; gap: .9rem; }
-      h1 {
-        font-family: var(--serif); font-weight: normal; margin: 0;
-        font-size: clamp(1.9rem, 6.6vw, 2.6rem); line-height: 1.12; text-wrap: balance;
-      }
-      h2 {
-        font-family: var(--serif); font-weight: normal; margin: 2.4rem 0 0;
-        font-size: clamp(1.28rem, 3.6vw, 1.5rem); line-height: 1.25; text-wrap: balance;
-      }
-      h3 {
-        font-family: var(--sans); font-weight: 600; margin: 1.9rem 0 0;
-        font-size: 1rem; color: var(--cream);
-      }
-      .eyebrow {
-        margin: 0; font-size: .68rem; letter-spacing: .22em;
-        text-transform: uppercase; color: var(--dim);
-      }
-      .lede {
-        margin: 0; color: var(--muted); font-family: var(--serif);
-        font-size: clamp(1.02rem, 2.5vw, 1.15rem); line-height: 1.55;
-      }
-      p { margin: 1.05rem 0 0; }
-      .posts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .8rem; }
-      .posts a {
-        display: block; border: 1px solid var(--rim); border-radius: 3px;
-        background: var(--raised); padding: 1.1rem 1.2rem;
-        text-decoration: none; color: inherit;
-      }
-      .posts a:hover, .posts a:focus-visible { border-color: var(--ring); }
-      .posts time {
-        display: block; font-size: .67rem; letter-spacing: .22em;
-        text-transform: uppercase; color: var(--dim); margin-bottom: .3rem;
-      }
-      .posts .name { font-family: var(--serif); font-size: 1.24rem; display: block; color: var(--cream); }
-      .posts .what { display: block; margin-top: .25rem; color: var(--muted); font-size: .9rem; }
-      article { display: flex; flex-direction: column; gap: 1.9rem; }
-      article header { display: flex; flex-direction: column; gap: .9rem; }
-      article header time { font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; color: var(--dim); }
+      .posts a:hover .name { text-decoration-color: currentColor; }
+      .posts .what { color: var(--soft); max-width: 54ch; }
+      article { display: flex; flex-direction: column; gap: clamp(2rem, 4vw, 3rem); }
+      .body { max-width: 44rem; font-size: 1.125rem; line-height: 1.62; }
       .body > :first-child { margin-top: 0; }
-      .body ul, .body ol { margin: 1.05rem 0 0; padding-left: 1.25rem; }
+      .body ul, .body ol { margin: 1.1rem 0 0; padding-left: 1.25rem; }
       .body li { margin-top: .4rem; }
-      .body blockquote { margin: 1.7rem 0 0; border-left: 2px solid var(--forest); padding-left: 1.15rem; }
-      .body blockquote p { margin: 0; font-family: var(--serif); font-size: 1.06rem; color: var(--muted); }
-      .body hr { border: 0; border-top: 1px solid var(--rim); margin: 2.1rem 0 0; }
-      .body strong { color: var(--cream); }
+      .body li::marker { color: var(--gold); }
+      .body blockquote { margin: 2rem 0 0; }
+      .body blockquote p { margin: 0; font: 600 clamp(1.35rem, 2.2vw, 1.7rem)/1.3 var(--serif); }
+      .body hr { border: 0; border-top: 1px solid var(--rule); margin: 2.4rem 0 0; }
       .body code {
         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: .86em; background: var(--raised); border: 1px solid var(--rim);
-        border-radius: 2px; padding: .08em .32em;
+        font-size: .88em; background: var(--panel); border-radius: 3px; padding: .1em .35em;
       }
-      .body pre {
-        margin: 1.5rem 0 0; padding: .9rem 1rem; overflow-x: auto;
-        background: var(--raised); border: 1px solid var(--rim); border-radius: 3px;
-      }
-      .body pre code { background: none; border: 0; padding: 0; font-size: .82rem; line-height: 1.6; }
-      .figure { margin: 1.9rem 0 0; display: flex; flex-direction: column; gap: .7rem; }
-      .figure svg { width: 100%; height: auto; display: block; }
-      .figure figcaption { color: var(--dim); font-size: .82rem; line-height: 1.55; }
-      .stat {
-        margin: 1.9rem 0 0; border: 1px solid var(--rim); border-left: 2px solid var(--gold);
-        border-radius: 3px; background: var(--raised); padding: 1.15rem 1.25rem;
-      }
-      .stat-figure {
-        margin: 0; font-family: var(--serif); color: var(--gold);
-        font-size: clamp(1.8rem, 6vw, 2.3rem); line-height: 1.05;
-      }
-      .stat-note { margin: .5rem 0 0; color: var(--muted); font-size: .92rem; }
-      .next {
-        border: 1px solid var(--rim); border-radius: 3px; background: var(--raised);
-        padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .55rem;
-      }
-      .next .verb { font-size: .67rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
-      .next .name { font-family: var(--serif); font-size: 1.24rem; }
-      .next p { margin: 0; color: var(--muted); font-size: .93rem; }
-      .cta { display: flex; flex-direction: column; align-items: center; gap: .8rem; text-align: center; }
-      .btn {
-        display: inline-block; background: var(--gold); color: #1c211f;
-        font-weight: 600; font-size: 1.02rem; text-decoration: none;
-        padding: .85rem 2.1rem; border-radius: 3px;
-      }
-      .btn:hover, .btn:focus-visible { background: #d8ba80; }
-      .stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0; }
-      .store { display: block; line-height: 0; }
-      .store img { display: block; width: auto; height: 48px; }
-      .cta .sub { font-family: var(--serif); color: var(--muted); font-size: 1.02rem; margin: 0; }
-      a { color: var(--gold); text-underline-offset: 2px; }
-      :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-      .share { display: flex; flex-direction: column; gap: .5rem; }
-      .share .verb { font-size: .67rem; letter-spacing: .22em; text-transform: uppercase; color: var(--dim); }
-      .share p { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.1rem; font-size: .93rem; }
+      .body pre { margin: 1.6rem 0 0; padding: 1rem 1.1rem; overflow-x: auto; background: var(--panel); }
+      .body pre code { background: none; padding: 0; font-size: .86rem; line-height: 1.6; }
+      .figure { margin: 2.2rem 0 0; display: flex; flex-direction: column; gap: .8rem; }
+      .figure svg { width: 100%; height: auto; display: block; background: var(--ink); padding: clamp(1rem, 4vw, 2rem); }
+      .figure figcaption { color: var(--quiet); font-size: .94rem; line-height: 1.5; }
+      .stat { margin: 2.2rem 0 0; border-top: 3px solid var(--ink); padding-top: 1rem; }
+      .stat-figure { margin: 0; font: 600 clamp(2.6rem, 7vw, 4rem)/1 var(--serif); letter-spacing: -.02em; }
+      .stat-note { margin: .6rem 0 0; color: var(--soft); }
+      .next { max-width: 44rem; background: var(--deep); color: #c9d0c8; padding: clamp(1.5rem, 3vw, 2.25rem); display: flex; flex-direction: column; gap: .6rem; }
+      .next .verb { font-weight: 600; }
+      .next .name { font: 600 clamp(1.6rem, 2.6vw, 2rem)/1.15 var(--serif); color: #f3f0e6; }
+      .next p { margin: 0; }
+      .next a { color: var(--lit); font-weight: 600; }
+      .next a:hover { color: #fff; }
+      .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; max-width: 44rem; }
+      .cta .sub { margin: 0; flex: 1 0 100%; color: var(--soft); }
+      .share { max-width: 44rem; border-top: 1px solid var(--rule); padding-top: 1.1rem; display: flex; flex-direction: column; gap: .3rem; }
+      .share .verb { font-weight: 600; }
+      .share p { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.4rem; }
+      .share p a { padding: .4rem 0; }
       .share .native {
-        font: inherit; color: var(--gold); background: none;
-        border: 1px solid var(--gold); border-radius: 3px; padding: .3rem .9rem; cursor: pointer;
+        font: inherit; font-weight: 600; color: var(--ink); background: none;
+        border: 2px solid var(--ink); border-radius: 4px; padding: .45rem 1.1rem; cursor: pointer;
       }
       .share .native[hidden] { display: none; }
-      .share .follow { color: var(--dim); font-size: .85rem; margin-top: .3rem; }
-      footer {
-        border-top: 1px solid var(--rim); padding-top: 1.5rem;
-        color: var(--dim); font-size: .8rem; line-height: 1.55;
-        display: flex; flex-direction: column; gap: .8rem;
-      }
-      footer p { margin: 0; }
-      footer strong { color: var(--muted); }`;
+      .share .follow { display: block; color: var(--quiet); font-size: .94rem; }`;
 
 /**
  * The front door's note, on every page here for the same reason it is there:
@@ -387,8 +309,8 @@ const head = ({ title, description, canonical, ogType, share, extra = '' }) => `
     <meta name="description" content="${escapeHtml(description)}" />
     <link rel="canonical" href="${canonical}" />
     <link rel="alternate" type="application/rss+xml" title="${TITLE}" href="/blog/feed.xml" />
-    <meta name="theme-color" content="#1c211f" />
-    <meta name="color-scheme" content="dark" />
+    ${THEME}
+    ${FONT_LINKS}
     ${APP_STORE_BANNER}
     <link rel="icon" href="/icons/icon-192.png" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
@@ -492,8 +414,8 @@ const shareRow = (post) => {
 const indexPage = (posts) => `<!doctype html>
 <!--
   ${TITLE}. Generated by scripts/build-blog.mjs from content/blog, so edit a
-  post there rather than this file. No bundle and no external request of any
-  kind, same as the front door.
+  post there rather than this file. No bundle and nothing fetched from
+  anybody else, same as the front door.
 -->
 <html lang="en">
 ${head({
@@ -512,14 +434,11 @@ ${head({
   }),
 })}
   <body>
-    <div class="wrap">
-      <nav class="top">
-        ${MARK}
-        <a href="/">log.poker</a>
-      </nav>
+    ${BAR}
 
+    <main>
+    <div class="wrap">
       <header class="masthead">
-        <p class="eyebrow">Writing</p>
         <h1>${TITLE}</h1>
         <p class="lede">${TAGLINE}</p>
       </header>
@@ -541,16 +460,20 @@ ${posts.map((post) => `        <li>
         ${STORE_BADGES}
         <p class="sub">On the web, an iPhone or an Android phone. Log is free, all of it, and works offline with no account. Nothing you log leaves your device unless you sign in to carry it to another one.</p>
       </div>
+    </div>
+    </main>
 
-      <footer>
-        <p>
-          <a href="/">The three apps</a> &middot; <a href="/app/">Log</a> &middot;
-          <a href="/blog/feed.xml">RSS</a> &middot; <a href="/sitemap/">Sitemap</a>
-        </p>
+    ${RIVER}
+    <footer class="foot">
+      <div class="in">
+        <nav aria-label="Footer">
+          <a href="/">The three apps</a> <a href="/app/">Log</a>
+          <a href="/blog/feed.xml">RSS</a> <a href="/sitemap/">Sitemap</a>
+        </nav>
 ${HELPLINE}
 ${CREDIT}
-      </footer>
-    </div>
+      </div>
+    </footer>
   </body>
 </html>
 `;
@@ -584,12 +507,10 @@ ${head({
     }),
 })}
   <body>
-    <div class="wrap">
-      <nav class="top">
-        ${MARK}
-        <a href="/blog/">${TITLE}</a>
-      </nav>
+    ${BAR}
 
+    <main>
+    <div class="wrap">
       <article>
         <header>
           <time datetime="${post.date}">${longDate(post.date)}</time>
@@ -604,16 +525,20 @@ ${head({
 ${shareRow(post)}
 
 ${handoff(post)}
+    </div>
+    </main>
 
-      <footer>
-        <p>
-          <a href="/blog/">${TITLE}</a> &middot; <a href="/">The three apps</a> &middot;
-          <a href="/blog/feed.xml">RSS</a> &middot; <a href="/sitemap/">Sitemap</a>
-        </p>
+    ${RIVER}
+    <footer class="foot">
+      <div class="in">
+        <nav aria-label="Footer">
+          <a href="/blog/">${TITLE}</a> <a href="/">The three apps</a>
+          <a href="/blog/feed.xml">RSS</a> <a href="/sitemap/">Sitemap</a>
+        </nav>
 ${HELPLINE}
 ${CREDIT}
-      </footer>
-    </div>
+      </div>
+    </footer>
   </body>
 </html>
 `;
@@ -760,29 +685,30 @@ ${head({
   share: shareCard('blog'),
 })}
   <body>
-    <div class="wrap">
-      <nav class="top">
-        ${MARK}
-        <a href="/">log.poker</a>
-      </nav>
+    ${BAR}
 
+    <main>
+    <div class="wrap">
       <header class="masthead">
-        <p class="eyebrow">Sitemap</p>
         <h1>Everything on log.poker</h1>
         <p class="lede">Every page here, which is not many. That is on purpose.</p>
       </header>
 
 ${body}
+    </div>
+    </main>
 
-      <footer>
-        <p>
-          <a href="/">The three apps</a> &middot; <a href="/app/">Log</a> &middot;
-          <a href="/blog/">Writing</a> &middot; <a href="/blog/feed.xml">RSS</a>
-        </p>
+    ${RIVER}
+    <footer class="foot">
+      <div class="in">
+        <nav aria-label="Footer">
+          <a href="/">The three apps</a> <a href="/app/">Log</a>
+          <a href="/blog/">Writing</a> <a href="/blog/feed.xml">RSS</a>
+        </nav>
 ${HELPLINE}
 ${CREDIT}
-      </footer>
-    </div>
+      </div>
+    </footer>
   </body>
 </html>
 `;

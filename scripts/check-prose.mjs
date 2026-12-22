@@ -25,7 +25,8 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
-const SKIP = new Set(['package-lock.json', 'scripts/check-prose.mjs']);
+// The font license is a legal text, quoted whole or not at all.
+const SKIP = new Set(['package-lock.json', 'scripts/check-prose.mjs', 'public/fonts/OFL.txt']);
 const BINARY = /\.(png|jpg|jpeg|gif|ico|ttf|otf|woff2?|jks|p8|p12|keystore)$/i;
 
 const DASHES = /[\u2013\u2014]/;

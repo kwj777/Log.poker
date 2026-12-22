@@ -3,9 +3,14 @@
   log.poker, the front door.
 
   This is the marketing site for three apps, and Log itself lives at /app. It
-  is a static document with no bundle and no external request of any kind, not
-  even a font, for the same reason /chip is: it is the first thing anybody sees
-  and it has to paint immediately on a phone in a card room.
+  is a static document with no bundle and nothing fetched from anybody else, for
+  the same reason /chip is: it is the first thing anybody sees and it has to
+  paint immediately on a phone in a card room. It has two typefaces, served from
+  this origin, and paints in the system's own until they arrive.
+
+  The shared styles and the bar below are written into the marked blocks by
+  `npm run build:content`, from scripts/site-style.mjs. Everything else here is
+  edited by hand.
 
   `scripts/build-web.mjs` renames this to index.html after the export, which is
   why it is called home.html here: the bundler writes an index.html of its own,
@@ -37,9 +42,11 @@
       content="Log a live or home-game session in 10 seconds. Bankroll, hourly rate, variance and a hand journal, offline with no account."
     />
     <link rel="canonical" href="https://log.poker/" />
-    <meta name="theme-color" content="#1c211f" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#e8e4da" />
+    <meta name="color-scheme" content="light" />
     <meta name="apple-itunes-app" content="app-id=6814843842" />
+    <link rel="preload" href="/fonts/log-display.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/icons/icon-192.png" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
@@ -96,7 +103,7 @@
             "about": {
               "@id": "https://log.poker/#app"
             },
-            "dateModified": "2026-12-21",
+            "dateModified": "2026-12-22",
             "inLanguage": "en",
             "author": {
               "@type": "Person",
@@ -191,389 +198,489 @@
       }
     </script>
     <style>
+      /* shared: scripts/site-style.mjs writes this block */
+      @font-face {
+        font-family: "Log Display"; src: url("/fonts/log-display.woff2") format("woff2");
+        font-weight: 400 700; font-style: normal; font-display: swap;
+      }
+      @font-face {
+        font-family: "Hanken Grotesk"; src: url("/fonts/hanken-grotesk.woff2") format("woff2");
+        font-weight: 400 700; font-style: normal; font-display: swap;
+      }
       :root {
-        --ground: #1c211f; --raised: #232a27; --rim: #2e3a35; --ring: #333f39;
-        --gold: #c9a86a; --sage: #6b7a5e; --forest: #3d4a44;
-        --cream: #e8e4da; --muted: #b7c0ba; --dim: #828e89;
-        --serif: Georgia, "Times New Roman", "Nimbus Roman", serif;
-        --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-        color-scheme: dark;
+        --ground: #e8e4da; --panel: #d8d3c3; --paper: #fbfaf4; --rule: #b9b6a6;
+        --ink: #1c211f; --soft: #3d4a44; --quiet: #4a5650;
+        --link: #6e5019; --gold: #94702e; --lit: #d9bd84;
+        --deep: #2c3832; --moss: #5b6c52;
+        --serif: "Log Display", Georgia, "Times New Roman", "Nimbus Roman", serif;
+        --sans: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        --side: clamp(1.25rem, 5.5vw, 5rem);
+        color-scheme: light;
       }
       * { box-sizing: border-box; }
-      html { -webkit-text-size-adjust: 100%; }
+      html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1rem; }
       body {
-        margin: 0; background: var(--ground); color: var(--cream);
-        font-family: var(--sans); font-size: 16px; line-height: 1.62;
-        -webkit-font-smoothing: antialiased;
+        margin: 0; background: var(--ground); color: var(--ink);
+        font-family: var(--sans); font-size: 1.0625rem; line-height: 1.58;
+        -webkit-font-smoothing: antialiased; overflow-wrap: break-word;
       }
-      .wrap {
-        max-width: 40rem; margin: 0 auto;
-        padding: clamp(2.5rem, 9vw, 4.5rem) clamp(1.25rem, 6vw, 2rem) 3rem;
-        display: flex; flex-direction: column; gap: clamp(2.5rem, 8vw, 4rem);
-      }
-      .hero { display: flex; flex-direction: column; align-items: center; gap: 1.15rem; text-align: center; }
-      .mark { width: 84px; height: auto; }
-      h1 {
-        font-family: var(--serif); font-weight: normal; margin: 0;
-        font-size: clamp(2.2rem, 11vw, 3.2rem); line-height: 1.04; text-wrap: balance;
-      }
-      h1 .caps { color: var(--gold); letter-spacing: .02em; }
-      .plain {
-        margin: 0; font-family: var(--serif); color: var(--cream);
-        font-size: clamp(1.05rem, 4vw, 1.2rem); line-height: 1.4;
-      }
-      .verbs {
-        margin: 0; font-size: clamp(.76rem, 3.4vw, .88rem);
-        letter-spacing: .28em; text-transform: uppercase; color: var(--muted);
-      }
-      .lede {
-        margin: 0; max-width: 32rem; color: var(--muted);
-        font-family: var(--serif); font-size: clamp(1.04rem, 2.6vw, 1.18rem); line-height: 1.55;
-      }
-      h2 {
-        font-family: var(--serif); font-weight: normal; margin: 0;
-        font-size: clamp(1.35rem, 4vw, 1.6rem); line-height: 1.2;
-      }
-      .eyebrow {
-        margin: 0 0 .35rem; font-size: .68rem; letter-spacing: .22em;
-        text-transform: uppercase; color: var(--dim);
-      }
-      section { display: flex; flex-direction: column; gap: 1.1rem; }
-      p { margin: 0; max-width: 34rem; }
-      .apps { display: flex; flex-direction: column; gap: .8rem; }
-      .app {
-        display: block; border: 1px solid var(--rim); border-radius: 3px;
-        background: var(--raised); padding: 1.1rem 1.2rem;
-        text-decoration: none; color: inherit;
-      }
-      .app:hover, .app:focus-visible { border-color: var(--ring); }
-      .app .verb { display: block; font-size: .67rem; letter-spacing: .22em; text-transform: uppercase; margin-bottom: .3rem; }
-      .app.l .verb { color: var(--gold); }
-      .app.o .verb { color: var(--sage); }
-      .app.g .verb { color: var(--dim); }
-      .app .name { font-family: var(--serif); font-size: 1.24rem; display: block; }
-      .app .name .host { font-family: var(--sans); font-size: .74rem; color: var(--dim); letter-spacing: .04em; margin-left: .5rem; }
-      .app .what { display: block; margin-top: .2rem; color: var(--muted); font-size: .9rem; }
-      #blog .more { margin: 0; font-size: .9rem; color: var(--dim); }
-      .cta { display: flex; flex-direction: column; align-items: center; gap: .8rem; text-align: center; }
+      a { color: var(--link); text-underline-offset: 3px; }
+      a:hover { color: var(--ink); }
+      :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+      .in { max-width: 77.5rem; margin: 0 auto; }
+      .bar { padding: 1.2rem var(--side) .6rem; }
+      .bar .in { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1.9rem; }
+      .bar a { color: var(--ink); text-decoration: none; }
+      .bar a:hover { text-decoration: underline; }
+      .logo { display: flex; align-items: center; gap: .6rem; margin-right: auto; font: 600 1.75rem/1 var(--serif); }
+      .logo .mark { width: 42px; height: 40px; flex: none; }
+      .bar nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+      .bar nav a { padding: .7rem 0; font-weight: 500; }
+      .bar nav .get { font-weight: 700; }
       .btn {
-        display: inline-block; background: var(--gold); color: #1c211f;
-        font-weight: 600; font-size: 1.02rem; text-decoration: none;
-        padding: .85rem 2.1rem; border-radius: 3px;
+        display: inline-flex; align-items: center; min-height: 3.25rem; padding: .4rem 1.75rem;
+        background: var(--ink); color: #f6f3ea; font-weight: 600; font-size: 1.125rem;
+        text-decoration: none; border-radius: 4px;
       }
-      .btn:hover, .btn:focus-visible { background: #d8ba80; }
-      .stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0; }
+      .btn:hover { background: var(--soft); color: #fff; }
+      .stores { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
       .store { display: block; line-height: 0; }
       .store img { display: block; width: auto; height: 48px; }
-      .cta .sub { font-family: var(--serif); color: var(--muted); font-size: 1.02rem; }
-      .creed { border-left: 2px solid var(--forest); padding-left: 1.15rem; display: flex; flex-direction: column; gap: .7rem; }
-      .creed p { font-family: var(--serif); font-size: 1.02rem; color: var(--muted); line-height: 1.55; }
-      .creed strong { color: var(--cream); font-weight: normal; }
-      a { color: var(--gold); text-underline-offset: 2px; }
-      :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-      footer {
-        border-top: 1px solid var(--rim); padding-top: 1.5rem;
-        color: var(--dim); font-size: .8rem; line-height: 1.55;
-        display: flex; flex-direction: column; gap: .8rem;
+      .river { display: block; width: 100%; height: clamp(5rem, 13vw, 11rem); margin-bottom: -1px; }
+      .foot {
+        background: var(--ink); color: #c9d0c8; font-size: .94rem;
+        padding: 3rem var(--side) 3.5rem;
       }
-      footer strong { color: var(--muted); }
-      .answer { border-left: 2px solid var(--gold); padding-left: 1.15rem; }
-      .answer p { font-family: var(--serif); font-size: 1.06rem; line-height: 1.55; }
-      .faq h3 { font-family: var(--sans); font-weight: 600; margin: .5rem 0 0; font-size: 1rem; }
+      .foot .in { display: flex; flex-direction: column; gap: 1.4rem; }
+      .foot a { color: inherit; }
+      .foot a:hover { color: #fff; }
+      .foot p { margin: 0; max-width: 72ch; }
+      .foot strong { color: #fff; white-space: nowrap; }
+      .foot nav { display: flex; flex-wrap: wrap; gap: .1rem 1.6rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--soft); }
+      .foot nav a { padding: .4rem 0; }
+      @media (max-width: 30rem) {
+        .bar nav { gap: 0 1.15rem; font-size: 1rem; }
+      }
+      /* end shared */
+      h1, h2 { font-family: var(--serif); font-weight: 600; margin: 0; text-wrap: balance; }
+      h1 { font-size: clamp(4.1rem, 13vw, 11.75rem); line-height: .88; letter-spacing: -.035em; }
+      h2 { font-size: clamp(2.1rem, 4.2vw, 3.6rem); line-height: 1.04; letter-spacing: -.015em; }
+      p { margin: 0; }
+      .pad { padding-left: var(--side); padding-right: var(--side); }
+      .band { padding-top: clamp(3.25rem, 9vw, 8rem); padding-bottom: clamp(3.25rem, 9vw, 8rem); }
+      .hero { position: relative; padding-top: clamp(1.75rem, 4.5vw, 4rem); z-index: 1; }
+      .hero .under { max-width: 35rem; margin-top: clamp(1.5rem, 3vw, 2.5rem); display: flex; flex-direction: column; gap: 1.4rem; align-items: flex-start; }
+      .plain { font-size: clamp(1.2rem, 1.6vw, 1.375rem); line-height: 1.45; }
+      .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+      .cta .sub { flex: 1 0 100%; color: var(--soft); }
+      .flow { display: block; width: 100%; height: clamp(16.4rem, 34vw, 31.25rem); margin-top: clamp(-13.4rem, calc(4.75rem - 21vw), .5rem); }
+      .flow .mean { stroke: #d9c394; stroke-width: 2; stroke-dasharray: 3 9; }
+      .flow .you { stroke: #fffdf6; stroke-width: 4; stroke-linejoin: round; }
+      .flow path { vector-effect: non-scaling-stroke; }
+      .reading { display: flex; flex-wrap: wrap; gap: 1.5rem 5rem; padding-top: 1.6rem; }
+      .reading .fact { flex: 1 1 24rem; font: 600 clamp(1.4rem, 2.2vw, 1.95rem)/1.25 var(--serif); text-wrap: balance; }
+      .reading .fact small { display: block; margin-top: .8rem; font: 400 .94rem/1.5 var(--sans); color: var(--quiet); max-width: 48ch; }
+      .answer { flex: 1 1 22rem; }
+      .answer p { max-width: 58ch; }
+      .record { display: flex; flex-wrap: wrap; gap: 3rem clamp(2.5rem, 7vw, 6.5rem); align-items: center; }
+      .record > div { flex: 1 1 24rem; min-width: 0; }
+      .record .say { margin: 1.25rem 0 2rem; max-width: 54ch; }
+      .ledger { list-style: none; margin: 0; padding: 0; }
+      .ledger li { display: flex; align-items: baseline; gap: 1rem; border-top: 1px solid var(--rule); padding: .8rem 0; }
+      .ledger strong { font-weight: 600; display: block; }
+      .ledger span { flex: 1; color: var(--quiet); font-size: .94rem; }
+      .ledger span strong { color: var(--ink); font-size: 1.0625rem; }
+      .ledger b, .total b { font: 600 1.65rem/1.2 var(--serif); font-variant-numeric: tabular-nums; }
+      .ledger .up { color: #3f5a35; }
+      .total { border-top: 3px solid var(--ink); padding-top: 1rem; display: flex; flex-wrap: wrap; gap: .9rem 2.75rem; color: var(--quiet); }
+      .total b { display: block; font-size: 2.4rem; color: var(--ink); }
+      .note { margin-top: 1rem; font-size: .94rem; color: var(--quiet); }
+      .record .shot { flex: 1 1 20rem; display: flex; justify-content: center; }
+      .phone { width: clamp(16.9rem, 74vw, 23.25rem); background: #111513; border-radius: 48px; padding: 12px; box-shadow: 0 40px 60px -30px rgba(28, 33, 31, .55); }
+      .phone img { display: block; width: 100%; height: auto; border-radius: 37px; }
+      .lead { display: flex; flex-wrap: wrap; gap: 1rem 4rem; align-items: end; margin-bottom: clamp(1.5rem, 3vw, 2.75rem); }
+      .lead h2, .lead > div { flex: 1 1 24rem; }
+      .lead > p { flex: 1 1 20rem; max-width: 52ch; }
+      .verbs { color: var(--soft); font-weight: 600; margin-bottom: .5rem; }
+      #apps .apps { display: flex; flex-wrap: wrap; }
+      .app { flex: 1 1 19rem; min-width: 0; padding: clamp(1.75rem, 3.4vw, 3rem); display: flex; flex-direction: column; gap: .85rem; text-decoration: none; }
+      .app .mark { width: 92px; height: 88px; flex: none; }
+      .app .verb { margin-top: clamp(0rem, 4vw, 4rem); }
+      .app .name { font: 600 clamp(2.1rem, 3.4vw, 2.9rem)/1.05 var(--serif); }
+      .app .what { max-width: 34ch; }
+      .app .host { margin-top: auto; padding-top: .75rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+      #apps .l { background: #27402f; color: #f3f0e6; }
+      #apps .o { background: var(--panel); color: var(--ink); }
+      #apps .g { background: #0d1512; color: #f3f0e6; }
+      .list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 0 clamp(2rem, 5vw, 4.5rem); }
+      .item, #blog .app { display: flex; flex-direction: column; gap: .4rem; border-top: 1px solid var(--rule); padding: 1rem 0 1.1rem; color: inherit; text-decoration: none; }
+      .item .name, #blog .name { font: 600 clamp(1.4rem, 2vw, 1.75rem)/1.15 var(--serif); text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+      .item:hover .name, #blog .app:hover .name { text-decoration-color: currentColor; }
+      .item .what, #blog .what { color: var(--soft); max-width: 54ch; }
+      #home-games { padding-bottom: clamp(3.25rem, 9vw, 8rem); }
+      .host-box { background: var(--panel); padding: clamp(1.75rem, 4vw, 3.5rem); display: flex; flex-wrap: wrap; gap: 2rem 3.5rem; align-items: center; }
+      .host-box > svg { flex: 0 1 300px; min-width: 200px; width: 100%; }
+      .host-box > div { flex: 1 1 22rem; min-width: 0; }
+      .host-box h2 { font-size: clamp(1.9rem, 3.2vw, 2.75rem); margin-bottom: 1.25rem; }
+      .host-box .list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0 3rem; }
+      .host-box .item { border-top-color: #a8a493; }
+      .host-box .item .name { font-size: 1.4rem; }
+      #blog { padding-bottom: clamp(3.25rem, 9vw, 8rem); }
+      #blog .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 0 clamp(2rem, 4vw, 3.5rem); }
+      #blog .verb { font-size: .94rem; color: var(--quiet); margin: 0; }
+      #blog .name { font-size: 1.4rem; }
+      #blog h2 { margin-bottom: 1.75rem; }
+      #blog .more { margin-top: 1rem; }
+      .creed { background: var(--deep); color: #f3f0e6; }
+      .creed h2 { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); max-width: 20ch; }
+      .creed .list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20.5rem), 1fr)); gap: 0 3rem; }
+      .creed .list > div { border-top: 1px solid var(--moss); padding: 1rem 0 1.5rem; color: #c9d0c8; }
+      .creed h3 { margin: 0 0 .5rem; font: 600 1.45rem/1.2 var(--serif); color: #f3f0e6; }
+      .creed .btn { background: var(--lit); color: var(--ink); margin-top: .6rem; }
+      .creed .btn:hover { background: #f3f0e6; }
+      .faq { padding: clamp(3.25rem, 9vw, 8rem) var(--side); }
+      .faq .in { display: flex; flex-wrap: wrap; gap: 2rem 5rem; }
+      .faq h2 { flex: 1 1 18rem; }
+      .faq .all { flex: 2 1 28rem; min-width: 0; }
+      .faq h3 { font: 600 1.35rem/1.3 var(--serif); margin: 0; border-top: 1px solid var(--rule); padding-top: 1rem; }
+      .faq p { padding: .5rem 0 1.4rem; max-width: 64ch; }
+      @media (max-width: 30rem) {
+        .cta .btn { width: 100%; justify-content: center; }
+      }
     </style>
   </head>
   <body>
-    <div class="wrap">
-      <header class="hero">
-        <svg class="mark" viewBox="0 0 200 200" role="img" aria-label="Three nested triangles sharing a baseline">
-          <!-- The family mark: the canopy in one green ramp, nothing lit. An app icon lights exactly one ring gold; this is every app, so it lights none. See BRAND.md. -->
-          <g fill="none" stroke-linejoin="round" stroke-linecap="round">
-            <path d="M100 125 L100 163" stroke="#c9a86a" stroke-width="8" />
-            <path d="M34 125 L166 125 L100 37 Z" stroke="#9aae80" stroke-width="6" />
-            <path d="M56 125 L100 66 L144 125" stroke="#75886a" stroke-width="6" />
-            <path d="M78 125 L100 96 L122 125" stroke="#55665e" stroke-width="6" />
-          </g>
-        </svg>
-        <h1>Be the <span class="caps">LOG</span>.</h1>
-        <p class="plain">A free poker session tracker and bankroll log.</p>
-        <p class="verbs">Learn &middot; Observe &middot; Ground</p>
-        <p class="lede">
-          Three poker apps for the part of the game that is not the cards. The
-          math props it, the ground holds it, and the river goes past.
-        </p>
-      </header>
+    <!-- bar: scripts/site-style.mjs writes this block -->
+    <div class="bar">
+      <div class="in">
+        <a class="logo" href="/">
+          <svg class="mark" viewBox="24 27 152 146" aria-hidden="true">
+            <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="8">
+              <path d="M100 125 L100 163" stroke="#94702e" />
+              <path d="M56 125 L100 66 L144 125" stroke="#94702e" />
+              <path d="M78 125 L100 96 L122 125" stroke="#7f8e76" />
+              <path d="M34 125 L166 125 L100 37 Z" stroke="#3d4a44" />
+            </g>
+          </svg>
+          Log
+        </a>
+        <nav aria-label="Main">
+          <a href="/#guides">Guides</a>
+          <a href="/#home-games">Home games</a>
+          <a href="/blog/">Blog</a>
+          <a class="get" href="/app/">Get the log</a>
+        </nav>
+      </div>
+    </div>
+    <!-- end bar -->
 
-      <div class="answer">
-        <p>
-          Log is a free poker session tracker and bankroll log for live cash
-          game and home game players. Record a session in under ten seconds and
-          a hand in fifteen, then see your bankroll, your hourly rate and
-          whether a downswing is ordinary variance. It runs on the web, iPhone
-          and Android, offline, with no account.
-        </p>
+    <main>
+      <div class="hero pad">
+        <div class="in">
+          <h1>Be the <span class="caps">LOG</span>.</h1>
+          <div class="under">
+            <p class="plain">A free poker session tracker and bankroll log.</p>
+            <div class="cta">
+              <a class="btn" href="/app/">Get the log</a>
+              <p class="stores">
+                <a class="store" href="https://apps.apple.com/app/id6814843842">
+                  <img src="/badges/app-store.svg" width="144" height="48" alt="Download on the App Store" />
+                </a>
+                <a class="store" href="https://play.google.com/store/apps/details?id=poker.log.app">
+                  <img src="/badges/google-play.svg" width="162" height="48" alt="Get it on Google Play" />
+                </a>
+              </p>
+              <p class="sub">Works offline, with no account.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!--
+        The river is the app's own variance view: the range a steady winner's
+        results fall in, widening with the square root of the hours, with one
+        player's line inside it. The bands are `riverBand` in
+        scripts/site-style.mjs at a larger size.
+      -->
+      <svg class="flow" viewBox="0 0 1440 440" preserveAspectRatio="none" role="img" aria-label="A bankroll line wandering inside the range ordinary luck allows, which widens like a river as the hours add up">
+        <path d="M0 322L60 278L120 257L180 240L240 225L300 211L360 198L420 186L480 174L540 162L600 151L660 141L720 130L780 120L840 110L900 100L960 91L1020 81L1080 72L1140 62L1200 53L1260 44L1320 35L1380 27L1440 18L1440 402L1380 403L1320 403L1260 404L1200 404L1140 404L1080 404L1020 404L960 404L900 404L840 403L780 403L720 402L660 401L600 399L540 398L480 396L420 393L360 390L300 386L240 382L180 376L120 368L60 357L0 322Z" fill="#3d4a44" />
+        <path d="M0 322L60 288L120 272L180 258L240 245L300 234L360 223L420 213L480 203L540 193L600 184L660 174L720 166L780 157L840 148L900 140L960 131L1020 123L1080 115L1140 107L1200 99L1260 91L1320 83L1380 76L1440 68L1440 352L1380 354L1320 355L1260 357L1200 358L1140 360L1080 361L1020 362L960 363L900 364L840 365L780 366L720 366L660 367L600 367L540 367L480 367L420 366L360 365L300 364L240 361L180 358L120 354L60 346L0 322Z" fill="#4a5a4b" />
+        <path d="M0 322L60 297L120 284L180 273L240 263L300 254L360 245L420 236L480 228L540 220L600 212L660 204L720 197L780 189L840 182L900 175L960 167L1020 160L1080 153L1140 146L1200 139L1260 132L1320 126L1380 119L1440 112L1440 308L1380 311L1320 313L1260 316L1200 318L1140 321L1080 323L1020 325L960 327L900 329L840 332L780 333L720 335L660 337L600 339L540 340L480 341L420 342L360 343L300 343L240 343L180 343L120 341L60 337L0 322Z" fill="#5b6c52" />
+        <path d="M0 322L60 307L120 299L180 291L240 283L300 276L360 270L420 263L480 256L540 250L600 244L660 237L720 231L780 225L840 219L900 213L960 207L1020 201L1080 196L1140 190L1200 184L1260 178L1320 172L1380 167L1440 161L1440 259L1380 263L1320 266L1260 270L1200 273L1140 277L1080 280L1020 284L960 287L900 291L840 294L780 297L720 301L660 304L600 307L540 310L480 313L420 316L360 318L300 321L240 323L180 325L120 327L60 327L0 322Z" fill="#677a5d" />
+        <path class="mean" d="M0 322L1440 210" fill="none" />
+        <path class="you" d="M0 322L20 307L40 298L60 286L80 285L100 294L120 296L140 295L160 311L180 335L200 352L220 354L240 362L260 373L280 360L300 361L320 367L340 361L360 371L380 369L400 373L420 372L440 368L460 375L480 369L500 372L520 363L540 352L560 364L580 370L600 358L620 345L640 318L660 304L680 311L700 293L720 268L740 266L760 260L780 269L800 262L820 256L840 260L860 247L880 241L900 223L920 217L940 239L960 235L980 226L1000 228L1020 223L1040 235L1060 229L1080 229L1100 258L1120 248L1140 237L1160 232L1180 235L1200 223L1220 214L1240 213L1260 207L1280 214L1300 207L1320 210L1340 182L1360 160L1380 142L1400 139L1420 133L1440 117" fill="none" />
+      </svg>
+      <div class="pad">
+        <div class="in reading">
+          <p class="fact">
+            A winning player is behind after a hundred hours one time in six.
+            <a href="/running-bad">See why</a>
+            <small>The river is how far ordinary luck can carry you. The pale line is one player's results inside it. An illustration, not a real log.</small>
+          </p>
+          <div class="answer">
+            <p>
+              Log is a free poker session tracker and bankroll log for live cash
+              game and home game players. Record a session in under ten seconds and
+              a hand in fifteen, then see your bankroll, your hourly rate and
+              whether a downswing is ordinary variance. It runs on the web, iPhone
+              and Android, offline, with no account.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pad band">
+        <div class="in record">
+          <div>
+            <h2>A session in ten seconds. A hand in fifteen.</h2>
+            <p class="say">
+              Put in the stakes, the room and the buy-in. Enter your cash-out when
+              you stand up. Log works out the hours, the profit and the hourly
+              rate, and draws the curve.
+            </p>
+            <ul class="ledger">
+              <li><span><strong>Commerce Casino</strong>A tournament, 3h 30m</span><b>&minus;165</b></li>
+              <li><span><strong>Aria</strong>1/2 no-limit, 4h 30m</span><b class="up">+390</b></li>
+              <li><span><strong>Aria</strong>A tournament, 2h</span><b>&minus;110</b></li>
+              <li><span><strong>Aria</strong>1/2 no-limit, 5h</span><b>&minus;420</b></li>
+            </ul>
+            <div class="total">
+              <span><b>+3,350</b>profit</span>
+              <span><b>148</b>hours played</span>
+              <span><b>+22.64</b>an hour</span>
+            </div>
+            <p class="note">An example log, 32 sessions in all.</p>
+          </div>
+          <div class="shot">
+            <div class="phone">
+              <img src="/shots/dashboard.jpg" width="720" height="1398" loading="lazy" alt="The Log dashboard on a phone: profit, a bankroll curve, hourly rate and win rate" />
+            </div>
+          </div>
+        </div>
       </div>
 
       <section id="apps">
-        <div>
-          <p class="eyebrow">The three</p>
-          <h2>One state, three ways in</h2>
+        <div class="pad">
+          <div class="in lead">
+            <div>
+              <p class="verbs">Learn, observe, ground</p>
+              <h2>One state, three ways in</h2>
+            </div>
+            <p>
+              Three poker apps for the part of the game that is not the cards. The
+              math props it, the ground holds it, and the river goes past.
+            </p>
+          </div>
         </div>
         <div class="apps">
           <a class="app l" href="https://tiltproof.poker">
+            <svg class="mark" viewBox="24 27 152 146" aria-hidden="true">
+              <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="8">
+                <path d="M100 125 L100 163" stroke="#c9a86a" />
+                <path d="M56 125 L100 66 L144 125" stroke="#a9ba90" />
+                <path d="M78 125 L100 96 L122 125" stroke="#c9a86a" />
+                <path d="M34 125 L166 125 L100 37 Z" stroke="#d3dcc2" />
+              </g>
+            </svg>
             <span class="verb">Learn</span>
-            <span class="name">TiltProof<span class="host">tiltproof.poker</span></span>
-            <span class="what">
-              Count your outs, price the pot, learn to feel a percentage. Every
-              answer marked against a real hand evaluator rather than a table
-              somebody typed up. The early levels and the whole glossary are
-              free.
-            </span>
+            <span class="name">TiltProof</span>
+            <span class="what">Count your outs, price the pot, learn to feel a percentage. Every answer marked against a real hand evaluator rather than a table somebody typed up. The early levels and the whole glossary are free.</span>
+            <span class="host">tiltproof.poker</span>
           </a>
           <a class="app o" href="/app/">
+            <svg class="mark" viewBox="24 27 152 146" aria-hidden="true">
+              <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="8">
+                <path d="M100 125 L100 163" stroke="#94702e" />
+                <path d="M56 125 L100 66 L144 125" stroke="#94702e" />
+                <path d="M78 125 L100 96 L122 125" stroke="#7f8e76" />
+                <path d="M34 125 L166 125 L100 37 Z" stroke="#3d4a44" />
+              </g>
+            </svg>
             <span class="verb">Observe</span>
-            <span class="name">Log<span class="host">this one</span></span>
-            <span class="what">
-              A session in under ten seconds and a hand in fifteen, then an
-              honest answer to the question every downswing provokes: are you
-              running bad, or playing bad? All of it is free.
-            </span>
+            <span class="name">Log</span>
+            <span class="what">A session in under ten seconds and a hand in fifteen, then an honest answer to the question every downswing provokes: are you running bad, or playing bad? All of it is free.</span>
+            <span class="host">You are here. Open the app</span>
           </a>
           <a class="app g" href="https://untilt.poker">
+            <svg class="mark" viewBox="24 27 152 146" aria-hidden="true">
+              <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="8">
+                <path d="M100 125 L100 163" stroke="#c9a86a" />
+                <path d="M56 125 L100 66 L144 125" stroke="#75886a" />
+                <path d="M78 125 L100 96 L122 125" stroke="#55665e" />
+                <path d="M34 125 L166 125 L100 37 Z" stroke="#c9a86a" />
+              </g>
+            </svg>
             <span class="verb">Ground</span>
-            <span class="name">Untilt<span class="host">untilt.poker</span></span>
-            <span class="what">
-              Short guided meditations written for poker players: before the
-              session, between the hands, and after the last one. The
-              at-the-table resets are free forever.
-            </span>
+            <span class="name">Untilt</span>
+            <span class="what">Short guided resets written for poker players: before the session, between the hands, and after the last one. The at-the-table resets are free forever.</span>
+            <span class="host">untilt.poker</span>
           </a>
         </div>
       </section>
 
-      <div class="cta">
-        <a class="btn" href="/app/">Get the log</a>
-        <p class="stores">
-          <a class="store" href="https://apps.apple.com/app/id6814843842">
-            <img src="/badges/app-store.svg" width="144" height="48" alt="Download on the App Store" />
-          </a>
-          <a class="store" href="https://play.google.com/store/apps/details?id=poker.log.app">
-            <img src="/badges/google-play.svg" width="162" height="48" alt="Get it on Google Play" />
-          </a>
-        </p>
-        <p class="sub">On the web, an iPhone or an Android phone. Log is free, all of it, and works offline with no account. Nothing you log leaves your device unless you sign in to carry it to another one.</p>
-      </div>
-
-      <section id="reading">
-        <div>
-          <p class="eyebrow">Written up</p>
-          <h2>The questions, answered here</h2>
-        </div>
-        <p>
-          Guides and calculators with the arithmetic shown. Each one answers its question
-          in full on the page, because a page that withholds the answer to make
-          you install something is not worth writing. One-off hands and the
-          numbers behind them go on <a href="/blog/">the blog</a> instead.
-        </p>
-        <div class="apps">
-          <a class="app o" href="/running-bad">
-            <span class="verb">Observe</span>
+      <section id="guides" class="pad band">
+        <div class="in">
+          <div class="lead">
+            <h2>The questions, answered here</h2>
+            <p>
+              Guides and calculators with the arithmetic shown. Each one answers
+              its question in full on the page, because a page that withholds the
+              answer to make you install something is not worth writing. One-off
+              hands and the numbers behind them go on <a href="/blog/">the blog</a>
+              instead.
+            </p>
+          </div>
+          <div class="list">
+          <a class="item" href="/running-bad">
             <span class="name">Running bad, or playing bad?</span>
-            <span class="what">
-              A winning player is behind after a hundred hours one time in six.
-              What an ordinary downswing looks like, and what it takes to know
-              your own numbers rather than somebody else's.
-            </span>
+            <span class="what">A winning player is behind after a hundred hours one time in six. What an ordinary downswing looks like, and what it takes to know your own numbers rather than somebody else's.</span>
           </a>
-          <a class="app o" href="/bankroll">
-            <span class="verb">Observe</span>
+          <a class="item" href="/bankroll">
             <span class="name">How big a bankroll?</span>
-            <span class="what">
-              Risk of ruin has a closed form. Run it and the famous 20 buy-in
-              rule turns out to depend far more on your win rate than on
-              the 20.
-            </span>
+            <span class="what">Risk of ruin has a closed form. Run it and the famous 20 buy-in rule turns out to depend far more on your win rate than on the 20.</span>
           </a>
-          <a class="app l" href="/pot-odds">
-            <span class="verb">Learn</span>
+          <a class="item" href="/pot-odds">
             <span class="name">Pot odds and outs</span>
-            <span class="what">
-              The rule of 2 and 4 is within a point at nine outs and six points
-              out at fifteen, and it answers a question you are usually not
-              being asked.
-            </span>
+            <span class="what">The rule of 2 and 4 is within a point at nine outs and six points out at fifteen, and it answers a question you are usually not being asked.</span>
           </a>
-          <a class="app g" href="/tilt">
-            <span class="verb">Ground</span>
+          <a class="item" href="/tilt">
             <span class="name">Tilt</span>
-            <span class="what">
-              The hand costs one pot. The two hours after it cost more, and
-              they are the only part of a downswing you control.
-            </span>
+            <span class="what">The hand costs one pot. The two hours after it cost more, and they are the only part of a downswing you control.</span>
           </a>
-          <a class="app o" href="/win-rate">
-            <span class="verb">Observe</span>
+          <a class="item" href="/win-rate">
             <span class="name">bb/100 and hourly rate</span>
-            <span class="what">
-              A win rate calculator, and how many hours it takes before the
-              number tells you anything.
-            </span>
+            <span class="what">A win rate calculator, and how many hours it takes before the number tells you anything.</span>
           </a>
-          <a class="app o" href="/buy-in">
-            <span class="verb">Observe</span>
+          <a class="item" href="/buy-in">
             <span class="name">How much to buy in for</span>
-            <span class="what">
-              At 1/2, 1/3 and a home game, with rebuys, top-ups and what a
-              buy-in means for your bankroll.
-            </span>
+            <span class="what">At 1/2, 1/3 and a home game, with rebuys, top-ups and what a buy-in means for your bankroll.</span>
           </a>
-          <a class="app o" href="/spreadsheet">
-            <span class="verb">Observe</span>
+          <a class="item" href="/spreadsheet">
             <span class="name">A free poker spreadsheet</span>
-            <span class="what">
-              One row a session, the formulas for a running bankroll, and the
-              same columns Log imports.
-            </span>
+            <span class="what">One row a session, the formulas for a running bankroll, and the same columns Log imports.</span>
           </a>
-          <a class="app o" href="/gambling-log">
-            <span class="verb">Observe</span>
+          <a class="item" href="/gambling-log">
             <span class="name">A gambling log for taxes</span>
-            <span class="what">
-              What the IRS asks you to record for each session, and an easy
-              way to keep it.
-            </span>
+            <span class="what">What the IRS asks you to record for each session, and an easy way to keep it.</span>
           </a>
-          <a class="app o" href="/poker-tracker-vs-spreadsheet">
-            <span class="verb">Observe</span>
+          <a class="item" href="/poker-tracker-vs-spreadsheet">
             <span class="name">A tracker app or a spreadsheet?</span>
-            <span class="what">
-              What each one does, side by side, what to look for in a poker
-              session tracker, and when a spreadsheet is enough.
-            </span>
+            <span class="what">What each one does, side by side, what to look for in a poker session tracker, and when a spreadsheet is enough.</span>
           </a>
+          </div>
         </div>
       </section>
 
-      <section id="home-games">
-        <div>
-          <p class="eyebrow">Home games</p>
-          <h2>Running the game yourself</h2>
-        </div>
-        <div class="apps">
-          <a class="app o" href="/chip-values">
-            <span class="verb">Calculate</span>
+      <section id="home-games" class="pad">
+        <div class="in host-box">
+          <svg aria-hidden="true" viewBox="0 0 300 190">
+            <g transform="translate(6)" fill="#fbfaf4"><rect y="172" width="84" height="13" rx="3" /><rect y="157" width="84" height="13" rx="3" /><rect y="142" width="84" height="13" rx="3" /><rect y="127" width="84" height="13" rx="3" /><rect y="112" width="84" height="13" rx="3" /><g fill="#94702e"><path d="M14 172h12v13h-12zM58 172h12v13h-12z" /><path d="M14 157h12v13h-12zM58 157h12v13h-12z" /><path d="M14 142h12v13h-12zM58 142h12v13h-12z" /><path d="M14 127h12v13h-12zM58 127h12v13h-12z" /><path d="M14 112h12v13h-12zM58 112h12v13h-12z" /></g></g>
+            <g transform="translate(104)" fill="#3d4a44"><rect y="172" width="84" height="13" rx="3" /><rect y="157" width="84" height="13" rx="3" /><rect y="142" width="84" height="13" rx="3" /><rect y="127" width="84" height="13" rx="3" /><rect y="112" width="84" height="13" rx="3" /><rect y="97" width="84" height="13" rx="3" /><rect y="82" width="84" height="13" rx="3" /><rect y="67" width="84" height="13" rx="3" /><rect y="52" width="84" height="13" rx="3" /><rect y="37" width="84" height="13" rx="3" /><rect y="22" width="84" height="13" rx="3" /><g fill="#e8e4da"><path d="M14 172h12v13h-12zM58 172h12v13h-12z" /><path d="M14 157h12v13h-12zM58 157h12v13h-12z" /><path d="M14 142h12v13h-12zM58 142h12v13h-12z" /><path d="M14 127h12v13h-12zM58 127h12v13h-12z" /><path d="M14 112h12v13h-12zM58 112h12v13h-12z" /><path d="M14 97h12v13h-12zM58 97h12v13h-12z" /><path d="M14 82h12v13h-12zM58 82h12v13h-12z" /><path d="M14 67h12v13h-12zM58 67h12v13h-12z" /><path d="M14 52h12v13h-12zM58 52h12v13h-12z" /><path d="M14 37h12v13h-12zM58 37h12v13h-12z" /><path d="M14 22h12v13h-12zM58 22h12v13h-12z" /></g></g>
+            <g transform="translate(202)" fill="#94702e"><rect y="172" width="84" height="13" rx="3" /><rect y="157" width="84" height="13" rx="3" /><rect y="142" width="84" height="13" rx="3" /><rect y="127" width="84" height="13" rx="3" /><rect y="112" width="84" height="13" rx="3" /><rect y="97" width="84" height="13" rx="3" /><rect y="82" width="84" height="13" rx="3" /><rect y="67" width="84" height="13" rx="3" /><g fill="#fbfaf4"><path d="M14 172h12v13h-12zM58 172h12v13h-12z" /><path d="M14 157h12v13h-12zM58 157h12v13h-12z" /><path d="M14 142h12v13h-12zM58 142h12v13h-12z" /><path d="M14 127h12v13h-12zM58 127h12v13h-12z" /><path d="M14 112h12v13h-12zM58 112h12v13h-12z" /><path d="M14 97h12v13h-12zM58 97h12v13h-12z" /><path d="M14 82h12v13h-12zM58 82h12v13h-12z" /><path d="M14 67h12v13h-12zM58 67h12v13h-12z" /></g></g>
+          </svg>
+          <div>
+            <h2>Running the game yourself</h2>
+            <div class="list">
+          <a class="item" href="/chip-values">
             <span class="name">Poker chip values</span>
-            <span class="what">
-              What each color is worth and the stack every player starts with,
-              for a cash game or a tournament, with a card to print.
-            </span>
+            <span class="what">What each color is worth and the stack every player starts with, for a cash game or a tournament, with a card to print.</span>
           </a>
-          <a class="app o" href="/home-game">
-            <span class="verb">Host</span>
+          <a class="item" href="/home-game">
             <span class="name">How to host a poker night</span>
-            <span class="what">
-              Buy-ins, a blind structure, house rules to agree first, and how
-              to settle up at the end.
-            </span>
+            <span class="what">Buy-ins, a blind structure, house rules to agree first, and how to settle up at the end.</span>
           </a>
+            </div>
+          </div>
         </div>
       </section>
 
       <section id="blog">
-        <div>
-          <p class="eyebrow">Written down</p>
-          <h2>Latest from the blog</h2>
+        <div class="pad">
+          <div class="in">
+            <h2>Latest from the blog</h2>
+            <div class="apps">
+              <!-- latest-posts: scripts/build-blog.mjs replaces this with the newest posts -->
+              <a class="app l" href="/blog/">
+                <span class="verb">Read</span>
+                <span class="name">The Log Blog</span>
+                <span class="what">Hands, numbers, and the part of the game that is not the cards.</span>
+              </a>
+              <!-- /latest-posts -->
+            </div>
+            <p class="more"><a href="/blog/">Every post</a> &middot; <a href="https://buttondown.com/logPoker">Get them by email</a> &middot; <a href="/blog/feed.xml">Follow by RSS</a></p>
+          </div>
         </div>
-        <div class="apps">
-          <!-- latest-posts: scripts/build-blog.mjs replaces this with the newest posts -->
-          <a class="app l" href="/blog/">
-            <span class="verb">Read</span>
-            <span class="name">The Log Blog</span>
-            <span class="what">Hands, numbers, and the part of the game that is not the cards.</span>
-          </a>
-          <!-- /latest-posts -->
-        </div>
-        <p class="more"><a href="/blog/">Every post</a> &middot; <a href="https://buttondown.com/logPoker">Get them by email</a> &middot; <a href="/blog/feed.xml">Follow by RSS</a></p>
       </section>
 
-      <section>
-        <div>
-          <p class="eyebrow">Where the money comes from</p>
-          <h2>Not from you playing more</h2>
-        </div>
-        <div class="creed">
-          <p>
-            <strong>No rake, no affiliate deals, no poker room sponsorship.</strong>
-            An app that tells you to set a stop-loss cannot also earn more when
-            you ignore it.
-          </p>
-          <p>
-            <strong>No ads and no trackers.</strong> There is a server now, and
-            it does one thing: carry your log to your other devices, if you sign
-            in and ask it to. Nothing else is sent anywhere by anything here,
-            and what it holds is filed under a number derived from your address
-            rather than under your address.
-          </p>
-          <p>
-            <strong>Free at the table, paid away from it.</strong> Log is free
-            in its entirety and stays that way, because what is valuable in it
-            is your own record and nothing should charge you rent to read that
-            back. In the other two, the drills and the resets you reach for
-            mid-session are free, and the longer work is the part that is sold.
-          </p>
-          <p>
-            <strong>Your history follows you, and that is free too.</strong>
-            Carrying a log from your phone to your laptop was going to be the
-            one paid thing in this app. It is not one any more. A second device
-            is still your own record, and the sentence above should not have an
-            asterisk on it. Sign in and it follows you, free like the rest of this.
-          </p>
-          <p>
-            <strong>Paid once, if you ever pay.</strong> One payment rather than
-            a subscription, so nothing here bills you monthly for having quit.
-          </p>
+      <section class="creed pad band">
+        <div class="in">
+          <h2>Where the money comes from: not from you playing more</h2>
+          <div class="list">
+            <div>
+              <h3>No rake, no affiliate deals, no poker room sponsorship.</h3>
+              <p>An app that tells you to set a stop-loss cannot also earn more when you ignore it.</p>
+            </div>
+            <div>
+              <h3>No ads and no trackers.</h3>
+              <p>There is a server now, and it does one thing: carry your log to your other devices, if you sign in and ask it to. Nothing else is sent anywhere by anything here, and what it holds is filed under a number derived from your address rather than under your address.</p>
+            </div>
+            <div>
+              <h3>Free at the table, paid away from it.</h3>
+              <p>Log is free in its entirety and stays that way, because what is valuable in it is your own record and nothing should charge you rent to read that back. In the other two, the drills and the resets you reach for mid-session are free, and the longer work is the part that is sold.</p>
+            </div>
+            <div>
+              <h3>Your history follows you, and that is free too.</h3>
+              <p>Carrying a log from your phone to your laptop was going to be the one paid thing in this app. It is not one any more. A second device is still your own record, and the sentence above should not have an asterisk on it. Sign in and it follows you, free like the rest of this.</p>
+            </div>
+            <div>
+              <h3>Paid once, if you ever pay.</h3>
+              <p>One payment rather than a subscription, so nothing here bills you monthly for having quit.</p>
+            </div>
+            <div>
+              <a class="btn" href="/app/">Get the log</a>
+            </div>
+          </div>
         </div>
       </section>
 
       <section class="faq" id="faq">
-        <div>
-          <p class="eyebrow">Asked often</p>
+        <div class="in">
           <h2>Questions about Log</h2>
+          <div class="all">
+            <h3>What is log.poker?</h3>
+            <p>log.poker is the home of Log, a free poker session tracker and bankroll log for live cash game and home game players, and of its two companion apps: TiltProof for odds drills and Untilt for tilt resets. It also has free guides and calculators for bankroll, win rate, pot odds and home games.</p>
+            <h3>Is Log free?</h3>
+            <p>Yes, all of it, and none of it needs an account, including carrying your log to your other devices if you sign in. In TiltProof and Untilt, the tools you reach for at the table are free and the longer material is sold with one payment.</p>
+            <h3>Does Log work offline without an account?</h3>
+            <p>Yes. Everything you enter is stored on your device, on the web, iPhone and Android, and every feature works with no account and no signal. Nothing you log leaves your device unless you sign in to carry it to another one.</p>
+            <h3>How do I track my live poker winnings with Log?</h3>
+            <p>Start a session with the stakes, game, venue and buy-in, add rebuys as they happen, and enter your cash-out when you stand up. Log works out the duration, profit and hourly rate, draws your bankroll curve, and breaks your profit down by stakes, venue or game type.</p>
+            <h3>How do I keep a poker hand journal?</h3>
+            <p>In Log a hand takes about fifteen seconds: pick the cards with two taps each, add your position and a line of note, and tag it bad beat, misplayed?, cooler or bluff. Everything is optional, so the hand saves as soon as anything at all is entered.</p>
+            <h3>Can I track home game results?</h3>
+            <p>Yes. Log a home game like any other session, with the home game as its own venue, and filter your history by venue to see it on its own. For running the night itself, there is a <a href="/chip-values">chip value calculator</a> and a guide to <a href="/home-game">hosting a poker night</a>.</p>
+            <h3>Can I bring in a poker spreadsheet?</h3>
+            <p>Yes. Log imports sessions from a CSV with the same headings as its own export, which <a href="/spreadsheet">the free poker spreadsheet</a> already uses, and exports the same file back out, so your record is never locked in. <a href="/poker-tracker-vs-spreadsheet">A tracker app or a spreadsheet?</a> compares the two.</p>
+          </div>
         </div>
-        <h3>What is log.poker?</h3>
-        <p>log.poker is the home of Log, a free poker session tracker and bankroll log for live cash game and home game players, and of its two companion apps: TiltProof for odds drills and Untilt for tilt resets. It also has free guides and calculators for bankroll, win rate, pot odds and home games.</p>
-        <h3>Is Log free?</h3>
-        <p>Yes, all of it, and none of it needs an account, including carrying your log to your other devices if you sign in. In TiltProof and Untilt, the tools you reach for at the table are free and the longer material is sold with one payment.</p>
-        <h3>Does Log work offline without an account?</h3>
-        <p>Yes. Everything you enter is stored on your device, on the web, iPhone and Android, and every feature works with no account and no signal. Nothing you log leaves your device unless you sign in to carry it to another one.</p>
-        <h3>How do I track my live poker winnings with Log?</h3>
-        <p>Start a session with the stakes, game, venue and buy-in, add rebuys as they happen, and enter your cash-out when you stand up. Log works out the duration, profit and hourly rate, draws your bankroll curve, and breaks your profit down by stakes, venue or game type.</p>
-        <h3>How do I keep a poker hand journal?</h3>
-        <p>In Log a hand takes about fifteen seconds: pick the cards with two taps each, add your position and a line of note, and tag it bad beat, misplayed?, cooler or bluff. Everything is optional, so the hand saves as soon as anything at all is entered.</p>
-        <h3>Can I track home game results?</h3>
-        <p>Yes. Log a home game like any other session, with the home game as its own venue, and filter your history by venue to see it on its own. For running the night itself, there is a <a href="/chip-values">chip value calculator</a> and a guide to <a href="/home-game">hosting a poker night</a>.</p>
-        <h3>Can I bring in a poker spreadsheet?</h3>
-        <p>Yes. Log imports sessions from a CSV with the same headings as its own export, which <a href="/spreadsheet">the free poker spreadsheet</a> already uses, and exports the same file back out, so your record is never locked in. <a href="/poker-tracker-vs-spreadsheet">A tracker app or a spreadsheet?</a> compares the two.</p>
       </section>
+    </main>
 
-      <footer>
-        <p>
-          <a href="/blog/">The Log Blog</a> &middot; hands, numbers, and the
-          part of the game that is not the cards.
-        </p>
-        <p>
-          Home games: <a href="/chip-values">chip values</a> &middot;
-          <a href="/home-game">hosting a poker night</a> &middot;
-          <a href="/buy-in">buy-ins</a>. Your numbers:
-          <a href="/win-rate">win rate</a> &middot;
-          <a href="/bankroll">bankroll</a> &middot;
-          <a href="/spreadsheet">spreadsheet</a> &middot;
-          <a href="/gambling-log">gambling log</a>.
-        </p>
-        <p>
-          <a href="/sitemap/">Everything on this site</a>, on one page.
-          <a href="/privacy">Privacy policy</a>: what is stored, and what
-          leaves your device.
-        </p>
+    <footer class="foot">
+      <div class="in">
+        <nav aria-label="Footer">
+          <a href="/blog/">The Log Blog</a>
+          <a href="/chip-values">Chip values</a>
+          <a href="/home-game">Hosting a poker night</a>
+          <a href="/buy-in">Buy-ins</a>
+          <a href="/win-rate">Win rate</a>
+          <a href="/bankroll">Bankroll</a>
+          <a href="/spreadsheet">Spreadsheet</a>
+          <a href="/gambling-log">Gambling log</a>
+          <a href="/sitemap/">Everything on this site</a>
+          <a href="/about">About Log</a>
+          <a href="/privacy">Privacy policy</a>
+        </nav>
         <p>
           These are record keeping and practice tools, not gambling advice. If
           poker has stopped being a choice: in the US, the National Problem
@@ -584,11 +691,10 @@
         </p>
         <p>
           By <a href="/about">Kevin</a>, who builds Log.
-          <a href="/about">About Log</a>: who makes it and how it is paid for.
-          Last updated <time datetime="2026-12-21">21 December 2026</time>.
+          Last updated <time datetime="2026-12-22">22 December 2026</time>.
         </p>
         <p class="credit">Built by <a href="https://lunarwebstudio.com/">Lunar Web Studio</a></p>
-      </footer>
-    </div>
+      </div>
+    </footer>
   </body>
 </html>

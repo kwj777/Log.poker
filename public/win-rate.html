@@ -11,8 +11,10 @@
     <title>Poker Win Rate: bb/100 and Hourly Rate, Explained</title>
     <meta name="description" content="How to calculate bb/100 and your hourly rate, a free poker win rate calculator, honest ranges for live players, and how many hours it takes before the number means anything." />
     <link rel="canonical" href="https://log.poker/win-rate" />
-    <meta name="theme-color" content="#1c211f" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#e8e4da" />
+    <meta name="color-scheme" content="light" />
+    <link rel="preload" href="/fonts/log-display.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="apple-itunes-app" content="app-id=6814843842" />
     <link rel="icon" href="/icons/icon-192.png" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
@@ -86,139 +88,147 @@
       }
     </script>
     <style>
+      @font-face {
+        font-family: "Log Display"; src: url("/fonts/log-display.woff2") format("woff2");
+        font-weight: 400 700; font-style: normal; font-display: swap;
+      }
+      @font-face {
+        font-family: "Hanken Grotesk"; src: url("/fonts/hanken-grotesk.woff2") format("woff2");
+        font-weight: 400 700; font-style: normal; font-display: swap;
+      }
       :root {
-        --ground: #1c211f; --raised: #232a27; --rim: #2e3a35; --ring: #333f39;
-        --gold: #c9a86a; --sage: #6b7a5e; --forest: #3d4a44;
-        --cream: #e8e4da; --muted: #b7c0ba; --dim: #828e89;
-        --serif: Georgia, "Times New Roman", "Nimbus Roman", serif;
-        --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-        color-scheme: dark;
+        --ground: #e8e4da; --panel: #d8d3c3; --paper: #fbfaf4; --rule: #b9b6a6;
+        --ink: #1c211f; --soft: #3d4a44; --quiet: #4a5650;
+        --link: #6e5019; --gold: #94702e; --lit: #d9bd84;
+        --deep: #2c3832; --moss: #5b6c52;
+        --serif: "Log Display", Georgia, "Times New Roman", "Nimbus Roman", serif;
+        --sans: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        --side: clamp(1.25rem, 5.5vw, 5rem);
+        color-scheme: light;
       }
       * { box-sizing: border-box; }
-      html { -webkit-text-size-adjust: 100%; }
+      html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1rem; }
       body {
-        margin: 0; background: var(--ground); color: var(--cream);
-        font-family: var(--sans); font-size: 16px; line-height: 1.62;
-        -webkit-font-smoothing: antialiased;
+        margin: 0; background: var(--ground); color: var(--ink);
+        font-family: var(--sans); font-size: 1.0625rem; line-height: 1.58;
+        -webkit-font-smoothing: antialiased; overflow-wrap: break-word;
       }
-      .wrap {
-        max-width: 40rem; margin: 0 auto;
-        padding: clamp(1.75rem, 6vw, 3rem) clamp(1.25rem, 6vw, 2rem) 3rem;
-        display: flex; flex-direction: column; gap: clamp(2rem, 6vw, 3rem);
+      a { color: var(--link); text-underline-offset: 3px; }
+      a:hover { color: var(--ink); }
+      :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+      .in { max-width: 77.5rem; margin: 0 auto; }
+      .bar { padding: 1.2rem var(--side) .6rem; }
+      .bar .in { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1.9rem; }
+      .bar a { color: var(--ink); text-decoration: none; }
+      .bar a:hover { text-decoration: underline; }
+      .logo { display: flex; align-items: center; gap: .6rem; margin-right: auto; font: 600 1.75rem/1 var(--serif); }
+      .logo .mark { width: 42px; height: 40px; flex: none; }
+      .bar nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+      .bar nav a { padding: .7rem 0; font-weight: 500; }
+      .bar nav .get { font-weight: 700; }
+      .btn {
+        display: inline-flex; align-items: center; min-height: 3.25rem; padding: .4rem 1.75rem;
+        background: var(--ink); color: #f6f3ea; font-weight: 600; font-size: 1.125rem;
+        text-decoration: none; border-radius: 4px;
       }
-      .top { display: flex; align-items: center; gap: .7rem; }
-      .top .mark { width: 34px; height: auto; flex: none; }
-      .top a { color: var(--muted); text-decoration: none; font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; }
-      .top a:hover, .top a:focus-visible { color: var(--cream); }
-      h1 {
-        font-family: var(--serif); font-weight: normal; margin: 0;
-        font-size: clamp(1.9rem, 7.5vw, 2.6rem); line-height: 1.1; text-wrap: balance;
+      .btn:hover { background: var(--soft); color: #fff; }
+      .stores { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
+      .store { display: block; line-height: 0; }
+      .store img { display: block; width: auto; height: 48px; }
+      .river { display: block; width: 100%; height: clamp(5rem, 13vw, 11rem); margin-bottom: -1px; }
+      .foot {
+        background: var(--ink); color: #c9d0c8; font-size: .94rem;
+        padding: 3rem var(--side) 3.5rem;
       }
-      h2 {
-        font-family: var(--serif); font-weight: normal; margin: 0;
-        font-size: clamp(1.3rem, 4vw, 1.5rem); line-height: 1.25;
+      .foot .in { display: flex; flex-direction: column; gap: 1.4rem; }
+      .foot a { color: inherit; }
+      .foot a:hover { color: #fff; }
+      .foot p { margin: 0; max-width: 72ch; }
+      .foot strong { color: #fff; white-space: nowrap; }
+      .foot nav { display: flex; flex-wrap: wrap; gap: .1rem 1.6rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--soft); }
+      .foot nav a { padding: .4rem 0; }
+      @media (max-width: 30rem) {
+        .bar nav { gap: 0 1.15rem; font-size: 1rem; }
       }
-      h3 { font-family: var(--sans); font-weight: 600; margin: 0; font-size: 1rem; letter-spacing: .01em; }
-      .eyebrow {
-        margin: 0 0 .4rem; font-size: .68rem; letter-spacing: .22em;
-        text-transform: uppercase; color: var(--dim);
-      }
-      .lede {
-        margin: .9rem 0 0; color: var(--muted); font-family: var(--serif);
-        font-size: clamp(1.04rem, 2.6vw, 1.18rem); line-height: 1.55;
-      }
-      section { display: flex; flex-direction: column; gap: 1.05rem; }
+      main { padding: clamp(1.75rem, 4.5vw, 4rem) var(--side) clamp(3rem, 7vw, 5.5rem); }
+      .wrap { max-width: 77.5rem; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(2.5rem, 5vw, 4rem); }
+      .wrap > * { max-width: 44rem; width: 100%; }
+      .wrap > header { max-width: 60rem; }
+      .wrap > header > .lede, .wrap > header > .byline { max-width: 44rem; }
+      h1, h2 { font-family: var(--serif); font-weight: 600; margin: 0; text-wrap: balance; }
+      h1 { font-size: clamp(2.6rem, 6.6vw, 5.4rem); line-height: 1; letter-spacing: -.025em; }
+      h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.12; letter-spacing: -.01em; }
+      h3 { font-family: var(--sans); font-weight: 700; margin: 0; font-size: 1.12rem; }
+      .eyebrow { margin: 0 0 .7rem; font-weight: 600; color: var(--soft); }
+      .lede { margin: 1.4rem 0 0; font-size: clamp(1.15rem, 1.7vw, 1.3rem); line-height: 1.5; color: var(--soft); }
+      section { display: flex; flex-direction: column; gap: 1.1rem; }
       p { margin: 0; }
       ul { margin: 0; padding-left: 1.15rem; display: flex; flex-direction: column; gap: .5rem; }
-      li::marker { color: var(--forest); }
-      strong { color: var(--cream); font-weight: 600; }
-      em { color: var(--cream); font-style: italic; }
+      li::marker { color: var(--gold); }
+      strong { font-weight: 700; }
       code {
         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: .92em; color: var(--gold); background: var(--raised);
-        border: 1px solid var(--rim); border-radius: 2px; padding: .05em .35em;
+        font-size: .9em; background: var(--panel); border-radius: 3px; padding: .1em .35em;
       }
       .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-      table { border-collapse: collapse; width: 100%; min-width: 30rem; font-size: .88rem; }
+      table { border-collapse: collapse; width: 100%; min-width: 30rem; font-size: 1rem; }
       /* Below the scroller rather than inside it: a <caption> inherits the
          table's min-width, so on a phone the note explaining the table could
          only be read by swiping the table sideways. */
-      .caption { margin-top: .7rem; color: var(--dim); font-size: .78rem; line-height: 1.5; }
-      th, td { padding: .5rem .65rem; text-align: right; border-bottom: 1px solid var(--rim); }
-      th:first-child, td:first-child { text-align: left; white-space: nowrap; }
-      thead th { color: var(--dim); font-weight: 600; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
-      tbody tr:last-child td { border-bottom: none; }
-      td.num { font-variant-numeric: tabular-nums; }
-      td.lit { color: var(--gold); }
-      .note {
-        border-left: 2px solid var(--forest); padding-left: 1.15rem;
-        display: flex; flex-direction: column; gap: .7rem;
-      }
-      .note p { font-family: var(--serif); font-size: 1.02rem; color: var(--muted); line-height: 1.55; }
-      .next {
-        border: 1px solid var(--rim); border-radius: 3px; background: var(--raised);
-        padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .55rem;
-      }
-      .next .verb { font-size: .67rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
-      .next .name { font-family: var(--serif); font-size: 1.24rem; }
-      .next p { color: var(--muted); font-size: .93rem; }
-      a { color: var(--gold); text-underline-offset: 2px; }
-      :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-      footer {
-        border-top: 1px solid var(--rim); padding-top: 1.5rem;
-        color: var(--dim); font-size: .8rem; line-height: 1.55;
-        display: flex; flex-direction: column; gap: .9rem;
-      }
-      footer nav { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
-      footer strong { color: var(--muted); }
+      .caption { margin-top: .8rem; color: var(--quiet); font-size: .94rem; line-height: 1.5; }
+      th, td { padding: .65rem .75rem; text-align: right; border-bottom: 1px solid var(--rule); }
+      th:first-child, td:first-child { text-align: left; white-space: nowrap; padding-left: 0; }
+      thead th { color: var(--soft); font-weight: 600; font-size: .94rem; white-space: nowrap; border-bottom: 2px solid var(--ink); }
+      td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+      td.lit { font-weight: 700; background: var(--panel); }
+      .note, .aside { background: var(--panel); padding: 1.25rem 1.4rem; }
+      .note { display: flex; flex-direction: column; gap: .7rem; }
+      .next { background: var(--deep); color: #c9d0c8; padding: clamp(1.5rem, 3vw, 2.25rem); display: flex; flex-direction: column; gap: .6rem; }
+      .next .verb { font-weight: 600; }
+      .next .name { font: 600 clamp(1.6rem, 2.6vw, 2rem)/1.15 var(--serif); color: #f3f0e6; }
+      .next a { color: var(--lit); font-weight: 600; }
+      .next a:hover { color: #fff; }
+      .next strong { color: #f3f0e6; }
+      .next code { background: var(--soft); }
       td.text { text-align: left; white-space: normal; }
       /* A table of sentences fits a phone instead of scrolling: the comparison. */
       table.fit { min-width: 0; }
       table.fit td:first-child { white-space: normal; }
-      .byline { margin: .9rem 0 0; color: var(--dim); font-size: .8rem; }
-      .byline a { color: var(--muted); }
-      .answer {
-        border-left: 2px solid var(--gold); padding-left: 1.15rem;
-        font-family: var(--serif); font-size: 1.06rem; line-height: 1.55;
-      }
-      .faq { display: flex; flex-direction: column; gap: .45rem; }
-      .faq h3 { margin-top: .6rem; }
-      .aside {
-        border-left: 2px solid var(--gold); padding-left: 1.15rem;
-        color: var(--muted); font-size: .95rem;
-      }
-      /* The calculators. Inputs on the page's own ground, answers in gold. */
-      .calc {
-        border: 1px solid var(--rim); border-radius: 3px; background: var(--raised);
-        padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .95rem; margin: 0;
-      }
-      .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .8rem; }
-      .field { display: flex; flex-direction: column; gap: .3rem; font-size: .76rem; color: var(--muted); letter-spacing: .03em; }
+      table.fit th { text-align: left; }
+      @media (max-width: 30rem) { table { font-size: .94rem; } th, td { padding: .6rem .5rem; } }
+      .byline { margin: 1.1rem 0 0; color: var(--quiet); font-size: .94rem; }
+      .answer { border-top: 3px solid var(--ink); padding-top: 1.1rem; font: 600 clamp(1.3rem, 2vw, 1.6rem)/1.35 var(--serif); }
+      .faq { display: flex; flex-direction: column; gap: .5rem; }
+      .faq h3 { margin-top: .9rem; }
+      /* The calculators. Paper on the page's cream, answers in the display face. */
+      .calc { background: var(--paper); padding: clamp(1.2rem, 3vw, 2rem); display: flex; flex-direction: column; gap: 1.1rem; margin: 0; }
+      .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 1rem; }
+      .field { display: flex; flex-direction: column; justify-content: flex-end; gap: .35rem; font-size: .94rem; color: var(--soft); }
       .field[hidden] { display: none; }
       input, select {
-        font: inherit; font-size: 1rem; color: var(--cream); background: var(--ground);
-        border: 1px solid var(--ring); border-radius: 2px; padding: .5rem .6rem; width: 100%; min-width: 0;
+        font: inherit; font-size: 1.0625rem; color: var(--ink); background: #fff;
+        border: 1px solid #7d8279; border-radius: 4px; padding: .6rem .7rem; width: 100%; min-width: 0; min-height: 2.9rem;
       }
-      input:focus, select:focus { border-color: var(--gold); outline: none; }
-      .modes { border: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; }
-      .modes legend { padding: 0; margin-bottom: .4rem; font-size: .76rem; color: var(--muted); }
-      .modes label { display: flex; align-items: center; gap: .45rem; font-size: .95rem; }
-      .modes input { width: auto; accent-color: var(--gold); }
-      .hint { color: var(--dim); font-size: .82rem; }
+      .modes { border: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; }
+      .modes legend { padding: 0; margin-bottom: .4rem; font-size: .94rem; color: var(--soft); }
+      .modes label { display: flex; align-items: center; gap: .55rem; min-height: 2.75rem; }
+      .modes input { width: 1.2rem; height: 1.2rem; min-height: 0; accent-color: var(--soft); }
+      .hint { color: var(--quiet); font-size: .94rem; }
       .chips { display: flex; flex-direction: column; gap: .6rem; }
       .chip-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: .8rem; }
       .card { display: flex; flex-direction: column; gap: .8rem; }
-      .card-head { color: var(--muted); }
-      .warn { color: var(--gold); }
-      .out { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .9rem; }
-      .out div { display: flex; flex-direction: column; gap: .15rem; }
-      .out .k { font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); }
-      .out .v { font-family: var(--serif); font-size: 1.55rem; color: var(--gold); font-variant-numeric: tabular-nums; line-height: 1.2; }
-      .out .s { font-size: .78rem; color: var(--dim); }
+      .card-head { color: var(--soft); }
+      .warn { color: #8c2f24; font-weight: 600; }
+      .out { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 1.1rem; border-top: 3px solid var(--ink); padding-top: 1rem; }
+      .out div { display: flex; flex-direction: column; gap: .1rem; }
+      .out .k { font-size: .94rem; color: var(--soft); }
+      .out .v { font: 600 2.1rem/1.15 var(--serif); font-variant-numeric: tabular-nums; }
+      .out .s { font-size: .94rem; color: var(--quiet); }
       .button {
-        font: inherit; font-size: .9rem; color: var(--ground); background: var(--gold);
-        border: none; border-radius: 2px; padding: .6rem 1rem; cursor: pointer;
+        font: inherit; font-weight: 600; color: #f6f3ea; background: var(--ink);
+        border: none; border-radius: 4px; padding: .7rem 1.4rem; min-height: 2.9rem; cursor: pointer;
       }
+      .button:hover { background: var(--soft); }
       /* The chip card prints on its own, dark ink on white paper. */
       @media print {
         body { background: #fff; color: #000; }
@@ -230,19 +240,30 @@
     </style>
   </head>
   <body>
-    <div class="wrap">
-      <div class="top">
-        <svg class="mark" viewBox="0 0 200 200" role="img" aria-label="Three nested triangles sharing a baseline">
-          <g fill="none" stroke-linejoin="round" stroke-linecap="round">
-            <path d="M100 125 L100 163" stroke="#c9a86a" stroke-width="8" />
-            <path d="M34 125 L166 125 L100 37 Z" stroke="#9aae80" stroke-width="6" />
-            <path d="M56 125 L100 66 L144 125" stroke="#75886a" stroke-width="6" />
-            <path d="M78 125 L100 96 L122 125" stroke="#55665e" stroke-width="6" />
-          </g>
-        </svg>
-        <a href="/">Log &middot; Learn, Observe, Ground</a>
+    <div class="bar">
+      <div class="in">
+        <a class="logo" href="/">
+          <svg class="mark" viewBox="24 27 152 146" aria-hidden="true">
+            <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="8">
+              <path d="M100 125 L100 163" stroke="#94702e" />
+              <path d="M56 125 L100 66 L144 125" stroke="#94702e" />
+              <path d="M78 125 L100 96 L122 125" stroke="#7f8e76" />
+              <path d="M34 125 L166 125 L100 37 Z" stroke="#3d4a44" />
+            </g>
+          </svg>
+          Log
+        </a>
+        <nav aria-label="Main">
+          <a href="/#guides">Guides</a>
+          <a href="/#home-games">Home games</a>
+          <a href="/blog/">Blog</a>
+          <a class="get" href="/app/">Get the log</a>
+        </nav>
       </div>
+    </div>
 
+    <main>
+    <div class="wrap">
       <header>
         <p class="eyebrow">Observe</p>
         <h1>bb/100 and hourly rate, explained</h1>
@@ -454,9 +475,18 @@
         </div>
       </section>
 
+    </div>
+    </main>
 
-      <footer>
-        <nav>
+    <svg class="river" viewBox="0 0 1440 440" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 322L60 278L120 257L180 240L240 225L300 211L360 198L420 186L480 174L540 162L600 151L660 141L720 130L780 120L840 110L900 100L960 91L1020 81L1080 72L1140 62L1200 53L1260 44L1320 35L1380 27L1440 18L1440 402L1380 403L1320 403L1260 404L1200 404L1140 404L1080 404L1020 404L960 404L900 404L840 403L780 403L720 402L660 401L600 399L540 398L480 396L420 393L360 390L300 386L240 382L180 376L120 368L60 357L0 322Z" fill="#3d4a44" />
+      <path d="M0 322L60 288L120 272L180 258L240 245L300 234L360 223L420 213L480 203L540 193L600 184L660 174L720 166L780 157L840 148L900 140L960 131L1020 123L1080 115L1140 107L1200 99L1260 91L1320 83L1380 76L1440 68L1440 352L1380 354L1320 355L1260 357L1200 358L1140 360L1080 361L1020 362L960 363L900 364L840 365L780 366L720 366L660 367L600 367L540 367L480 367L420 366L360 365L300 364L240 361L180 358L120 354L60 346L0 322Z" fill="#4a5a4b" />
+      <path d="M0 322L60 297L120 284L180 273L240 263L300 254L360 245L420 236L480 228L540 220L600 212L660 204L720 197L780 189L840 182L900 175L960 167L1020 160L1080 153L1140 146L1200 139L1260 132L1320 126L1380 119L1440 112L1440 308L1380 311L1320 313L1260 316L1200 318L1140 321L1080 323L1020 325L960 327L900 329L840 332L780 333L720 335L660 337L600 339L540 340L480 341L420 342L360 343L300 343L240 343L180 343L120 341L60 337L0 322Z" fill="#5b6c52" />
+      <path d="M0 322L60 307L120 299L180 291L240 283L300 276L360 270L420 263L480 256L540 250L600 244L660 237L720 231L780 225L840 219L900 213L960 207L1020 201L1080 196L1140 190L1200 184L1260 178L1320 172L1380 167L1440 161L1440 259L1380 263L1320 266L1260 270L1200 273L1140 277L1080 280L1020 284L960 287L900 291L840 294L780 297L720 301L660 304L600 307L540 310L480 313L420 316L360 319L300 321L240 323L180 325L120 327L60 327L0 322Z" fill="#677a5d" />
+    </svg>
+    <footer class="foot">
+      <div class="in">
+        <nav aria-label="Footer">
           <a href="/">The three apps</a>
           <a href="/running-bad">Running bad or playing bad</a>
           <a href="/bankroll">How big a bankroll</a>
@@ -482,8 +512,8 @@
           answers in any language, and is not a phone call.
         </p>
         <p class="credit">Built by <a href="https://lunarwebstudio.com/">Lunar Web Studio</a></p>
-      </footer>
-    </div>
+      </div>
+    </footer>
     <script>
       (function () {
 function winRate(profit, bigBlind, hours, hands, sd) {

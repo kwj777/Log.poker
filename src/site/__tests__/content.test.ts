@@ -219,11 +219,14 @@ describe('every guide is a page this site can serve', () => {
     execFileSync('node', ['scripts/build-content.mjs', '--check'], { cwd: ROOT });
   });
 
-  it.each(SLUGS)('%s renders with nothing fetched, not even a font', (slug) => {
+  it.each(SLUGS)('%s paints without waiting for anything, and asks no third party for a font', (slug) => {
     const page = pages[slug];
     expect(page).not.toMatch(/<script[^>]+\ssrc=/i);
     expect(page).not.toMatch(/<link[^>]+stylesheet/i);
     expect(page).not.toMatch(/@import|fonts\.(googleapis|gstatic)\.com/i);
+    // The two faces are this origin's own, and both swap in.
+    expect(page).not.toMatch(/url\(["']?(https?:)?\/\//i);
+    expect(page.match(/font-display: swap/g)).toHaveLength(2);
   });
 
   it.each(SLUGS)('%s has exactly one h1, a title and a description', (slug) => {

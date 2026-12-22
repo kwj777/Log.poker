@@ -207,7 +207,7 @@ the build.
 
 | | |
 |---|---|
-| `/` | `public/home.html`, renamed to `index.html` at build time. Static, no bundle, no external request of any kind. |
+| `/` | `public/home.html`, renamed to `index.html` at build time. Static, no bundle, nothing fetched from a third party. |
 | `/app` | Log. The whole Expo export, moved wholesale into `dist/app`. |
 | `/running-bad`, `/bankroll`, `/pot-odds`, `/tilt`, `/win-rate`, `/buy-in`, `/chip-values`, `/home-game`, `/spreadsheet`, `/gambling-log`, `/poker-tracker-vs-spreadsheet` | The guides. See [The guides](#the-guides). |
 | `/about` | Who builds Log and how it is paid for; every byline links here. Generated with the guides. |
@@ -339,8 +339,9 @@ Three things are worth knowing before changing any of it:
 - **The blog is generated after the export has been moved under `/app`.**
   Generated before, the move loop would sweep every page of it under `/app`
   with the bundle and `/blog` would 404 with nothing erroring.
-- **The pages fetch nothing.** No bundle, no stylesheet, no font: the same
-  promise `public/home.html` makes, and asserted the same way.
+- **The pages wait for nothing.** No bundle, no stylesheet, no third party: the
+  same promise `public/home.html` makes, and asserted the same way. The two
+  typefaces come from `/fonts` and swap in when they arrive.
 - **Share cards are drawn ahead of time, not by the site build.** Nothing an
   unfurl shows can be an SVG, so `scripts/build-og.mjs` draws a 1200x630 PNG
   per post into `public/og` and commits it. `build-blog.mjs` only points
@@ -540,9 +541,14 @@ npm run build:content -- --check # fail if any committed page is out of date
 
 `scripts/build-content.mjs` holds the copy, and the reason it exists is the
 same reason the icon script does. The pages share a head, a mark, a nav,
-a footer and about a hundred lines of CSS, and every page here paints with no
-external request of any kind, not even a font, so that CSS has to be inline on
-each of them. Ten copies of it is ten chances to change nine.
+a footer and about a hundred lines of CSS, and every page here paints before
+anything else has been fetched, so that CSS has to be inline on each of them.
+Ten copies of it is ten chances to change nine.
+
+**The look is `scripts/site-style.mjs`**: the two typefaces, the colors, the bar,
+the river and the footer, shared by the guides, the blog and the hand-written
+`home.html` and `404.html`. In those two it sits between marker comments, so
+edit the module and run `npm run build:content`, never the block itself.
 
 **Every number in every table is computed, never typed.** A poker page that
 gets its own arithmetic wrong is worse than no page.

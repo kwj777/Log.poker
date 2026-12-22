@@ -12,7 +12,7 @@
  *
  * The quiet failures it is here to catch are the ones a type check and a
  * render both miss: a post that stops being reachable because the front door
- * lost its link, a page that starts fetching a font, a blog that generates
+ * lost its link, a page that starts waiting on a font, a blog that generates
  * before the export is moved and so is buried under /app.
  */
 import { execFileSync } from 'node:child_process';
@@ -21,7 +21,6 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { FAMILY_LINKS } from '../../config';
-import { colors } from '../../theme';
 
 const ROOT = join(__dirname, '..', '..', '..');
 const SCRIPT = join(ROOT, 'scripts', 'build-blog.mjs');
@@ -130,21 +129,28 @@ describe('what a post becomes', () => {
     expect(index).toContain('<img src="/badges/google-play.svg"');
   });
 
-  it('renders with nothing fetched, not even a font', () => {
+  it('paints without waiting for anything, and asks no third party for a font', () => {
     // The same promise the front door makes, for the same reason: this is read
     // in a card room, on one bar of signal, on somebody else's phone.
     for (const page of [index, ...published.map((slug) => readFileSync(join(site, 'blog', slug, 'index.html'), 'utf8'))]) {
       expect(page).not.toMatch(/<script[^>]+\ssrc=/i);
       expect(page).not.toMatch(/<link[^>]+stylesheet/i);
       expect(page).not.toMatch(/@import|fonts\.(googleapis|gstatic)\.com/i);
+      // The two faces are this origin's own, and both swap in.
+      expect(page).not.toMatch(/url\(["']?(https?:)?\/\//i);
+      expect(page.match(/font-display: swap/g)).toHaveLength(2);
     }
   });
 
-  it('is the family, not a page that happens to be dark', () => {
-    // The palette is the app's own, so the blog cannot drift off-brand quietly.
-    expect(index).toContain(`--ground: ${colors.background};`);
-    expect(index).toContain(`--gold: ${colors.accent};`);
-    expect(index).toContain(`--cream: ${colors.text};`);
+  it('stands on the cream tile, the same one as the front door', () => {
+    // The websites stand on their icon's tile (BRAND.md), so the blog cannot
+    // drift away from the front door, or from the icon, quietly.
+    const tile = /\| \*\*Log\*\* \| Cream `(#[0-9a-f]{6})`/.exec(read('BRAND.md'))?.[1];
+    expect(tile).toBeDefined();
+    for (const page of [index, read('public', 'home.html')]) {
+      expect(page).toContain(`--ground: ${tile};`);
+      expect(page).toContain(`<meta name="theme-color" content="${tile}" />`);
+    }
   });
 
   it('draws its figures from the spec they are checked in with', () => {

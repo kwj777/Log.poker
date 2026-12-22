@@ -76,10 +76,13 @@ describe('the front door', () => {
     expect(buildScript).toContain("const HOME = 'home.html';");
   });
 
-  it('renders with nothing fetched, not even a font', () => {
+  it('paints without waiting for anything, and asks no third party for a font', () => {
     expect(home).not.toMatch(/<script[^>]+\ssrc=/i);
     expect(home).not.toMatch(/<link[^>]+stylesheet/i);
     expect(home).not.toMatch(/@import|fonts\.(googleapis|gstatic)\.com/i);
+    // The two faces are this origin's own, and both swap in.
+    expect(home).not.toMatch(/url\(["']?(https?:)?\/\//i);
+    expect(home.match(/font-display: swap/g)).toHaveLength(2);
   });
 
   it('names the three apps, in L, O, G order', () => {

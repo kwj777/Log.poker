@@ -30,7 +30,7 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync, rmSync } from 'node
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { BLOG, HANDOFFS, SITE, TAGLINE, TITLE, feedDate, longDate, readPosts } from './posts.mjs';
+import { AUTHOR, BLOG, HANDOFFS, SITE, TAGLINE, TITLE, feedDate, longDate, readPosts } from './posts.mjs';
 import { APP_STORE_BANNER, GUIDES, STORE_BADGES, TOP } from './pages.mjs';
 import { BAR, FONT_LINKS, RIVER, SHARED, THEME } from './site-style.mjs';
 
@@ -222,7 +222,8 @@ const STYLE = `${SHARED}
       .lede { margin: 0; max-width: 44rem; color: var(--soft); font-size: clamp(1.15rem, 1.7vw, 1.3rem); line-height: 1.5; }
       p { margin: 1.1rem 0 0; }
       .masthead, article header { display: flex; flex-direction: column; gap: 1.2rem; }
-      time { color: var(--quiet); font-size: .94rem; }
+      time, .byline { color: var(--quiet); font-size: .94rem; }
+      .byline { margin: 0; }
       .posts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr)); gap: 0 clamp(2rem, 5vw, 4.5rem); }
       .posts a { display: flex; flex-direction: column; gap: .4rem; height: 100%; border-top: 1px solid var(--rule); padding: 1rem 0 1.4rem; text-decoration: none; color: inherit; }
       .posts .name {
@@ -503,6 +504,7 @@ ${head({
       url: post.url,
       inLanguage: 'en',
       isPartOf: { '@type': 'Blog', name: TITLE, url: BLOG },
+      author: AUTHOR,
       publisher: { '@type': 'Organization', name: 'Log', url: SITE },
     }),
 })}
@@ -516,6 +518,7 @@ ${head({
           <time datetime="${post.date}">${longDate(post.date)}</time>
           <h1>${escapeHtml(post.title)}</h1>
           <p class="lede">${escapeHtml(post.description)}</p>
+          <p class="byline">By <a href="/about">Kevin</a>, who builds Log</p>
         </header>
         <div class="body">
         ${post.body}

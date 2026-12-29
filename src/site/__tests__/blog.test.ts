@@ -236,6 +236,14 @@ describe('the share card', () => {
     expect(index).toContain('<meta property="og:image" content="https://log.poker/og/blog.png" />');
   });
 
+  it('names who wrote each post, on the page and in its data', () => {
+    const out = build(fixture({ '2026-01-02-signed.md': post('A post with a byline.') }));
+    const page = readFileSync(join(out, 'blog', 'signed', 'index.html'), 'utf8');
+    expect(page).toContain('<p class="byline">By <a href="/about">Kevin</a>, who builds Log</p>');
+    const data = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(page);
+    expect(JSON.parse(data?.[1] ?? '{}').author).toMatchObject({ '@type': 'Person', name: 'Kevin', url: 'https://log.poker/about' });
+  });
+
   it('falls back to the app icon for a post that has none yet', () => {
     // The honest failure: the right brand in the wrong shape, rather than an
     // unfurl with a hole in it, and never a build that refuses to publish.

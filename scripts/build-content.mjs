@@ -46,6 +46,7 @@ import { SHEET_EXAMPLE, SHEET_FILES, SHEET_HEADERS, csv, spreadsheet } from './g
 import { trackerVsSpreadsheet } from './guides/tracker-vs-spreadsheet.mjs';
 import { winRatePage } from './guides/win-rate.mjs';
 import { APP_STORE_BANNER, APP_STORE_URL, GUIDES, GUIDE_CARDS, HOME_CARD, PLAY_URL } from './pages.mjs';
+import { AUTHOR } from './posts.mjs';
 import { BAR, FONT_LINKS, RIVER, SHARED, THEME, withShared } from './site-style.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -293,21 +294,6 @@ const HELPLINE = `<p>
  * from. The same words as the blog's footer and the hand-written pages.
  */
 const CREDIT = `<p class="credit">Built by <a href="https://lunarwebstudio.com/">Lunar Web Studio</a></p>`;
-
-/**
- * Who writes these pages, named the way Lunar Web Studio's own about page
- * names him: Kevin, who builds the studio's apps. `/about` says the rest.
- *
- * A byline is a claim like any other on these pages, so it names a real person
- * and links to a page that says who he is, rather than a pen name or "the Log
- * team", which is one person.
- */
-const AUTHOR = {
-  '@type': 'Person',
-  name: 'Kevin',
-  url: `${SITE}/about`,
-  worksFor: { '@type': 'Organization', name: 'Lunar Web Studio', url: 'https://lunarwebstudio.com/' },
-};
 
 const MONTHS = [
   'January', 'February', 'March', 'April', 'May', 'June',

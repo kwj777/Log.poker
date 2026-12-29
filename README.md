@@ -1205,7 +1205,7 @@ errors are asserted once, so a bug cannot reproduce on only one platform.
 
 ```
 Test Suites: 121 passed
-Tests:       2699 passed
+Tests:       2700 passed
 
   dexieRepository       153   the IndexedDB path, against real IndexedDB
   sqlRepository         150   the SQLite path, against real SQLite
@@ -1222,7 +1222,7 @@ Tests:       2699 passed
   guides                 56   the calculators, the spreadsheet import, the SEO links
   copy                   54   what the sign-in and the sync are allowed to say
   verify                 54   checking a token, and every way past it that must not work
-  blog                   49   the post grammar, the share cards, and what it refuses
+  blog                   50   the post grammar, the share cards, and what it refuses
   endpoint               49   the sync endpoint, end to end
   values                 47   money, dates, durations, stakes, formats, counts
   variance               46   win rate, σ, confidence bands, verdicts

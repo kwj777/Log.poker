@@ -87,7 +87,7 @@ export const winRatePage = {
   title: 'Poker Win Rate: bb/100 and Hourly Rate, Explained',
   description:
     'How to calculate bb/100 and your hourly rate, a free poker win rate calculator, honest ranges for live players, and how many hours it takes before the number means anything.',
-  updated: '2026-12-21',
+  updated: '2026-12-29',
   script: SCRIPT,
   answer: `Your win rate is profit divided by how much you played, in big blinds
           so stakes compare. bb/100 is profit &divide; big blind &divide; hands

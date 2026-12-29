@@ -108,6 +108,11 @@
       @media (max-width: 30rem) {
         .bar nav { gap: 0 1.15rem; font-size: 1rem; }
       }
+      .related { max-width: 44rem; display: block; }
+      .related h2 { margin: 0; font: 600 clamp(1.4rem, 2.2vw, 1.75rem)/1.15 var(--serif); }
+      .related ul { list-style: none; margin: .8rem 0 0; padding: 0; display: block; }
+      .related li { border-top: 1px solid var(--rule); }
+      .related li a { display: block; padding: .7rem 0; font-weight: 600; }
       main { padding: clamp(1.75rem, 4.5vw, 4rem) var(--side) clamp(3rem, 7vw, 5.5rem); }
       .wrap { max-width: 77.5rem; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(2.5rem, 5vw, 4rem); }
       .wrap > * { max-width: 44rem; width: 100%; }
@@ -152,7 +157,7 @@
       /* A table of sentences fits a phone instead of scrolling: the comparison. */
       table.fit { min-width: 0; }
       table.fit td:first-child { white-space: normal; }
-      table.fit th { text-align: left; }
+      table.fit th { text-align: left; white-space: normal; vertical-align: bottom; }
       @media (max-width: 30rem) { table { font-size: .94rem; } th, td { padding: .6rem .5rem; } }
       .byline { margin: 1.1rem 0 0; color: var(--quiet); font-size: .94rem; }
       .answer { border-top: 3px solid var(--ink); padding-top: 1.1rem; font: 600 clamp(1.3rem, 2vw, 1.6rem)/1.35 var(--serif); }

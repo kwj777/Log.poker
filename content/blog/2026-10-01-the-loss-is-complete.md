@@ -4,6 +4,7 @@ description: A stop loss does not change the odds of a single hand, and it is st
 searchTitle: Does a stop loss work in poker? How to set one and keep it
 searchDescription: A stop loss doesn't change the odds of any hand, and it's still the best decision I make all night. Why it works, how I pick the number, and how to leave.
 next: untilt
+updated: 2026-12-29
 ---
 
 There is a moment in a losing session when you reach for your wallet and the thought arrives fully formed: *one more buy-in and I can get it back.*

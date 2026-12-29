@@ -4,6 +4,7 @@ description: I limped the button with 7♠8♠ at $1/$2 instead of raising, flop
 searchTitle: Should you limp the button? The $2 limp that cost me $400
 searchDescription: Limping the button with 7♠8♠ at $1/$2 instead of raising let four more players in. What a raise does before the flop, with the numbers.
 next: tiltproof
+updated: 2026-12-29
 ---
 
 I saved two dollars.

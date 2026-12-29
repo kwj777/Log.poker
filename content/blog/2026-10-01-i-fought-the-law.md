@@ -4,6 +4,7 @@ description: After the best night I had had in months, I went back the next day 
 searchTitle: Regression to the mean in poker, the day after a big win
 searchDescription: After my best night in months I went back to play my normal game. Why a big win is mostly variance, and what an ordinary day does to your average.
 next: untilt
+updated: 2026-12-29
 ---
 
 I had one of those days. Every pair held, every draw got there, and every close spot went my way. I drove home doing the arithmetic on my hourly rate in my head and liking every version of it.

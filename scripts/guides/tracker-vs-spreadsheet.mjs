@@ -47,7 +47,7 @@ export const trackerVsSpreadsheet = {
   title: 'Poker Tracker App vs Spreadsheet: Which Should You Use?',
   description:
     'A poker session tracker app or a spreadsheet? What each one does for a live or home game player, side by side, what to look for in a tracker, and when a free spreadsheet is enough.',
-  updated: '2026-12-21',
+  updated: '2026-12-29',
   answer: `For totals and an hourly rate, a spreadsheet is enough. A tracker app
           is better once you want to log at the table in seconds, keep hands, or
           know whether a downswing is ordinary for your numbers. Log does all

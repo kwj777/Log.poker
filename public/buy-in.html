@@ -8,8 +8,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Poker Buy-In: How Much to Buy In for at 1/2, 1/3 and Home Games</title>
-    <meta name="description" content="Minimum and maximum buy-ins at 1/2, 1/3 and 2/5, how rebuys and top-ups work, and what one buy-in means for your bankroll. In big blinds, with the arithmetic shown." />
+    <title>How Much to Buy In at 1/2 and 1/3 Poker: Min and Max</title>
+    <meta name="description" content="At 1/2, buy in for $200: many rooms take $100 to $300. At 1/3, buy in for $300, with $100 to $500 common. A quick table for 1/2 to 5/10, plus rebuys and bankroll." />
     <link rel="canonical" href="https://log.poker/buy-in" />
     <meta name="theme-color" content="#e8e4da" />
     <meta name="color-scheme" content="light" />
@@ -20,8 +20,8 @@
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Log" />
-    <meta property="og:title" content="Poker Buy-In: How Much to Buy In for at 1/2, 1/3 and Home Games" />
-    <meta property="og:description" content="Minimum and maximum buy-ins at 1/2, 1/3 and 2/5, how rebuys and top-ups work, and what one buy-in means for your bankroll. In big blinds, with the arithmetic shown." />
+    <meta property="og:title" content="How Much to Buy In at 1/2 and 1/3 Poker: Min and Max" />
+    <meta property="og:description" content="At 1/2, buy in for $200: many rooms take $100 to $300. At 1/3, buy in for $300, with $100 to $500 common. A quick table for 1/2 to 5/10, plus rebuys and bankroll." />
     <meta property="og:url" content="https://log.poker/buy-in" />
     <meta property="og:image" content="https://log.poker/og/buy-in.png" />
     <meta property="og:image:width" content="1200" />
@@ -32,10 +32,10 @@
       {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": "Poker Buy-In: How Much to Buy In for at 1/2, 1/3 and Home Games",
-        "description": "Minimum and maximum buy-ins at 1/2, 1/3 and 2/5, how rebuys and top-ups work, and what one buy-in means for your bankroll. In big blinds, with the arithmetic shown.",
+        "headline": "How Much to Buy In at 1/2 and 1/3 Poker: Min and Max",
+        "description": "At 1/2, buy in for $200: many rooms take $100 to $300. At 1/3, buy in for $300, with $100 to $500 common. A quick table for 1/2 to 5/10, plus rebuys and bankroll.",
         "url": "https://log.poker/buy-in",
-        "dateModified": "2026-12-21",
+        "dateModified": "2026-12-29",
         "inLanguage": "en",
         "isAccessibleForFree": true,
         "author": {
@@ -118,6 +118,11 @@
       @media (max-width: 30rem) {
         .bar nav { gap: 0 1.15rem; font-size: 1rem; }
       }
+      .related { max-width: 44rem; display: block; }
+      .related h2 { margin: 0; font: 600 clamp(1.4rem, 2.2vw, 1.75rem)/1.15 var(--serif); }
+      .related ul { list-style: none; margin: .8rem 0 0; padding: 0; display: block; }
+      .related li { border-top: 1px solid var(--rule); }
+      .related li a { display: block; padding: .7rem 0; font-weight: 600; }
       main { padding: clamp(1.75rem, 4.5vw, 4rem) var(--side) clamp(3rem, 7vw, 5.5rem); }
       .wrap { max-width: 77.5rem; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(2.5rem, 5vw, 4rem); }
       .wrap > * { max-width: 44rem; width: 100%; }
@@ -162,7 +167,7 @@
       /* A table of sentences fits a phone instead of scrolling: the comparison. */
       table.fit { min-width: 0; }
       table.fit td:first-child { white-space: normal; }
-      table.fit th { text-align: left; }
+      table.fit th { text-align: left; white-space: normal; vertical-align: bottom; }
       @media (max-width: 30rem) { table { font-size: .94rem; } th, td { padding: .6rem .5rem; } }
       .byline { margin: 1.1rem 0 0; color: var(--quiet); font-size: .94rem; }
       .answer { border-top: 3px solid var(--ink); padding-top: 1.1rem; font: 600 clamp(1.3rem, 2vw, 1.6rem)/1.35 var(--serif); }
@@ -234,20 +239,65 @@
     <div class="wrap">
       <header>
         <p class="eyebrow">Observe</p>
-        <h1>How much to buy in for</h1>
+        <h1>How much to buy in at 1/2 and 1/3 poker</h1>
         <p class="lede">
-          The short answer for a cash game: a hundred big blinds, or the table
-          maximum if it is less. The longer answer is about what the rest of
-          the table has, what you can afford to lose twenty times, and the
-          difference between a rebuy and a top-up.
+          The usual minimum and maximum, a sensible buy-in for each stake, and
+          the difference between a rebuy and a top-up.
         </p>
-        <p class="byline">By <a href="/about">Kevin</a>, who builds Log &middot; Last updated <time datetime="2026-12-21">21 December 2026</time></p>
+        <p class="byline">By <a href="/about">Kevin</a>, who builds Log &middot; Last updated <time datetime="2026-12-29">29 December 2026</time></p>
       </header>
 
       <p class="answer">In a no limit cash game, buy in for a hundred big blinds, or the table
           maximum if that is less: $200 at 1/2, $300 at 1/3 and $500 at 2/5. Do
           it only if that is no more than one twentieth of your bankroll. A short
           stack is a different game, not a safer one.</p>
+
+      <section>
+        <h2>What is the usual buy-in at 1/2, 1/3 and 2/5?</h2>
+        <div class="scroll">
+          <table class="fit" aria-describedby="quick-note">
+            <thead>
+              <tr>
+                <th scope="col">Stakes</th>
+                <th scope="col">Typical minimum</th>
+                <th scope="col">Typical maximum</th>
+                <th scope="col">Sensible buy-in</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1/2</td>
+                <td class="text">$100</td>
+                <td class="text">$200 to $300</td>
+                <td class="text lit">$200</td>
+              </tr>
+              <tr>
+                <td>1/3</td>
+                <td class="text">$100</td>
+                <td class="text">$300 to $500</td>
+                <td class="text lit">$300</td>
+              </tr>
+              <tr>
+                <td>2/5</td>
+                <td class="text">$200</td>
+                <td class="text">$500 to $1,000</td>
+                <td class="text lit">$500</td>
+              </tr>
+              <tr>
+                <td>5/10</td>
+                <td class="text">$500</td>
+                <td class="text">$1,000 to no maximum</td>
+                <td class="text lit">$1,000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="caption" id="quick-note">
+          No limit cash games. The minimum and maximum are what many US card
+          rooms post, and each room sets its own, so check before you sit. The
+          sensible buy-in is a hundred big blinds.
+        </p>
+      </section>
 
       <section>
         <h2>How much is a buy-in in big blinds?</h2>
@@ -311,7 +361,7 @@
         <p>
           Every card room sets its own, and they are posted at the podium or on
           the room's own page. As a pattern, many 1/2 no limit games run from
-          about 40 to 150 big blinds, which is $100 to $300, and 1/3 games
+          about 50 to 150 big blinds, which is $100 to $300, and 1/3 games
           commonly allow $100 to $300 or $500. Some rooms cap 1/3 lower, some
           let it play uncapped. Ask the floor before you sit, not after.
         </p>
@@ -398,6 +448,17 @@
           <p>Log adds every rebuy and top-up to the session as it happens, so the result you see at the end is the real one. A session takes under ten seconds. Free, offline and with no account.</p>
           <p><a href="/app/">log.poker/app</a></p>
         </div>
+      </section>
+
+      <section class="related" aria-label="Keep reading">
+        <h2>Keep reading</h2>
+        <ul>
+          <li><a href="/bankroll">How big a bankroll</a></li>
+          <li><a href="/chip-values">Poker chip values</a></li>
+          <li><a href="/win-rate">bb/100 and hourly rate</a></li>
+          <li><a href="/blog/the-loss-is-complete/">Does a stop loss work in poker? How to set one and keep it</a></li>
+          <li><a href="/blog/the-2-dollar-limp-that-cost-400/">Should you limp the button? The $2 limp that cost me $400</a></li>
+        </ul>
       </section>
 
     </div>

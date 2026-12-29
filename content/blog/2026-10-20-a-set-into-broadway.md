@@ -4,6 +4,7 @@ description: Queens against ace king on a queen, jack, ten flop. He bet $200, I 
 searchTitle: Set vs a flopped straight: how rare is it, and can you fold?
 searchDescription: Queens against ace-king on a queen-jack-ten flop. How rare a set into a flopped straight is, why I wasn't drawing dead, and what to take from it.
 next: untilt
+updated: 2026-12-29
 ---
 
 I looked down at two queens. One player had ace king. The flop came queen, jack, ten.

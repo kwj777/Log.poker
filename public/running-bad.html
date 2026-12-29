@@ -35,7 +35,7 @@
         "headline": "Poker Downswing: Running Bad or Playing Bad?",
         "description": "A winning poker player is behind after 100 hours about one time in six. The arithmetic that says whether a poker downswing is ordinary, and what it takes to know your own numbers.",
         "url": "https://log.poker/running-bad",
-        "dateModified": "2026-12-21",
+        "dateModified": "2026-12-29",
         "inLanguage": "en",
         "isAccessibleForFree": true,
         "author": {
@@ -118,6 +118,11 @@
       @media (max-width: 30rem) {
         .bar nav { gap: 0 1.15rem; font-size: 1rem; }
       }
+      .related { max-width: 44rem; display: block; }
+      .related h2 { margin: 0; font: 600 clamp(1.4rem, 2.2vw, 1.75rem)/1.15 var(--serif); }
+      .related ul { list-style: none; margin: .8rem 0 0; padding: 0; display: block; }
+      .related li { border-top: 1px solid var(--rule); }
+      .related li a { display: block; padding: .7rem 0; font-weight: 600; }
       main { padding: clamp(1.75rem, 4.5vw, 4rem) var(--side) clamp(3rem, 7vw, 5.5rem); }
       .wrap { max-width: 77.5rem; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(2.5rem, 5vw, 4rem); }
       .wrap > * { max-width: 44rem; width: 100%; }
@@ -162,7 +167,7 @@
       /* A table of sentences fits a phone instead of scrolling: the comparison. */
       table.fit { min-width: 0; }
       table.fit td:first-child { white-space: normal; }
-      table.fit th { text-align: left; }
+      table.fit th { text-align: left; white-space: normal; vertical-align: bottom; }
       @media (max-width: 30rem) { table { font-size: .94rem; } th, td { padding: .6rem .5rem; } }
       .byline { margin: 1.1rem 0 0; color: var(--quiet); font-size: .94rem; }
       .answer { border-top: 3px solid var(--ink); padding-top: 1.1rem; font: 600 clamp(1.3rem, 2vw, 1.6rem)/1.35 var(--serif); }
@@ -241,7 +246,7 @@
           this is ordinary for a player with your win rate and your swings.
           For most rough stretches, it is.
         </p>
-        <p class="byline">By <a href="/about">Kevin</a>, who builds Log &middot; Last updated <time datetime="2026-12-21">21 December 2026</time></p>
+        <p class="byline">By <a href="/about">Kevin</a>, who builds Log &middot; Last updated <time datetime="2026-12-29">29 December 2026</time></p>
       </header>
 
       <p class="answer">Most of the time, running bad. A live winner at 5 big blinds an hour
@@ -409,6 +414,17 @@
           <p>Log estimates both numbers from your own completed sessions, draws the band around your real curve, and answers the question at the top of this page in a sentence. A session takes under ten seconds to record. All of it is free, it works offline, and it needs no account: nothing you log leaves your device unless you sign in to carry it to another one.</p>
           <p><a href="/app/">log.poker/app</a></p>
         </div>
+      </section>
+
+      <section class="related" aria-label="Keep reading">
+        <h2>Keep reading</h2>
+        <ul>
+          <li><a href="/win-rate">bb/100 and hourly rate</a></li>
+          <li><a href="/bankroll">How big a bankroll</a></li>
+          <li><a href="/tilt">Tilt</a></li>
+          <li><a href="/blog/i-fought-the-law/">Regression to the mean in poker, the day after a big win</a></li>
+          <li><a href="/blog/three-coolers-and-a-fold/">Three coolers in one session, and the fold that was on me</a></li>
+        </ul>
       </section>
 
     </div>

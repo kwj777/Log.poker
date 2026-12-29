@@ -2,9 +2,11 @@
  * /buy-in: how much to sit down with, at 1/2, 1/3 and a home game.
  *
  * Room limits are the one thing on this page that is not arithmetic, and they
- * differ from room to room, so the page says what is common and where to find
- * the rule rather than printing one room's sign as if it were everyone's. The
- * table is big blinds, which are the same everywhere.
+ * differ from room to room, so the quick answer at the top gives the range that
+ * is common and says to check the room's own. It was read off card rooms'
+ * published lists on 2026-12-29 (Turning Stone, The Orleans, Inn of the
+ * Mountain Gods, and directory entries for a handful more). The second table is
+ * big blinds, which are the same everywhere.
  */
 import { dollars, next } from './kit.mjs';
 
@@ -26,26 +28,69 @@ export const BUY_IN_ROWS = STAKES.map(([sb, bb]) => ({
   roll: 30 * 100 * bb,
 }));
 
+/**
+ * What rooms commonly post, in dollars. `max` is a pair because it is where
+ * rooms differ most, and null is a game with no maximum. The sensible buy-in
+ * is not typed: it is the hundred big blinds the short answer gives.
+ */
+const ROOMS = {
+  '1/2': { min: 100, max: [200, 300] },
+  '1/3': { min: 100, max: [300, 500] },
+  '2/5': { min: 200, max: [500, 1000] },
+  '5/10': { min: 500, max: [1000, null] },
+};
+
+const maximum = ([low, high]) => `${dollars(low)} to ${high === null ? 'no maximum' : dollars(high)}`;
+
 export const buyIn = {
   slug: '/buy-in',
-  title: 'Poker Buy-In: How Much to Buy In for at 1/2, 1/3 and Home Games',
+  title: 'How Much to Buy In at 1/2 and 1/3 Poker: Min and Max',
   description:
-    'Minimum and maximum buy-ins at 1/2, 1/3 and 2/5, how rebuys and top-ups work, and what one buy-in means for your bankroll. In big blinds, with the arithmetic shown.',
-  updated: '2026-12-21',
+    'At 1/2, buy in for $200: many rooms take $100 to $300. At 1/3, buy in for $300, with $100 to $500 common. A quick table for 1/2 to 5/10, plus rebuys and bankroll.',
+  updated: '2026-12-29',
   answer: `In a no limit cash game, buy in for a hundred big blinds, or the table
           maximum if that is less: $200 at 1/2, $300 at 1/3 and $500 at 2/5. Do
           it only if that is no more than one twentieth of your bankroll. A short
           stack is a different game, not a safer one.`,
   body: `      <header>
         <p class="eyebrow">Observe</p>
-        <h1>How much to buy in for</h1>
+        <h1>How much to buy in at 1/2 and 1/3 poker</h1>
         <p class="lede">
-          The short answer for a cash game: a hundred big blinds, or the table
-          maximum if it is less. The longer answer is about what the rest of
-          the table has, what you can afford to lose twenty times, and the
-          difference between a rebuy and a top-up.
+          The usual minimum and maximum, a sensible buy-in for each stake, and
+          the difference between a rebuy and a top-up.
         </p>
       </header>
+
+      <section>
+        <h2>What is the usual buy-in at 1/2, 1/3 and 2/5?</h2>
+        <div class="scroll">
+          <table class="fit" aria-describedby="quick-note">
+            <thead>
+              <tr>
+                <th scope="col">Stakes</th>
+                <th scope="col">Typical minimum</th>
+                <th scope="col">Typical maximum</th>
+                <th scope="col">Sensible buy-in</th>
+              </tr>
+            </thead>
+            <tbody>
+${BUY_IN_ROWS.map(
+  (row) => `              <tr>
+                <td>${row.stake}</td>
+                <td class="text">${dollars(ROOMS[row.stake].min)}</td>
+                <td class="text">${maximum(ROOMS[row.stake].max)}</td>
+                <td class="text lit">${dollars(row.full)}</td>
+              </tr>`,
+).join('\n')}
+            </tbody>
+          </table>
+        </div>
+        <p class="caption" id="quick-note">
+          No limit cash games. The minimum and maximum are what many US card
+          rooms post, and each room sets its own, so check before you sit. The
+          sensible buy-in is a hundred big blinds.
+        </p>
+      </section>
 
       <section>
         <h2>How much is a buy-in in big blinds?</h2>
@@ -90,7 +135,7 @@ ${BUY_IN_ROWS.map(
         <p>
           Every card room sets its own, and they are posted at the podium or on
           the room's own page. As a pattern, many 1/2 no limit games run from
-          about 40 to 150 big blinds, which is $100 to $300, and 1/3 games
+          about 50 to 150 big blinds, which is $100 to $300, and 1/3 games
           commonly allow $100 to $300 or $500. Some rooms cap 1/3 lower, some
           let it play uncapped. Ask the floor before you sit, not after.
         </p>

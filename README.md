@@ -563,6 +563,11 @@ Each page answers its question in full before it mentions an app. A page that
 withholds the answer to make you install something is the genre this is trying
 not to be in.
 
+Every guide and every post ends on a "Keep reading" block of related guides and
+hand stories, picked in `scripts/related.mjs`. A new guide needs an entry there
+or the build stops; a new post works without one. The guides print post titles,
+by `searchTitle` where there is one, so retitling a post means running `npm run build:content` again.
+
 ### Answer-ready (2026-12-21)
 
 The same idea, written for the assistants that now read these pages before
@@ -1205,7 +1210,7 @@ errors are asserted once, so a bug cannot reproduce on only one platform.
 
 ```
 Test Suites: 121 passed
-Tests:       2699 passed
+Tests:       2703 passed
 
   dexieRepository       153   the IndexedDB path, against real IndexedDB
   sqlRepository         150   the SQLite path, against real SQLite
@@ -1219,10 +1224,10 @@ Tests:       2699 passed
   stats                  60   P/L, rebuys, duration, win rate, groupings
   syncingRepository      59   two devices and one server, no fakes in between
   answers                57   each page opens on a short answer, dates and bylines agree, FAQ data is its section
-  guides                 56   the calculators, the spreadsheet import, the SEO links
+  guides                 57   the calculators, the spreadsheet import, the SEO links
   copy                   54   what the sign-in and the sync are allowed to say
   verify                 54   checking a token, and every way past it that must not work
-  blog                   49   the post grammar, the share cards, and what it refuses
+  blog                   52   the post grammar, the share cards, and what it refuses
   endpoint               49   the sync endpoint, end to end
   values                 47   money, dates, durations, stakes, formats, counts
   variance               46   win rate, σ, confidence bands, verdicts

@@ -35,7 +35,7 @@
         "headline": "Pot odds, outs, and where the rule of 4 goes wrong",
         "description": "The rule of 2 and 4 is close enough with eight outs and badly wrong with fifteen. The exact numbers, why the rule drifts, and the condition almost nobody states out loud.",
         "url": "https://log.poker/pot-odds",
-        "dateModified": "2026-12-21",
+        "dateModified": "2026-12-29",
         "inLanguage": "en",
         "isAccessibleForFree": true,
         "author": {
@@ -118,6 +118,11 @@
       @media (max-width: 30rem) {
         .bar nav { gap: 0 1.15rem; font-size: 1rem; }
       }
+      .related { max-width: 44rem; display: block; }
+      .related h2 { margin: 0; font: 600 clamp(1.4rem, 2.2vw, 1.75rem)/1.15 var(--serif); }
+      .related ul { list-style: none; margin: .8rem 0 0; padding: 0; display: block; }
+      .related li { border-top: 1px solid var(--rule); }
+      .related li a { display: block; padding: .7rem 0; font-weight: 600; }
       main { padding: clamp(1.75rem, 4.5vw, 4rem) var(--side) clamp(3rem, 7vw, 5.5rem); }
       .wrap { max-width: 77.5rem; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(2.5rem, 5vw, 4rem); }
       .wrap > * { max-width: 44rem; width: 100%; }
@@ -162,7 +167,7 @@
       /* A table of sentences fits a phone instead of scrolling: the comparison. */
       table.fit { min-width: 0; }
       table.fit td:first-child { white-space: normal; }
-      table.fit th { text-align: left; }
+      table.fit th { text-align: left; white-space: normal; vertical-align: bottom; }
       @media (max-width: 30rem) { table { font-size: .94rem; } th, td { padding: .6rem .5rem; } }
       .byline { margin: 1.1rem 0 0; color: var(--quiet); font-size: .94rem; }
       .answer { border-top: 3px solid var(--ink); padding-top: 1.1rem; font: 600 clamp(1.3rem, 2vw, 1.6rem)/1.35 var(--serif); }
@@ -240,7 +245,7 @@
           It is the best shortcut in poker and it has two failure modes, one of
           which costs money every session.
         </p>
-        <p class="byline">By <a href="/about">Kevin</a>, who builds Log &middot; Last updated <time datetime="2026-12-21">21 December 2026</time></p>
+        <p class="byline">By <a href="/about">Kevin</a>, who builds Log &middot; Last updated <time datetime="2026-12-29">29 December 2026</time></p>
       </header>
 
       <p class="answer">Pot odds are the share of the final pot your call pays for. Calling
@@ -419,6 +424,17 @@
           <p>Drills that make the count automatic: real spots, an answer marked against a hand evaluator rather than a table somebody typed up, and the exact equity shown next to what you said. The early levels and the whole glossary are free. The point is to stop needing the shortcut.</p>
           <p><a href="https://tiltproof.poker">tiltproof.poker</a></p>
         </div>
+      </section>
+
+      <section class="related" aria-label="Keep reading">
+        <h2>Keep reading</h2>
+        <ul>
+          <li><a href="/buy-in">How much to buy in for</a></li>
+          <li><a href="/win-rate">bb/100 and hourly rate</a></li>
+          <li><a href="/running-bad">Running bad or playing bad</a></li>
+          <li><a href="/blog/seven-diamonds-left/">Ace-high flush vs a straight flush: could I have folded?</a></li>
+          <li><a href="/blog/she-told-me-she-had-queens/">Should you believe what players say about their cards?</a></li>
+        </ul>
       </section>
 
     </div>

@@ -28,7 +28,7 @@ export const homeGame = {
   title: 'How to Host a Poker Night: Home Game Rules, Chips and Blinds',
   description:
     'Everything a poker home game needs: chips and buy-ins, a home tournament blind structure, house rules to agree before the first hand, and how to settle up at the end.',
-  updated: '2026-12-21',
+  updated: '2026-12-29',
   answer: `Settle the money before anyone sits down: the buy-in, any maximum and
           the last rebuy. You need a table for six to ten, two decks, 300 to 500
           chips, a dealer button and one banker who lists every buy-in. Agree

@@ -28,7 +28,7 @@ export const gamblingLog = {
   title: 'Gambling Log for Taxes: What to Record for Each Poker Session',
   description:
     'What the IRS asks gamblers to record for each session, from Publication 529, and a free gambling log that keeps it as you play. Record keeping, not tax advice.',
-  updated: '2026-12-21',
+  updated: '2026-12-29',
   answer: `IRS Publication 529 says to keep an accurate diary of gambling winnings
           and losses: the date and type of each session, where you played, who
           was with you, and what you won or lost, backed by documents such as

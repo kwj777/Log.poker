@@ -13,7 +13,7 @@ log.poker is one of three companion poker apps, with Untilt (tilt resets) and Ti
 ## Guides and calculators
 
 - [Poker Bankroll Management: How Many Buy-Ins You Need](https://log.poker/bankroll): Poker bankroll management by the numbers: risk of ruin has a closed form, the 20 buy-in rule depends more on your win rate than on the 20, and a calculator runs it for you.
-- [Poker Buy-In: How Much to Buy In for at 1/2, 1/3 and Home Games](https://log.poker/buy-in): Minimum and maximum buy-ins at 1/2, 1/3 and 2/5, how rebuys and top-ups work, and what one buy-in means for your bankroll. In big blinds, with the arithmetic shown.
+- [How Much to Buy In at 1/2 and 1/3 Poker: Min and Max](https://log.poker/buy-in): At 1/2, buy in for $200: many rooms take $100 to $300. At 1/3, buy in for $300, with $100 to $500 common. A quick table for 1/2 to 5/10, plus rebuys and bankroll.
 - [Poker Chip Values and Distribution Calculator for Home Games](https://log.poker/chip-values): What each poker chip color is worth and how many of each to give every player, for a home cash game or a tournament. Free calculator with a card to print.
 - [Gambling Log for Taxes: What to Record for Each Poker Session](https://log.poker/gambling-log): What the IRS asks gamblers to record for each session, from Publication 529, and a free gambling log that keeps it as you play. Record keeping, not tax advice.
 - [How to Host a Poker Night: Home Game Rules, Chips and Blinds](https://log.poker/home-game): Everything a poker home game needs: chips and buy-ins, a home tournament blind structure, house rules to agree before the first hand, and how to settle up at the end.

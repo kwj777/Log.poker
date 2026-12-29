@@ -4,6 +4,7 @@ description: An overnight session at Choctaw Durant with three coolers in it. Th
 searchTitle: Three coolers in one session, and the fold that was on me
 searchDescription: An overnight session at Choctaw Durant with three coolers. Telling bad luck from a bad decision: the river fold after one of them was the mistake.
 next: untilt
+updated: 2026-12-29
 ---
 
 I sat down at Choctaw Durant on a Monday morning and got up on Tuesday afternoon.

@@ -46,11 +46,16 @@ import { SHEET_EXAMPLE, SHEET_FILES, SHEET_HEADERS, csv, spreadsheet } from './g
 import { trackerVsSpreadsheet } from './guides/tracker-vs-spreadsheet.mjs';
 import { winRatePage } from './guides/win-rate.mjs';
 import { APP_STORE_BANNER, APP_STORE_URL, GUIDES, GUIDE_CARDS, HOME_CARD, PLAY_URL } from './pages.mjs';
+import { readPosts } from './posts.mjs';
+import { RELATED_STYLE, relatedToGuide } from './related.mjs';
 import { BAR, FONT_LINKS, RIVER, SHARED, THEME, withShared } from './site-style.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = join(ROOT, 'public');
 const SITE = 'https://log.poker';
+
+/** The live posts, for the hands each guide links to. */
+const POSTS = readPosts(join(ROOT, 'content', 'blog'));
 
 /* --------------------------------------------------------------- the math */
 
@@ -185,7 +190,7 @@ const oneInWords = (value) => {
  * can run wide, tables and calculators get the room they need, and the prose
  * still stops at a length somebody can read.
  */
-const STYLE = `${SHARED}
+const STYLE = `${SHARED}${RELATED_STYLE}
       main { padding: clamp(1.75rem, 4.5vw, 4rem) var(--side) clamp(3rem, 7vw, 5.5rem); }
       .wrap { max-width: 77.5rem; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(2.5rem, 5vw, 4rem); }
       .wrap > * { max-width: 44rem; width: 100%; }
@@ -230,7 +235,7 @@ const STYLE = `${SHARED}
       /* A table of sentences fits a phone instead of scrolling: the comparison. */
       table.fit { min-width: 0; }
       table.fit td:first-child { white-space: normal; }
-      table.fit th { text-align: left; }
+      table.fit th { text-align: left; white-space: normal; vertical-align: bottom; }
       @media (max-width: 30rem) { table { font-size: .94rem; } th, td { padding: .6rem .5rem; } }
       .byline { margin: 1.1rem 0 0; color: var(--quiet); font-size: .94rem; }
       .answer { border-top: 3px solid var(--ink); padding-top: 1.1rem; font: 600 clamp(1.3rem, 2vw, 1.6rem)/1.35 var(--serif); }
@@ -415,6 +420,8 @@ const render = ({
   const url = `${SITE}${slug}`;
   body = withAnswer(body, { updated, answer, byline });
   body = withFaq(body, faq);
+  const related = relatedToGuide(slug, POSTS);
+  if (related) body = `${body.trimEnd()}\n\n${related}\n`;
   // A guide's own card when it has one; the privacy notice keeps the front door's.
   const card = GUIDE_CARDS[slug];
   const image = card ? slug.slice(1) : HOME_CARD.name;
@@ -508,7 +515,7 @@ const runningBad = {
   title: 'Poker Downswing: Running Bad or Playing Bad?',
   description:
     'A winning poker player is behind after 100 hours about one time in six. The arithmetic that says whether a poker downswing is ordinary, and what it takes to know your own numbers.',
-  updated: '2026-12-21',
+  updated: '2026-12-29',
   answer: `Most of the time, running bad. A live winner at 5 big blinds an hour
           with a standard deviation of 50 is still behind after a hundred hours
           ${oneInWords(VARIANCE_ROWS[2].behind)}, from variance alone. Whether
@@ -662,7 +669,7 @@ const bankroll = {
   title: 'Poker Bankroll Management: How Many Buy-Ins You Need',
   description:
     'Poker bankroll management by the numbers: risk of ruin has a closed form, the 20 buy-in rule depends more on your win rate than on the 20, and a calculator runs it for you.',
-  updated: '2026-12-21',
+  updated: '2026-12-29',
   script: BANKROLL_SCRIPT,
   answer: `Twenty to thirty buy-ins is the common rule, but how safe it is depends
           on your win rate. At a standard deviation of 50 big blinds an hour, 20
@@ -846,7 +853,7 @@ const potOdds = {
   title: 'Pot odds, outs, and where the rule of 4 goes wrong',
   description:
     'The rule of 2 and 4 is close enough with eight outs and badly wrong with fifteen. The exact numbers, why the rule drifts, and the condition almost nobody states out loud.',
-  updated: '2026-12-21',
+  updated: '2026-12-29',
   answer: `Pot odds are the share of the final pot your call pays for. Calling
           <code>c</code> into a pot of <code>p</code> breaks even at
           <code>c / (p + 2c)</code>, so a $20 call into $60 needs 20% equity. The
@@ -997,7 +1004,7 @@ const tilt = {
   title: 'Tilt is a state before it is a decision',
   description:
     'The hand that set you off costs one pot. The two hours after it cost more, and they are the only part of a downswing you actually control. What tilt does, and what works at the table.',
-  updated: '2026-12-21',
+  updated: '2026-12-29',
   answer: `Tilt is a stress response that arrives before you have an opinion about
           it, and it costs more than the hand that set it off. You cannot argue
           your way out of it, so change the state instead: sit out an orbit,

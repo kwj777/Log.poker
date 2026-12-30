@@ -4,6 +4,7 @@ description: Two kings against five six suited, all in preflop. A nine on the fl
 searchTitle: Pocket kings vs 5-6 suited all in preflop: how often do kings win?
 searchDescription: Two kings against five-six suited, all in before the flop, and a runner-runner straight. How often kings win that, and why it's still the spot you want.
 next: untilt
+updated: 2026-12-29
 ---
 
 I was short stacked. I looked down at two kings and went all in before the flop. Everybody folded but one player, who called.

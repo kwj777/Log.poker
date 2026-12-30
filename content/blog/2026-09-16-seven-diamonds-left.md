@@ -4,6 +4,7 @@ description: I called an all-in with the ace-high flush and lost to a straight f
 searchTitle: Ace-high flush vs a straight flush: could I have folded?
 searchDescription: I called an all-in with the ace-high flush and lost to a straight flush. How many cards beat me, whether a fold was possible, and where the real decision was.
 next: tiltproof
+updated: 2026-12-29
 ---
 
 The queen of diamonds came on the river and made me the best flush in the deck.

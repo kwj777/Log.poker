@@ -69,7 +69,7 @@ export const spreadsheet = {
   title: 'Free Poker Spreadsheet: Track Your Results and Bankroll',
   description:
     'A free poker results spreadsheet to download, with the columns a session log needs and the formulas for profit, hourly rate and a running bankroll. Opens in Excel or Google Sheets.',
-  updated: '2026-12-21',
+  updated: '2026-12-29',
   answer: `Keep one row a session: when you started and stopped, the game, the
           stakes, the venue, everything you bought in for including rebuys, and
           what you cashed out. The result is the cash-out minus the buy-in and

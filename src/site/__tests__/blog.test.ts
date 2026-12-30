@@ -189,8 +189,51 @@ describe('what a post becomes', () => {
   });
 });
 
+describe('keep reading', () => {
+  // Sixteen pages sat "Discovered, currently not indexed" in December 2026,
+  // most of them stories linked from the blog index and nowhere else.
+  const block = (html: string): string[] => {
+    const section = /<section class="related"[\s\S]*?<\/section>/.exec(html)?.[0] ?? '';
+    return [...section.matchAll(/href="([^"]+)"/g)].map((match) => match[1] as string);
+  };
+  const guides = [...read('scripts', 'pages.mjs').matchAll(/^ {2}\['(\/[a-z-]+)', /gm)]
+    .map((match) => match[1] as string)
+    .filter((slug) => slug !== '/about');
+  const links = new Map<string, string[]>([
+    ...guides.map((slug): [string, string[]] => [slug, block(read('public', `${slug.slice(1)}.html`))]),
+    ...published.map((slug): [string, string[]] => [
+      `/blog/${slug}/`,
+      block(readFileSync(join(site, 'blog', slug as string, 'index.html'), 'utf8')),
+    ]),
+  ]);
+
+  it('ends every guide and every story on links to both kinds, never to itself', () => {
+    expect(guides).toHaveLength(11);
+    for (const [from, to] of links) {
+      expect(to.some((href) => guides.includes(href))).toBe(true);
+      expect(to.some((href) => href.startsWith('/blog/'))).toBe(true);
+      expect(to).not.toContain(from);
+      expect(new Set(to).size).toBe(to.length);
+      for (const href of to) expect(links.has(href)).toBe(true);
+    }
+  });
+
+  it('leaves no guide and no story without at least two others pointing at it', () => {
+    for (const page of links.keys()) {
+      const from = [...links].filter(([, to]) => to.includes(page));
+      expect([page, from.length >= 2]).toEqual([page, true]);
+    }
+  });
+
+  it('manages with one post, and with one nobody has picked guides for', () => {
+    const out = build(fixture({ '2026-01-01-alone.md': post('One.') }));
+    const to = block(readFileSync(join(out, 'blog', 'alone', 'index.html'), 'utf8'));
+    expect(to).toEqual(['/running-bad', '/win-rate']);
+  });
+});
+
 describe('the front door', () => {
-  it('lists the three newest posts once the export has made home.html the index', () => {
+  it('lists the three newest posts as cards, and links the rest by title, once the export has made home.html the index', () => {
     // build-web renames home.html to index.html and then runs this build over
     // dist, so that is the shape reproduced here rather than a fixture of it.
     const out = temporary();
@@ -198,8 +241,10 @@ describe('the front door', () => {
     execFileSync('node', [SCRIPT, out], { encoding: 'utf8' });
     const home = readFileSync(join(out, 'index.html'), 'utf8');
     for (const slug of published.slice(0, 3)) expect(home).toContain(`<a class="app l" href="/blog/${slug}/">`);
-    if (published[3]) expect(home).not.toContain(`href="/blog/${published[3]}/"`);
+    // The rest by title, up to the cap in build-blog.mjs.
+    for (const slug of published.slice(3, 27)) expect(home).toContain(`<li><a href="/blog/${slug}/">`);
     expect(home).not.toContain('latest-posts');
+    expect(home).not.toContain('more-posts');
   });
 
   it('reads on its own before the build has filled it in', () => {
@@ -234,6 +279,14 @@ describe('the share card', () => {
       expect(page).toContain('<meta name="twitter:card" content="summary_large_image" />');
     }
     expect(index).toContain('<meta property="og:image" content="https://log.poker/og/blog.png" />');
+  });
+
+  it('names who wrote each post, on the page and in its data', () => {
+    const out = build(fixture({ '2026-01-02-signed.md': post('A post with a byline.') }));
+    const page = readFileSync(join(out, 'blog', 'signed', 'index.html'), 'utf8');
+    expect(page).toContain('<p class="byline">By <a href="/about">Kevin</a>, who builds Log</p>');
+    const data = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(page);
+    expect(JSON.parse(data?.[1] ?? '{}').author).toMatchObject({ '@type': 'Person', name: 'Kevin', url: 'https://log.poker/about' });
   });
 
   it('falls back to the app icon for a post that has none yet', () => {
@@ -311,7 +364,8 @@ describe('where a post sends you next', () => {
   it('quotes no price, the same as every other page', () => {
     for (const slug of published) {
       const page = readFileSync(join(site, 'blog', slug, 'index.html'), 'utf8');
-      const ending = page.slice(page.indexOf('</article>'));
+      // Other posts' titles are not prices: "The $2 limp that cost me $400".
+      const ending = page.slice(page.indexOf('</article>')).replace(/<section class="related"[\s\S]*?<\/section>/, '');
       expect(ending).not.toMatch(/\$\s*\d/);
     }
   });

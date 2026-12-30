@@ -35,7 +35,7 @@
         "headline": "Poker Tracker App vs Spreadsheet: Which Should You Use?",
         "description": "A poker session tracker app or a spreadsheet? What each one does for a live or home game player, side by side, what to look for in a tracker, and when a free spreadsheet is enough.",
         "url": "https://log.poker/poker-tracker-vs-spreadsheet",
-        "dateModified": "2026-12-21",
+        "dateModified": "2026-12-29",
         "inLanguage": "en",
         "isAccessibleForFree": true,
         "author": {
@@ -150,6 +150,11 @@
       @media (max-width: 30rem) {
         .bar nav { gap: 0 1.15rem; font-size: 1rem; }
       }
+      .related { max-width: 44rem; display: block; }
+      .related h2 { margin: 0; font: 600 clamp(1.4rem, 2.2vw, 1.75rem)/1.15 var(--serif); }
+      .related ul { list-style: none; margin: .8rem 0 0; padding: 0; display: block; }
+      .related li { border-top: 1px solid var(--rule); }
+      .related li a { display: block; padding: .7rem 0; font-weight: 600; }
       main { padding: clamp(1.75rem, 4.5vw, 4rem) var(--side) clamp(3rem, 7vw, 5.5rem); }
       .wrap { max-width: 77.5rem; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(2.5rem, 5vw, 4rem); }
       .wrap > * { max-width: 44rem; width: 100%; }
@@ -194,7 +199,7 @@
       /* A table of sentences fits a phone instead of scrolling: the comparison. */
       table.fit { min-width: 0; }
       table.fit td:first-child { white-space: normal; }
-      table.fit th { text-align: left; }
+      table.fit th { text-align: left; white-space: normal; vertical-align: bottom; }
       @media (max-width: 30rem) { table { font-size: .94rem; } th, td { padding: .6rem .5rem; } }
       .byline { margin: 1.1rem 0 0; color: var(--quiet); font-size: .94rem; }
       .answer { border-top: 3px solid var(--ink); padding-top: 1.1rem; font: 600 clamp(1.3rem, 2vw, 1.6rem)/1.35 var(--serif); }
@@ -272,7 +277,7 @@
           to write down, what gets worked out for you, and whether you can do
           it on your phone between hands.
         </p>
-        <p class="byline">By <a href="/about">Kevin</a>, who builds Log &middot; Last updated <time datetime="2026-12-21">21 December 2026</time></p>
+        <p class="byline">By <a href="/about">Kevin</a>, who builds Log &middot; Last updated <time datetime="2026-12-29">29 December 2026</time></p>
       </header>
 
       <p class="answer">For totals and an hourly rate, a spreadsheet is enough. A tracker app
@@ -429,6 +434,17 @@
           <p>A session in under ten seconds, your bankroll graph, hourly rate and variance worked out for you, a hand journal, and an export back to a spreadsheet whenever you want it. Free, offline and with no account.</p>
           <p><a href="/app/">log.poker/app</a></p>
         </div>
+      </section>
+
+      <section class="related" aria-label="Keep reading">
+        <h2>Keep reading</h2>
+        <ul>
+          <li><a href="/spreadsheet">Free poker spreadsheet</a></li>
+          <li><a href="/win-rate">bb/100 and hourly rate</a></li>
+          <li><a href="/gambling-log">A gambling log for taxes</a></li>
+          <li><a href="/blog/i-won-it-and-tagged-it-misplayed/">Won the hand, but did I misplay it? A-6 vs A-K on A-A-8</a></li>
+          <li><a href="/blog/a-set-into-broadway/">Set vs a flopped straight: how rare is it, and can you fold?</a></li>
+        </ul>
       </section>
 
     </div>

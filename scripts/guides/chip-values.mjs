@@ -72,7 +72,7 @@ export const chipValues = {
   title: 'Poker Chip Values and Distribution Calculator for Home Games',
   description:
     'What each poker chip color is worth and how many of each to give every player, for a home cash game or a tournament. Free calculator with a card to print.',
-  updated: '2026-12-21',
+  updated: '2026-12-29',
   answer: `In an American casino set, white is $1, red $5, green $25 and black
           $100. A home game rarely plays for those values, so make the smallest
           chip the small blind, give each player eight to twelve of them, and

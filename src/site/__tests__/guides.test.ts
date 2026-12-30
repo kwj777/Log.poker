@@ -300,8 +300,26 @@ describe('/bankroll calculator', () => {
 });
 
 describe('/buy-in', () => {
+  it('answers the 1/2 search in its title and in a table straight after the short answer', () => {
+    const html = page('buy-in');
+    expect(/<title>([^<]+)<\/title>/.exec(html)?.[1]).toBe('How Much to Buy In at 1/2 and 1/3 Poker: Min and Max');
+    expect(html.indexOf('class="answer"')).toBeLessThan(html.indexOf('<table'));
+    const table = rows(html);
+    expect(table.map((row) => row[0])).toEqual(['1/2', '1/3', '2/5', '5/10']);
+    for (const [stake, min, max, sensible] of table) {
+      const buyIn = amount(sensible as string);
+      expect(buyIn).toBe(100 * Number((stake as string).split('/')[1]));
+      // A sensible buy-in is one the room would take.
+      const [low, high] = (max as string).split(' to ');
+      expect(buyIn).toBeGreaterThanOrEqual(amount(min as string));
+      expect(buyIn).toBeLessThanOrEqual(high === 'no maximum' ? Infinity : amount(high as string));
+      expect(amount(low as string)).toBeGreaterThan(amount(min as string));
+    }
+  });
+
   it('prints each stake in big blinds, from the big blind', () => {
-    const table = rows(page('buy-in'));
+    const html = page('buy-in');
+    const table = rows(html.slice(html.indexOf('<h2>How much is a buy-in in big blinds?')));
     expect(table.map((row) => row[0])).toEqual(['1/2', '1/3', '2/5', '5/10']);
     for (const [stake, short, full, deep, roll] of table) {
       const bb = Number((stake as string).split('/')[1]);

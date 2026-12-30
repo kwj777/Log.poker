@@ -16,6 +16,21 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const SITE = 'https://log.poker';
+
+/**
+ * Who writes the guides and the blog, named the way Lunar Web Studio's own about page
+ * names him: Kevin, who builds the studio's apps. `/about` says the rest.
+ *
+ * A byline is a claim like any other on these pages, so it names a real person
+ * and links to a page that says who he is, rather than a pen name or "the Log
+ * team", which is one person.
+ */
+export const AUTHOR = {
+  '@type': 'Person',
+  name: 'Kevin',
+  url: `${SITE}/about`,
+  worksFor: { '@type': 'Organization', name: 'Lunar Web Studio', url: 'https://lunarwebstudio.com/' },
+};
 /**
  * The blog index, with its trailing slash, and every post under it gets one
  * too. Each is a directory with an index.html in it, and Netlify answers the
